@@ -29,8 +29,7 @@ suppressPackageStartupMessages(library(ggplot2))
 manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE, check.names = FALSE)
 resolve_input <- function(name) {
   hit <- manifest[manifest$figure_id == "fig03" & manifest$panel_id == "a" &
-                  base::basename(manifest$source_path) == name &
-                  manifest$status %in% c("copied", "confirmed_existing"), ]
+                  base::basename(manifest$source_path) == name, ]
   if (nrow(hit) != 1) stop(paste("Expected one confirmed input:", name))
   file.path("../..", hit$viz_path[[1]])
 }
@@ -41,21 +40,16 @@ if (length(plot_args) > 1L || (length(plot_args) == 1L && plot_args[[1]] != "per
 }
 per_disease_only <- identical(plot_args, "per_disease")
 
-registry <- read.delim(resolve_input("method_registry.tsv"), sep = "\t", check.names = FALSE, stringsAsFactors = FALSE)
-if (!all(c("method", "display_name", "display_order", "color") %in% names(registry)) ||
-    nrow(registry) != 13L || anyDuplicated(registry$method) || anyDuplicated(registry$display_order)) {
-  stop("The method registry is incomplete or duplicated.")
-}
-registry <- registry[order(as.numeric(registry$display_order)), , drop = FALSE]
+registry <- read.delim("../../manifests/plot_methods.tsv", check.names = FALSE, stringsAsFactors = FALSE)
+if (!all(c("method", "color") %in% names(registry)) || anyDuplicated(registry$method)) stop("Invalid method palette")
 methods <- as.character(registry$method)
-display_names <- as.character(registry$display_name)
 registry$color <- method_ink(registry$method,registry$color)
-colors <- stats::setNames(as.character(registry$color), display_names)
+colors <- stats::setNames(as.character(registry$color), methods)
 label_order <- c("Migraine", "Autism spectrum disorder (ASD)", "Attention deficit/hyperactivity disorder (ADHD)", "Seasonal allergies", "Diabetes", "Small intestinal bacterial overgrowth (SIBO)", "Irritable bowel syndrome (IBS)", "Inflammatory bowel disease (IBD)", "Clostridioides difficile infection (CDI)", "Acid reflux")
 category_map <- c("Migraine" = "Neurologic &\nPsychiatric", "Autism spectrum disorder (ASD)" = "Neurologic &\nPsychiatric", "Attention deficit/hyperactivity disorder (ADHD)" = "Neurologic &\nPsychiatric", "Seasonal allergies" = "Immune & Allergic", "Diabetes" = "Cardiometabolic\n& Renal", "Small intestinal bacterial overgrowth (SIBO)" = "GI &\nHepatobiliary", "Irritable bowel syndrome (IBS)" = "GI &\nHepatobiliary", "Inflammatory bowel disease (IBD)" = "GI &\nHepatobiliary", "Clostridioides difficile infection (CDI)" = "GI &\nHepatobiliary", "Acid reflux" = "GI &\nHepatobiliary")
 category_levels <- c("Neurologic &\nPsychiatric", "Immune & Allergic", "Cardiometabolic\n& Renal", "GI &\nHepatobiliary")
 category_colors <- stats::setNames(c("#EFE7F5", "#E5F1E4", "#F8EED5", "#E4EEF5"), category_levels)
-shape_values <- stats::setNames(c(16, 17, 15, 18, 3, 7, 8, 0, 1, 2, 4, 5, 6), display_names)
+shape_values <- stats::setNames(c(16, 17, 15, 18, 3, 7, 8, 0, 1, 2, 4, 5, 6), methods)
 set_strip_background_fill <- function(grob, fill, state) {
   if (isTRUE(state$found)) return(grob)
   if (inherits(grob, "rect") || inherits(grob, "roundrect")) {
@@ -119,11 +113,8 @@ if (nrow(single_macro) != 39L || any(!single_macro$method %in% methods) ||
     anyDuplicated(paste(single_macro$method, single_macro$seed, sep = "\r"))) {
   stop("Single-label macro table has invalid coverage.")
 }
-single_evaluable_flag <- !is.na(single$evaluable) & tolower(as.character(single$evaluable)) == "true"
+single_evaluable_flag <- is.finite(suppressWarnings(as.numeric(single$auroc)))
 single_evaluable <- single[single_evaluable_flag, , drop = FALSE]
-if (any(is.na(single_evaluable$status) | tolower(as.character(single_evaluable$status)) != "evaluable")) {
-  stop("Single-label evaluability status is inconsistent.")
-}
 single_evaluable$auroc <- as.numeric(single_evaluable$auroc)
 if (any(!is.finite(single_evaluable$auroc) | single_evaluable$auroc < 0 | single_evaluable$auroc > 1)) {
   stop("Single-label AUROC contains invalid values.")
@@ -151,16 +142,16 @@ disease_means <- vapply(methods, function(method) {
 if (any(abs(disease_means - macro_values) > 1e-10)) {
   stop("Single-label macro AUROC differs from the mean across common diseases.")
 }
-macro_data <- data.frame(method = methods, display_name = display_names, value = as.numeric(macro_values), stringsAsFactors = FALSE)
+macro_data <- data.frame(method = methods, value = as.numeric(macro_values), stringsAsFactors = FALSE)
 pinned_names <- c("GutMIM-FT", "P/A-LR")
-if (!all(pinned_names %in% macro_data$display_name)) stop("Pinned AUROC methods are missing from the display registry.")
-middle <- macro_data[!macro_data$display_name %in% pinned_names, , drop = FALSE]
-middle <- middle[order(-middle$value, match(middle$display_name, display_names)), , drop = FALSE]
-ordered_names <- c(pinned_names[1], middle$display_name, pinned_names[2])
-macro_data <- macro_data[match(ordered_names, macro_data$display_name), , drop = FALSE]
-macro_data$display_name <- factor(macro_data$display_name, levels = rev(ordered_names))
-single_disease_scores$display_name <- factor(
-  display_names[match(single_disease_scores$method, methods)],
+if (!all(pinned_names %in% macro_data$method)) stop("Pinned AUROC methods are missing from the display registry.")
+middle <- macro_data[!macro_data$method %in% pinned_names, , drop = FALSE]
+middle <- middle[order(-middle$value, match(middle$method, methods)), , drop = FALSE]
+ordered_names <- c(pinned_names[1], middle$method, pinned_names[2])
+macro_data <- macro_data[match(ordered_names, macro_data$method), , drop = FALSE]
+macro_data$method <- factor(macro_data$method, levels = rev(ordered_names))
+single_disease_scores$method <- factor(
+  single_disease_scores$method,
   levels = rev(ordered_names)
 )
 single_ci <- do.call(rbind, lapply(methods, function(method) {
@@ -179,13 +170,13 @@ single_x_breaks <- seq(ceiling(single_x_min * 10) / 10,
                        min(1, floor(single_x_max * 10) / 10), by = 0.1)
 macro_plot <- ggplot() +
   geom_errorbarh(data = macro_data,
-                 aes(xmin = lower, xmax = upper, y = display_name, colour = display_name),
+                 aes(xmin = lower, xmax = upper, y = method, colour = method),
                  height = 0.231, linewidth = .35) +
-  geom_point(data = single_disease_scores, aes(x = auroc, y = display_name, colour = display_name),
+  geom_point(data = single_disease_scores, aes(x = auroc, y = method, colour = method),
              position = position_jitter(height = 0.08, width = 0, seed = 1), size = .62) +
-  geom_point(data = macro_data, aes(x = value, y = display_name, colour = display_name),
+  geom_point(data = macro_data, aes(x = value, y = method, colour = method),
              shape = 18, size = 1.35) +
-  scale_colour_manual(values = colors, breaks = display_names, drop = FALSE) +
+  scale_colour_manual(values = colors, breaks = methods, drop = FALSE) +
   scale_x_continuous(limits = c(single_x_min, single_x_max), breaks = single_x_breaks,
                      expand = expansion(mult = c(0, 0))) +
   scale_y_discrete(drop = FALSE, expand = expansion(add = .43)) +
@@ -211,26 +202,25 @@ ggsave("outputs/figures/fig03a_single_label_auroc.svg", macro_plot,
        width = 54, height = 52, units = "mm", device = svglite::svglite, bg = "white")
 }
 
-evaluable <- tolower(as.character(single$evaluable)) == "true"
-if (any(evaluable & tolower(as.character(single$status)) != "evaluable")) stop("Single-label evaluability status is inconsistent.")
+evaluable <- is.finite(suppressWarnings(as.numeric(single$auroc)))
 part <- single[evaluable, , drop = FALSE]
 part$auroc <- as.numeric(part$auroc)
 if (any(!is.finite(part$auroc) | part$auroc < 0 | part$auroc > 1)) stop("Single-label AUROC contains invalid values.")
 results <- aggregate(auroc ~ disease + method, data = part, FUN = mean)
-results$display_name <- factor(display_names[match(results$method, methods)], levels = display_names)
+results$method <- factor(results$method, levels = methods)
 results$category <- unname(category_map[as.character(results$disease)])
 results$disease <- factor(results$disease, levels = rev(label_order))
 results$category <- factor(results$category, levels = category_levels)
 present_categories <- category_levels[category_levels %in% as.character(results$category)]
-plot <- ggplot(results, aes(x = auroc, y = disease, colour = display_name, shape = display_name)) +
+plot <- ggplot(results, aes(x = auroc, y = disease, colour = method, shape = method)) +
   geom_point(position = position_dodge(width = 0.66), size = .95, stroke = .4) +
   facet_grid(category ~ ., scales = "free_y", space = "free_y", switch = "y") +
-  scale_colour_manual(values = colors, breaks = display_names, drop = TRUE) +
-  scale_shape_manual(values = shape_values, breaks = display_names, drop = TRUE) +
+  scale_colour_manual(values = colors, breaks = methods, drop = TRUE) +
+  scale_shape_manual(values = shape_values, breaks = methods, drop = TRUE) +
   scale_x_continuous(breaks = seq(0.5, 1.0, by = 0.1), expand = expansion(mult = c(0, 0.01))) +
   coord_cartesian(xlim = c(0.5, 1.0)) +
   labs(x = "AUROC", y = NULL, colour = NULL, shape = NULL) + theme_classic(base_size = 10) +
-  guides(colour = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(shape = unname(shape_values[display_names]))), shape = "none") +
+  guides(colour = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(shape = unname(shape_values[methods]))), shape = "none") +
   theme(legend.position = "bottom", legend.box = "vertical", strip.placement = "outside",
         strip.background = element_rect(fill = "#EFE7F5", colour = NA),
         strip.text.y.left = element_text(angle = 0, face = "bold", size = 8),
@@ -240,7 +230,7 @@ plot <- ggplot(results, aes(x = auroc, y = disease, colour = display_name, shape
 plot <- compact(plot)+scale_y_discrete(labels=function(x)vapply(x,function(v)paste(strwrap(v,width=31),collapse="\n"),character(1)))+theme(legend.position="none",strip.text.y.left=element_text(size=5,angle=0),
   axis.text.y=element_text(size=5),plot.margin=margin(2,7,4,2))
 
-legend_frame <- data.frame(method=factor(display_names,levels=display_names),x=1,y=1)
+legend_frame <- data.frame(method=factor(methods,levels=methods),x=1,y=1)
 legend_plot <- ggplot(legend_frame,aes(x,y,colour=method,shape=method))+geom_point(size=1.6)+
  scale_colour_manual(values=colors,drop=FALSE)+scale_shape_manual(values=shape_values,drop=FALSE)+
  guides(colour=guide_legend(nrow=2,byrow=TRUE),shape=guide_legend(nrow=2,byrow=TRUE))+

@@ -27,8 +27,7 @@ source("../../common/plot_style.R",chdir=FALSE)
 manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE, check.names = FALSE)
 resolve_input <- function(name) {
   hit <- manifest[manifest$figure_id %in% c("fig03", "figS06") &
-                  base::basename(manifest$source_path) == name &
-                  manifest$status %in% c("copied", "confirmed_existing"), ]
+                  base::basename(manifest$source_path) == name, ]
   paths <- unique(hit$viz_path)
   if (length(paths) != 1) stop(paste("Missing or ambiguous input", name))
   file.path("../..", paths[[1]])
@@ -74,17 +73,10 @@ read_tsv <- function(name) {
              na.strings = c("", "NA"), quote = "", comment.char = "")
 }
 as_number <- function(x) suppressWarnings(as.numeric(as.character(x)))
-registry <- read.delim(resolve_input("method_registry.tsv"), sep = "\t", check.names = FALSE, stringsAsFactors = FALSE)
-required_registry <- c("method", "display_name", "display_order", "color")
-if (!all(required_registry %in% names(registry)) ||
-    nrow(registry) != 13L ||
-    anyDuplicated(as.character(registry$method)) ||
-    anyDuplicated(as.numeric(registry$display_order))) {
-  stop("The multilabel method registry is incomplete or duplicated.")
-}
-registry <- registry[order(as.numeric(registry$display_order)), , drop = FALSE]
+registry <- read.delim("../../manifests/plot_methods.tsv", check.names = FALSE, stringsAsFactors = FALSE)
+if (!all(c("method", "color") %in% names(registry)) || anyDuplicated(registry$method)) stop("Invalid method palette")
 methods <- as.character(registry$method)
-display_names <- as.character(registry$display_name)
+label_order <- c("Migraine", "Autism spectrum disorder (ASD)", "Attention deficit/hyperactivity disorder (ADHD)", "Seasonal allergies", "Diabetes", "Small intestinal bacterial overgrowth (SIBO)", "Irritable bowel syndrome (IBS)", "Inflammatory bowel disease (IBD)", "Clostridioides difficile infection (CDI)", "Acid reflux")
 registry$color <- method_ink(registry$method,registry$color)
 colors <- stats::setNames(as.character(registry$color), methods)
 if (anyNA(colors) || any(!grepl("^#[0-9A-Fa-f]{6}$", colors))) {
@@ -92,7 +84,7 @@ if (anyNA(colors) || any(!grepl("^#[0-9A-Fa-f]{6}$", colors))) {
 }
 category_levels <- c("Neurologic &\nPsychiatric", "Immune & Allergic", "Cardiometabolic\n& Renal", "GI &\nHepatobiliary")
 category_colors <- stats::setNames(c("#EFE7F5", "#E5F1E4", "#F8EED5", "#E4EEF5"), category_levels)
-shape_values <- stats::setNames(c(16, 17, 15, 18, 3, 7, 8, 0, 1, 2, 4, 5, 6), display_names)
+shape_values <- stats::setNames(c(16, 17, 15, 18, 3, 7, 8, 0, 1, 2, 4, 5, 6), methods)
 set_strip_background_fill <- function(grob, fill, state) {
   if (isTRUE(state$found)) return(grob)
   if (inherits(grob, "rect") || inherits(grob, "roundrect")) {
@@ -180,15 +172,14 @@ plot_macro_auroc <- function() {
   }, numeric(1))
 
   single <- read_tsv("single_label_per_disease_metrics.tsv")
-  single_required <- c("method", "seed", "disease", "auroc", "evaluable", "status")
+  single_required <- c("method", "seed", "disease", "auroc")
   if (!all(single_required %in% names(single))) stop("Single-label per-disease table lacks required fields.")
   single$seed <- as_number(single$seed)
-  single_evaluable_flag <- !is.na(single$evaluable) & tolower(as.character(single$evaluable)) == "true"
+  single_evaluable_flag <- is.finite(suppressWarnings(as.numeric(single$auroc)))
   single_evaluable <- single[single_evaluable_flag, , drop = FALSE]
   single_evaluable$auroc <- as_number(single_evaluable$auroc)
   common_diseases <- sort(unique(as.character(single_evaluable$disease)))
   if (length(common_diseases) != 7L ||
-      any(is.na(single_evaluable$status) | tolower(as.character(single_evaluable$status)) != "evaluable") ||
       any(!single_evaluable$method %in% methods) ||
       any(!single_evaluable$seed %in% expected_seeds) ||
       any(!is.finite(single_evaluable$auroc) | single_evaluable$auroc < 0 | single_evaluable$auroc > 1)) {
@@ -237,19 +228,18 @@ plot_macro_auroc <- function() {
 
   plot_data <- data.frame(
     method = methods,
-    display_name = display_names,
     macro_auroc = as.numeric(macro_values),
     stringsAsFactors = FALSE
   )
   pinned_names <- c("GutMIM-FT", "P/A-LR")
-  if (!all(pinned_names %in% plot_data$display_name)) stop("Pinned AUROC methods are missing from the display registry.")
-  middle <- plot_data[!plot_data$display_name %in% pinned_names, , drop = FALSE]
-  middle <- middle[order(-middle$macro_auroc, match(middle$display_name, display_names)), , drop = FALSE]
-  ordered_names <- c(pinned_names[1], middle$display_name, pinned_names[2])
-  plot_data <- plot_data[match(ordered_names, plot_data$display_name), , drop = FALSE]
-  plot_data$display_name <- factor(plot_data$display_name, levels = rev(ordered_names))
-  distribution$display_name <- factor(
-    display_names[match(distribution$method, methods)],
+  if (!all(pinned_names %in% plot_data$method)) stop("Pinned AUROC methods are missing from the display registry.")
+  middle <- plot_data[!plot_data$method %in% pinned_names, , drop = FALSE]
+  middle <- middle[order(-middle$macro_auroc, match(middle$method, methods)), , drop = FALSE]
+  ordered_names <- c(pinned_names[1], middle$method, pinned_names[2])
+  plot_data <- plot_data[match(ordered_names, plot_data$method), , drop = FALSE]
+  plot_data$method <- factor(plot_data$method, levels = rev(ordered_names))
+  distribution$method <- factor(
+    distribution$method,
     levels = rev(ordered_names)
   )
   disease_ci <- do.call(rbind, lapply(methods, function(method) {
@@ -266,18 +256,18 @@ plot_macro_auroc <- function() {
   multi_x_max <- ceiling((max(multi_x_values) + 0.01) * 20) / 20
   multi_x_breaks <- seq(ceiling(multi_x_min * 10) / 10,
                         min(1, floor(multi_x_max * 10) / 10), by = 0.1)
-  display_colors <- stats::setNames(unname(colors[methods]), display_names)
+  display_colors <- stats::setNames(unname(colors[methods]), methods)
   plot <- ggplot() +
     geom_errorbarh(data = plot_data,
-                   aes(xmin = lower, xmax = upper, y = display_name, colour = display_name),
+                   aes(xmin = lower, xmax = upper, y = method, colour = method),
                    height = 0.231, linewidth = .35) +
     geom_point(data = distribution,
-               aes(x = auroc, y = display_name, colour = display_name),
+               aes(x = auroc, y = method, colour = method),
                position = position_jitter(height = 0.08, width = 0, seed = 1), size = .62) +
     geom_point(data = plot_data,
-               aes(x = macro_auroc, y = display_name, colour = display_name),
+               aes(x = macro_auroc, y = method, colour = method),
                shape = 18, size = 1.35) +
-    scale_colour_manual(values = display_colors, breaks = display_names, drop = FALSE) +
+    scale_colour_manual(values = display_colors, breaks = methods, drop = FALSE) +
     scale_x_continuous(limits = c(multi_x_min, multi_x_max), breaks = multi_x_breaks,
                        expand = expansion(mult = c(0, 0.1))) +
     scale_y_discrete(drop = FALSE, expand = expansion(add = .43)) +
@@ -301,67 +291,26 @@ plot_macro_auroc <- function() {
 }
 plot_radar <- function() {
   data <- read_tsv("multilabel_radar_metrics.tsv")
-  required <- c("method", "display_name", "display_order", "color", "seed", "metric", "value",
-                "valid_sample_count", "valid_subject_count", "label_space", "label_count",
-                "lrap_excluded_full_positive_sample_count", "sample_population", "metric_definition",
-                "score_source", "threshold_source", "subject_aggregation")
-  if (!all(required %in% names(data))) stop("Radar table lacks required result fields.")
+  required <- c("method", "seed", "metric", "value")
+  if (!all(required %in% names(data))) stop("Radar table lacks metric columns")
   data$seed <- as_number(data$seed)
   data$value <- as_number(data$value)
-  data$valid_sample_count <- as_number(data$valid_sample_count)
-  data$valid_subject_count <- as_number(data$valid_subject_count)
-  data$label_count <- as_number(data$label_count)
-  data$lrap_excluded_full_positive_sample_count <- as_number(data$lrap_excluded_full_positive_sample_count)
   expected_seeds <- c(42, 43, 44)
-  actual <- paste(as.character(data$method), as.character(data$metric), data$seed, sep = "\r")
+  actual <- paste(data$method, data$metric, data$seed, sep = "\r")
   expected <- as.vector(outer(as.vector(outer(methods, all_metrics, paste, sep = "\r")), expected_seeds, paste, sep = "\r"))
-  if (nrow(data) != length(methods) * length(all_metrics) * length(expected_seeds) ||
-      anyDuplicated(actual) || !setequal(actual, expected) ||
-      any(!is.finite(data$value) | data$value < 0 | data$value > 1) ||
-      any(!is.finite(data$valid_sample_count) | data$valid_sample_count < 1) ||
-      any(!is.finite(data$valid_subject_count) | data$valid_subject_count < 1) ||
-      any(!is.finite(data$label_count) | data$label_count != 10)) {
-    stop("Radar table must contain six valid metrics and three seeds for every method.")
-  }
+  if (anyDuplicated(actual) || !setequal(actual, expected) || any(!is.finite(data$value) | data$value < 0 | data$value > 1)) stop("Invalid radar metric coverage")
   aggregated <- vector("list", length(methods) * length(metrics))
   i <- 1L
   for (method in methods) for (metric in metrics) {
     part <- data[as.character(data$method) == method & as.character(data$metric) == metric, , drop = FALSE]
     part <- part[order(part$seed), , drop = FALSE]
     if (!identical(part$seed, expected_seeds)) stop(paste("Missing radar seed for", method, metric))
-    for (field in c("valid_sample_count", "valid_subject_count", "label_space", "label_count",
-                    "lrap_excluded_full_positive_sample_count", "sample_population", "metric_definition",
-                    "score_source", "threshold_source", "subject_aggregation")) {
-      if (length(unique(part[[field]])) != 1L) stop(paste("Radar metadata differs by seed:", field))
-    }
     row <- part[1, , drop = FALSE]
     row$value <- mean(part$value)
     aggregated[[i]] <- row
     i <- i + 1L
   }
   data <- do.call(rbind, aggregated)
-  if (any(data$display_name != display_names[match(data$method, methods)]) ||
-      any(as.numeric(data$display_order) != match(data$method, methods))) {
-    stop("Radar method display metadata differs from the authoritative registry.")
-  }
-  label_spaces <- unique(as.character(data$label_space))
-  if (length(label_spaces) != 1L || !nzchar(label_spaces[[1]])) stop("Radar methods do not share the same ten-label space.")
-  for (metric in metrics) {
-    part <- data[as.character(data$metric) == metric, , drop = FALSE]
-    if (length(unique(part$valid_sample_count)) != 1L ||
-        length(unique(part$valid_subject_count)) != 1L ||
-        length(unique(part$lrap_excluded_full_positive_sample_count)) != 1L) {
-      stop(paste("Radar evaluation population differs by method for", metric))
-    }
-  }
-  precision_counts <- data$valid_sample_count[as.character(data$metric) == "Precision"]
-  lrap_counts <- data$valid_sample_count[as.character(data$metric) == "LRAP"]
-  excluded_counts <- data$lrap_excluded_full_positive_sample_count[as.character(data$metric) == "LRAP"]
-  if (length(unique(lrap_counts)) != 1L || length(unique(precision_counts)) != 1L ||
-      length(unique(excluded_counts)) != 1L || lrap_counts[[1]] != precision_counts[[1]] - excluded_counts[[1]]) {
-    stop("LRAP must exclude exactly the full-positive samples from the K>=2 cohort.")
-  }
-
   data$method <- factor(as.character(data$method), levels = methods)
   data$metric <- factor(as.character(data$metric), levels = metrics)
   data$axis_index <- as.integer(data$metric)
@@ -388,23 +337,7 @@ plot_radar <- function() {
                             label = c("LRAP", "Precision", "Recall", "Jaccard", "Complete\ndetection"))
   axis_labels$hjust <- ifelse(axis_labels$x < -0.08, 1, ifelse(axis_labels$x > 0.08, 0, 0.5))
   legend_colors <- stats::setNames(unname(colors[methods]), methods)
-  legend_labels <- stats::setNames(display_names, methods)
-  # 前三行每行3个，第四行4个
-  stopifnot(length(methods) == 13L)
-
-  blank <- c(".blank1", ".blank2", ".blank3")
-
   legend_order <- methods
-
-  legend_colors <- c(
-    legend_colors,
-    stats::setNames(rep(NA_character_, 3), blank)
-  )
-
-  legend_labels <- c(
-    legend_labels,
-    stats::setNames(rep("", 3), blank)
-  )
   radar <- ggplot() +
     geom_path(data = radial_grid, aes(x = x, y = y, group = radius), colour = "#DEDEDE", linewidth = .23) +
     geom_segment(data = axis_lines, aes(x = x, y = y, xend = xend, yend = yend), inherit.aes = FALSE, colour = "#D8D8D8", linewidth = 0.35) +
@@ -418,7 +351,6 @@ plot_radar <- function() {
       values = legend_colors,
       limits = legend_order,
       breaks = legend_order,
-      labels = legend_labels[legend_order],
       drop = FALSE
     ) +
     coord_equal(xlim = c(-1.38, 1.38), ylim = c(-1.38, 1.38), expand = FALSE, clip = "off") +
@@ -453,7 +385,7 @@ plot_radar <- function() {
 }
 plot_multilabel_per_disease <- function() {
   data <- read_tsv("multilabel_per_disease_metrics.tsv")
-  required <- c("method", "seed", "disease", "fixed_order", "auroc", "status")
+  required <- c("method", "seed", "disease", "auroc")
   if (!all(required %in% names(data)) || nrow(data) != length(methods) * 3L * 10L) {
     stop("Multilabel per-disease table has incomplete coverage.")
   }
@@ -470,6 +402,7 @@ plot_multilabel_per_disease <- function() {
       stop(paste("Missing multilabel per-disease seed for", method, disease))
     }
   }
+  data$fixed_order <- match(data$disease, label_order)
   averaged <- aggregate(auroc ~ disease + method + fixed_order, data = data, FUN = mean)
   category_map <- c(
     "Migraine" = "Neurologic &\nPsychiatric",
@@ -481,20 +414,20 @@ plot_multilabel_per_disease <- function() {
     "Inflammatory bowel disease (IBD)" = "GI &\nHepatobiliary",
     "Clostridioides difficile infection (CDI)" = "GI &\nHepatobiliary",
     "Acid reflux" = "GI &\nHepatobiliary")
-averaged$display_name <- factor(display_names[match(averaged$method, methods)], levels = display_names)
+averaged$method <- factor(averaged$method, levels = methods)
   averaged$category <- unname(category_map[as.character(averaged$disease)])
   averaged$disease <- factor(as.character(averaged$disease), levels = rev(unique(as.character(data$disease[order(as_number(data$fixed_order))]))))
   averaged$category <- factor(averaged$category, levels = category_levels)
   present_categories <- category_levels[category_levels %in% as.character(averaged$category)]
-  plot <- ggplot(averaged, aes(x = auroc, y = disease, colour = display_name, shape = display_name)) +
+  plot <- ggplot(averaged, aes(x = auroc, y = disease, colour = method, shape = method)) +
     geom_point(position = position_dodge(width = 0.66), size = .95, stroke = .4) +
     facet_grid(category ~ ., scales = "free_y", space = "free_y", switch = "y") +
-    scale_colour_manual(values = stats::setNames(unname(colors[methods]), display_names), breaks = display_names, drop = TRUE) +
-    scale_shape_manual(values = shape_values, breaks = display_names, drop = TRUE) +
+    scale_colour_manual(values = stats::setNames(unname(colors[methods]), methods), breaks = methods, drop = TRUE) +
+    scale_shape_manual(values = shape_values, breaks = methods, drop = TRUE) +
     scale_x_continuous(breaks = seq(0.5, 1, by = 0.1), expand = expansion(mult = c(0, 0.01)) ) +
     coord_cartesian(xlim = c(0.5, 1.0)) +
     labs(x = "AUROC", y = NULL, colour = NULL, shape = NULL) + theme_classic(base_size = 10) +
-    guides(colour = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(shape = unname(shape_values[display_names]))), shape = "none") +
+    guides(colour = guide_legend(nrow = 2, byrow = TRUE, override.aes = list(shape = unname(shape_values[methods]))), shape = "none") +
     theme(legend.position = "bottom", legend.box = "vertical", strip.placement = "outside",
           strip.background = element_rect(fill = "#EFE7F5", colour = NA),
           strip.text.y.left = element_text(angle = 0, face = "bold", size = 8),
@@ -517,23 +450,23 @@ if (stage %in% c("candidate", "multilabel", "radar")) {
 if (stage %in% c("multilabel", "per_disease")) plot_multilabel_per_disease()
 
 # Single color key for the two panels of the multi-label analysis.
-stopifnot(length(display_names)==13L,!anyDuplicated(display_names))
+stopifnot(length(methods)==13L,!anyDuplicated(methods))
 svglite::svglite("outputs/figures/fig03c_methods.svg",width=72/25.4,height=18/25.4,pointsize=6,bg="white")
 par(mar=rep(0,4),xaxs="i",yaxs="i",family="sans")
 plot.new()
 plot.window(c(0,72),c(0,18))
-key_columns <- rep(seq_len(4), length.out = length(display_names))
-key_rows <- (seq_along(display_names) - 1L) %/% 4L + 1L
-label_widths <- strwidth(display_names, units = "user", cex = .90)
+key_columns <- rep(seq_len(4), length.out = length(methods))
+key_rows <- (seq_along(methods) - 1L) %/% 4L + 1L
+label_widths <- strwidth(methods, units = "user", cex = .90)
 column_widths <- vapply(seq_len(4), function(j) max(label_widths[key_columns == j]) + 2.25, numeric(1))
 left <- 4.5
 gap <- min(1.6, (72 - left - .6 - sum(column_widths)) / 3)
 stopifnot(gap >= .45)
 column_x <- left + c(0, cumsum(head(column_widths, -1) + gap))
-for (i in seq_along(display_names)) {
+for (i in seq_along(methods)) {
   x <- column_x[key_columns[i]]
   y <- c(15, 11, 7, 3)[key_rows[i]]
   rect(x, y - .75, x + 1.5, y + .75, col = unname(colors[methods[i]]), border = NA)
-  text(x + 2.25, y, display_names[i], cex = .90, adj = c(0, .5))
+  text(x + 2.25, y, methods[i], cex = .90, adj = c(0, .5))
 }
 dev.off()

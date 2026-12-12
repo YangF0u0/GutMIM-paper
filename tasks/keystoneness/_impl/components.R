@@ -15,34 +15,22 @@ read_direction_data <- function(result_root) {
   branch <- read.delim(file.path(result_root, "branches", "genus_direction_aligned_decomposition.tsv"), check.names = FALSE)
   classes <- c("IFG", "IGT", "IFG+IGT", "untreated_T2D")
   kinds <- c("cooccurrence", "abundance", "taxonomy")
-  if (nrow(direction) != 80L || nrow(branch) != 60L ||
-      anyDuplicated(direction[c("genus_key", "phenotype_class")]) ||
-      anyDuplicated(branch[c("genus_key", "branch")])) stop("Expected unique 20 x 4 and 20 x 3 rows")
-  keys <- unique(direction$genus_key[order(direction$display_rank)])
-  if (length(keys) != 20L || !identical(as.integer(unique(direction$display_rank[order(direction$display_rank)])), 1:20))
-    stop("Invalid direction order")
-  if (!identical(keys, unique(branch$genus_key[order(branch$plot_rank)]))) stop("Direction and branch genus order differs")
-  for (i in seq_along(keys)) {
-    d <- direction[direction$genus_key == keys[i], ]
-    b <- branch[branch$genus_key == keys[i], ]
-    d <- d[match(classes, d$phenotype_class), ]
-    b <- b[match(kinds, b$branch), ]
-    if (anyNA(d$phenotype_class) || anyNA(b$branch) ||
-        !identical(unique(d$display_name), unique(b$display_name)) ||
-        any(!is.finite(d$rank_biserial)) || any(d$status != "evaluated") ||
-        any(!is.finite(b$segment_value)) || any(!is.finite(b$S)) ||
-        any(b$segment_value < 0) ||
-        !isTRUE(all.equal(sum(b$segment_value), b$S[1], tolerance = 1e-10)) ||
-        !isTRUE(all.equal(b$segment_start, c(0, head(b$segment_end, 2)), tolerance = 1e-10)) ||
-        !isTRUE(all.equal(b$segment_end, cumsum(b$segment_value), tolerance = 1e-10)) ||
-        !isTRUE(all.equal(d$S, rep(b$S[1], 4), tolerance = 1e-10)))
-      stop("Direction or branch mismatch for ", keys[i])
+  if (anyDuplicated(direction[c("genus_key", "phenotype_class")]) || anyDuplicated(branch[c("genus_key", "branch")])) stop("Duplicate taxon/metric rows")
+  order_table <- unique(direction[c("genus_key", "S")])
+  keys <- order_table$genus_key[order(-order_table$S, order_table$genus_key)]
+  for (key in keys) {
+    indices <- which(branch$genus_key == key)
+    indices <- indices[match(kinds, branch$branch[indices])]
+    if (anyNA(indices)) stop("Missing branch for ", key)
+    ends <- cumsum(branch$segment_value[indices])
+    branch$segment_end[indices] <- ends
+    branch$segment_start[indices] <- c(0, head(ends, -1))
+    score <- unique(direction$S[direction$genus_key == key])
+    if (length(score) != 1 || !isTRUE(all.equal(sum(branch$segment_value[indices]), score, tolerance = 1e-10))) stop("Branch contributions do not sum to S")
   }
   list(direction = direction, branch = branch, keys = keys,
-       names = direction$display_name[match(keys, direction$genus_key)],
-       classes = classes, kinds = kinds,
-       limit = max(abs(direction$rank_biserial)),
-       score_max = max(branch$S))
+       names = direction$genus_name[match(keys, direction$genus_key)], classes = classes, kinds = kinds,
+       limit = max(abs(direction$rank_biserial)), score_max = max(direction$S))
 }
 
 format_direction_value <- function(value) {

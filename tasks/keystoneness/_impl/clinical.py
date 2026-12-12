@@ -25,8 +25,8 @@ def run(args):
             x=part[variable].to_numpy(float);y=part.auc_glucose.to_numpy(float);keep=np.isfinite(x)&np.isfinite(y)
             status='evaluated' if keep.sum()>=3 and np.ptp(x[keep])>0 and np.ptp(y[keep])>0 else 'insufficient_variation'
             rho,p=spearmanr(x[keep],y[keep]) if status=='evaluated' else (np.nan,np.nan)
-            rows.append(dict(genus_key=key,variable=variable,endpoint='auc_glucose',samples=int(keep.sum()),spearman_r=rho,p_value=p,status=status))
+            rows.append(dict(genus_key=key,variable=variable,endpoint='auc_glucose',samples=int(keep.sum()),spearman_r=rho,p_value=p))
         for phenotype,subset in part.groupby('phenotype_class'): detection.append(dict(genus_key=key,phenotype=phenotype,samples=len(subset),detected=int((subset.abundance>0).sum()),detection_rate=float((subset.abundance>0).mean())))
     out=task_root('keystoneness')/'outputs/clinical';save_table(out/'associations.tsv',rows);save_table(out/'detection.tsv',detection)
 def summarize(args):
-    out=task_root('keystoneness')/'outputs/clinical';frame=table(out/'associations.tsv');save_table(out/'summary.tsv',[dict(genera=frame.genus_key.nunique(),evaluated=int((frame.status=='evaluated').sum()))])
+    out=task_root('keystoneness')/'outputs/clinical';frame=table(out/'associations.tsv');save_table(out/'summary.tsv',[dict(genera=frame.genus_key.nunique(),evaluated=int(pd.to_numeric(frame.spearman_r,errors='coerce').notna().sum()))])

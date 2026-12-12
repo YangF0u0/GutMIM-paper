@@ -27,3 +27,5 @@ def summarize(args):
     invoke(aggregate)
     invoke(direction)
     invoke(decompose)
+    from common.plot_tables import export_analysis
+    export_analysis(TASK/'outputs/results/analysis',TASK/'outputs/tables')

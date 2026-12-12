@@ -1,5 +1,5 @@
-phenotype_class	reference_class	detected_group	total_group	detected_reference	total_reference	p_raw	p_holm	method
-IFG	normal_glycemia	34	52	170	214	0.043291633843049536	0.1298749015291486	two-sided Fisher exact test; Holm across four Gemella comparisons
-IGT	normal_glycemia	30	42	170	214	0.30646294852280825	0.61292589704561651	two-sided Fisher exact test; Holm across four Gemella comparisons
-IFG+IGT	normal_glycemia	49	57	170	214	0.34454102524968711	0.61292589704561651	two-sided Fisher exact test; Holm across four Gemella comparisons
-untreated_T2D	normal_glycemia	28	48	170	214	0.0046527560652454714	0.018611024260981886	two-sided Fisher exact test; Holm across four Gemella comparisons
+phenotype_class	reference_class	p_raw	p_holm
+IFG	normal_glycemia	0.043291633843049536	0.1298749015291486
+IGT	normal_glycemia	0.30646294852280825	0.61292589704561651
+IFG+IGT	normal_glycemia	0.34454102524968711	0.61292589704561651
+untreated_T2D	normal_glycemia	0.0046527560652454714	0.018611024260981886

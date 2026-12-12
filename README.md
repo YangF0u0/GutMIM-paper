@@ -158,3 +158,5 @@ sbatch remaining_submit.slurm
 
 The validation report is written to `manifests/remaining_runtime_checks.json`; synthetic data, models, and results are removed automatically.
 This check uses a small randomly initialized model with the existing frozen priors; it does not train on real cohorts.
+
+Plotting tables contain only identifiers, groups, and plotted metrics. Method labels are already the figure labels; no renaming is required in R. Colors are kept separately in `manifests/plot_methods.tsv`.

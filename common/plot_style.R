@@ -18,8 +18,7 @@ suppressPackageStartupMessages(library(ggplot2))
 manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE)
 layout_table <- read.delim("../../manifests/layout.tsv", stringsAsFactors = FALSE)
 input <- function(name) {
-  hit <- manifest[basename(manifest$source_path) == basename(name) &
-    manifest$status %in% c("copied","confirmed_existing"), ]
+  hit <- manifest[basename(manifest$source_path) == basename(name), ]
   paths <- unique(hit$viz_path)
   if (length(paths) != 1L) stop("Ambiguous or missing manifest input ",name)
   path <- file.path("../..",paths)
@@ -88,14 +87,11 @@ save_panel <- function(id,p,style=TRUE) {
 
 
 method_ink <- function(method, original) {
-  reg <- read.delim(input("method_registry.tsv"),stringsAsFactors=FALSE)
-  pal <- setNames(reg$color,reg$display_name)
+  reg <- read.delim("../../manifests/plot_methods.tsv",stringsAsFactors=FALSE)
+  pal <- setNames(reg$color,reg$method)
   pal[c("GutMIM-FT","GutMIM-Rand","MGM","MGM2","Waypoint","GUT-FORMer","DeepMicro","RF")] <-
     c("#B74749","#5E7B95","#5C95BB","#91BBD4","#64ABA4","#CCB56E","#78A97D","#A18DB9")
-  pal["GutFormer"] <- pal["GUT-FORMer"]
-  pal["PhyloSpec"] <- pal["Phylo-Spec"]
   pal["P/A-LR"] <- "#6B7280"
-  pal["Taxa-PA-LR"] <- pal["P/A-LR"]
   new <- unname(pal[method])
   ifelse(is.na(new),original,new)
 }

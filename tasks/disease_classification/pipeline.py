@@ -43,7 +43,7 @@ def summarize(args):
         split=json.loads((source_root()/'data/eval_data/split_manifest.json').read_text())
         for row in templates:
             row=dict(row);seed=int(row['seed']);disease=row['disease']
-            if row['status']=='evaluable':
+            if pd.notna(pd.to_numeric(row['auroc'],errors='coerce')):
                 root=TASK/'outputs/models/single_label'/stable_slug(disease)/'GutMIM-FT'/f'seed_{seed}'
                 manifest=json.loads((root/'run_manifest.json').read_text());pred=root/'predictions.tsv'
                 if sha256_file(pred)!=manifest['prediction_sha256']:raise ValueError('OOF prediction hash mismatch')
@@ -55,12 +55,13 @@ def summarize(args):
                 values[disease,seed]=(row['auroc'],row['average_precision'])
             per.append(row)
         for row in macros:
-            axis=json.loads(row['common_axis']);seed=int(row['seed']);pairs=[values[d,seed] for d in axis]
+            seed=int(row['seed']);axis=[d for d,s in values if s==seed];pairs=[values[d,seed] for d in axis]
             row['single_label_macro_auroc']=macro_mean([v[0] for v in pairs])
             row['single_label_macro_average_precision']=macro_mean([v[1] for v in pairs])
         out=TASK/'outputs/tables';out.mkdir(parents=True,exist_ok=True)
-        write_tsv(out/'single_label_per_disease_metrics.tsv',per,list(per[0]))
-        write_tsv(out/'single_label_macro_summary.tsv',macros,list(macros[0]))
+        from common.plot_tables import export_table
+        export_table(out/'single_label_per_disease_metrics.tsv',per)
+        export_table(out/'single_label_macro_summary.tsv',macros)
         return
     from tasks.disease_classification._impl.metrics import load_multilabel_context,validate_method_run,write_tsv,MODELS
     from tasks.disease_classification._impl.summary import compute_per_disease_and_summary
@@ -72,4 +73,5 @@ def summarize(args):
         frame[column]=pd.to_numeric(frame[column],errors='raise')
     per,summary,_,_,radar,_=compute_per_disease_and_summary(frame,context,'pilot OOF')
     out=TASK/'outputs/tables';out.mkdir(parents=True,exist_ok=True)
-    for name,values in [('multilabel_per_disease_metrics.tsv',per),('multilabel_summary.tsv',summary),('multilabel_radar_metrics.tsv',radar)]:write_tsv(out/name,values)
+    from common.plot_tables import export_table
+    for name,values in [('multilabel_per_disease_metrics.tsv',per),('multilabel_summary.tsv',summary),('multilabel_radar_metrics.tsv',radar)]:export_table(out/name,values)

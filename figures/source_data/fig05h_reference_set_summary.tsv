@@ -1,15 +1,15 @@
-method_id	requested_k	reference_set	actual_candidate_n	original_reference_record_n	resolved_reference_record_n	unique_reference_genus_n	intersection_n	union_n	jaccard	hit_fraction	status	candidate_source
-GutMIM-S	20	main_reference	20	14	14	13	7	26	0.2692307692307692	0.5384615384615384	scored	downstream/keystoneness_mechanisms/results/discovery/genus_phenotype_direction.tsv
-GutMIM-S	20	same_cohort_reference	20	4	4	4	1	23	0.043478260869565216	0.25	scored	downstream/keystoneness_mechanisms/results/discovery/genus_phenotype_direction.tsv
-MGM	20	main_reference	20	14	14	13	1	32	0.03125	0.07692307692307693	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-MGM	20	same_cohort_reference	20	4	4	4	0	24	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-MGM2	20	main_reference	20	14	14	13	1	32	0.03125	0.07692307692307693	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-MGM2	20	same_cohort_reference	20	4	4	4	0	24	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-Waypoint	20	main_reference	20	14	14	13	2	31	0.06451612903225806	0.15384615384615385	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-Waypoint	20	same_cohort_reference	20	4	4	4	0	24	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-GUT-FORMer	20	main_reference	20	14	14	13	6	27	0.2222222222222222	0.46153846153846156	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-GUT-FORMer	20	same_cohort_reference	20	4	4	4	2	22	0.09090909090909091	0.5	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-DKI	20	main_reference	20	14	14	13	0	33	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-DKI	20	same_cohort_reference	20	4	4	4	0	24	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-Top-down identification	20	main_reference	20	14	14	13	0	33	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
-Top-down identification	20	same_cohort_reference	20	4	4	4	0	24	0.0	0.0	scored	downstream/keystoneness_mechanisms/artifacts/methods/method_genus_rankings.tsv
+method	reference_set	requested_k	intersection_n	union_n	jaccard	hit_fraction
+GutMIM	main_reference	20	7	26	0.2692307692307692	0.5384615384615384
+GutMIM	same_cohort_reference	20	1	23	0.043478260869565216	0.25
+MGM	main_reference	20	1	32	0.03125	0.07692307692307693
+MGM	same_cohort_reference	20	0	24	0.0	0.0
+MGM2	main_reference	20	1	32	0.03125	0.07692307692307693
+MGM2	same_cohort_reference	20	0	24	0.0	0.0
+Waypoint	main_reference	20	2	31	0.06451612903225806	0.15384615384615385
+Waypoint	same_cohort_reference	20	0	24	0.0	0.0
+GUT-FORMer	main_reference	20	6	27	0.2222222222222222	0.46153846153846156
+GUT-FORMer	same_cohort_reference	20	2	22	0.09090909090909091	0.5
+DKI	main_reference	20	0	33	0.0	0.0
+DKI	same_cohort_reference	20	0	24	0.0	0.0
+EPI	main_reference	20	0	33	0.0	0.0
+EPI	same_cohort_reference	20	0	24	0.0	0.0
