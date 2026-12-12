@@ -1,23 +1,23 @@
-# GutMIM-paper 使用示例
+# GutMIM-paper usage examples
 
-运行需要已有 GutMIM 研究源码（包含 `model/`）、冻结先验、模型权重和对应队列数据。
-将本仓库放在研究工程根目录的 `GutMIM-paper/` 下，沿用已有的数据与模型资产。
+Running these experiments requires the existing GutMIM research source tree (including `model/`), frozen priors, model weights, and the relevant cohort data.
+Place this repository at `GutMIM-paper/` under the research project root to reuse the existing data and model assets.
 
-各示例从本目录开始。先激活已有研究环境，并选择 Python：
+Start each example from this repository's root directory. Activate the existing research environment and select its Python executable:
 
 ```bash
 conda activate bioinfo
 export PAPER_PYTHON="$(command -v python)"
 ```
 
-原始数据和原实验目录保留原位；新结果写入各任务的 `outputs/`。
-疾病迁移与纵向分析复用原目录中已有的准备数据和划分。
-新增任务提交后依次完成准备、运行与汇总。
+Original data and experiment directories stay in place; new results are written to each task's `outputs/` directory.
+Disease transfer and longitudinal analysis reuse existing prepared inputs and splits.
+The six additional task scripts run preparation, computation, and summarization sequentially after submission.
 
-## 疾病分类：PRIME
+## Disease classification: PRIME
 
-从 `data/evaluation/PRIME_multilabel/` 的菌群丰度与疾病标签出发，
-得到每个样本的疾病概率、OOF 预测和分类指标。单标签使用已有单标签准备输入。
+Use microbiome abundances and disease labels from `data/evaluation/PRIME_multilabel/`
+to obtain sample-level disease probabilities, out-of-fold (OOF) predictions, and classification metrics. Single-label classification uses the existing single-label prepared inputs.
 
 ```bash
 cd tasks/disease_classification
@@ -27,22 +27,22 @@ for seed in 42 43 44; do
 done
 ```
 
-单标签将 `multilabel` 改为 `single`。三个种子完成后汇总：
+For single-label classification, replace `multilabel` with `single`. After all three seeds finish, summarize the results:
 
 ```bash
 sbatch --output=logs/summary_%j.out --error=logs/summary_%j.err \
   --wrap='"$PAPER_PYTHON" ../../run.py summarize --task . --label-mode multilabel'
 ```
 
-结果在 `outputs/models/` 和 `outputs/tables/`。
-多标签预测完成后，运行 `PAPER_SEED=42 sbatch submit.slurm --mode burden`，
-得到不同疾病负担下的精确率、召回率和 F1，写入 `outputs/burden/`。
+Results are written to `outputs/models/` and `outputs/tables/`.
+After multilabel prediction finishes, run `PAPER_SEED=42 sbatch submit.slurm --mode burden`
+to summarize precision, recall, and F1 by disease burden in `outputs/burden/`.
 
-## 疾病迁移：ASD 队列与 PRIME
+## Disease transfer: ASD cohorts and PRIME
 
-默认从 ASD 队列 PRJEB27306 训练，迁移到 PRJEB42687，
-得到目标队列的 ASD 概率、AUROC 和平衡准确率。数据位于 `data/evaluation/ASD_cohorts/`。
-跨疾病示例复用 PRIME 的已有划分，默认 SIBO → IBS。
+The default cohort example trains on ASD cohort PRJEB27306 and transfers to PRJEB42687,
+producing target-cohort ASD probabilities, AUROC, and balanced accuracy. Data reside in `data/evaluation/ASD_cohorts/`.
+The cross-disease example reuses existing PRIME splits, with SIBO to IBS as the default transfer pair.
 
 ```bash
 cd tasks/disease_transfer
@@ -51,37 +51,37 @@ sbatch submit.slurm --mode cohort --seed 42
 sbatch submit.slurm --mode disease --seed 42
 ```
 
-## 代谢物预测：PRISM
+## Metabolite prediction: PRISM
 
-从 `data/evaluation/PRISM_NLIBD/` 的 `microbiome_PRISM.csv`、
-`metabolome_PRISM.csv` 和注释表出发，得到代谢物预测值与回归误差。
-拟合后可继续计算菌群表示与代谢物的距离相关关联。
+Use `microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and the annotation table
+in `data/evaluation/PRISM_NLIBD/` to obtain metabolite predictions and regression errors.
+After fitting, calculate distance-correlation associations between microbiome representations and metabolites.
 
 ```bash
 cd tasks/metabolite_prediction
 mkdir -p logs
 sbatch submit.slurm --mode regression --seed 42
-# 前一个任务完成后：
+# After the preceding job finishes:
 sbatch submit.slurm --mode associations --seed 42
 ```
 
-## 群落重建：Gut15 BHI
+## Community reconstruction: Gut15 BHI
 
-从 `data/evaluation/Gut15/PRJEB72096/` 的群落成员组合、丰度和菌株分类表出发，
-预测组成及 Bray–Curtis 误差；拟合后通过成员移除得到互作响应表。
+Use community membership, abundance, and strain taxonomy tables in `data/evaluation/Gut15/PRJEB72096/`
+to predict community composition and calculate Bray–Curtis error. After fitting, remove community members to obtain an interaction-response table.
 
 ```bash
 cd tasks/community_reconstruction
 mkdir -p logs
 sbatch submit.slurm --mode composition --seed 42
-# 前一个任务完成后：
+# After the preceding job finishes:
 sbatch submit.slurm --mode interactions --seed 42
 ```
 
-## 纵向分析：COCOA
+## Longitudinal analysis: COCOA
 
-从 `data/evaluation/COCOA/PRJEB41351/` 的纵向菌群和受试者信息出发，
-复用已有准备输入、受试者划分与 GMT 参考状态，得到年龄/表型预测、GMT 状态预测或相邻访视转移表。
+Use longitudinal microbiome and participant information from `data/evaluation/COCOA/PRJEB41351/`,
+together with existing prepared inputs, subject splits, and GMT reference states, to predict age and phenotype, predict GMT states, or summarize transitions between adjacent visits.
 
 ```bash
 cd tasks/temporal_dynamics
@@ -91,25 +91,25 @@ sbatch submit.slurm --mode stage --seed 42
 sbatch submit.slurm --mode transition --seed 42
 ```
 
-## FMT 重建：GutBugs
+## FMT reconstruction: GutBugs
 
-从 `data/evaluation/GutBugs/` 的 `gutbugs_metaphlan_table.tsv` 和
-`gutbugs_sampledata.tsv` 出发，匹配受体与供体，预测随访菌群组成。
-拟合后可提取 MVM 移除响应网络与 K/C 注意力分解。
+Use `gutbugs_metaphlan_table.tsv` and `gutbugs_sampledata.tsv` in `data/evaluation/GutBugs/`
+to match recipients with donors and predict follow-up community composition.
+After fitting, extract MVM removal-response networks and K/C attention decompositions.
 
 ```bash
 cd tasks/fmt_reassembly
 mkdir -p logs
 sbatch submit.slurm --mode prediction --seed 42
-# 前一个任务完成后，分别运行：
+# After the preceding job finishes, run each analysis separately:
 sbatch submit.slurm --mode network --seed 42
 sbatch submit.slurm --mode attention --seed 42
 ```
 
-## 表征分析：以 COCOA 为例
+## Representation analysis: COCOA example
 
-从已有 COCOA 丰度表出发，输出样本嵌入、PCA 坐标、门控权重；
-也可提取上下文 token 表示、逐 token 遮盖重建，以及丰度扰动下的表示稳定性。
+Use the existing COCOA abundance table to obtain sample embeddings, PCA coordinates, and gate weights.
+Additional modes extract contextual token representations, reconstruct individually masked tokens, and assess representation stability under abundance perturbations.
 
 ```bash
 cd tasks/representation
@@ -120,35 +120,35 @@ sbatch submit.slurm --mode reconstruction --seed 42
 sbatch submit.slurm --mode robustness --seed 42
 ```
 
-## Keystoneness：T2D 进展队列
+## Keystoneness: T2D progression cohort
 
-从 `data/evaluation/T2D_progression/PRJNA541332/` 的丰度、五分类标签和临床信息出发，
-输出样本/分类群 K/C 评分、属级表型方向及三分支分解。
+Use abundances, five-class phenotype labels, and clinical information from `data/evaluation/T2D_progression/PRJNA541332/`
+to obtain sample/taxon K/C scores, genus-level phenotype directions, and three-branch decompositions.
 
 ```bash
 cd tasks/keystoneness
 mkdir -p logs
 sbatch submit.slurm
-# 评分完成后，计算与葡萄糖 AUC 的关联和各表型的检出率：
+# After scoring finishes, calculate glucose AUC associations and phenotype-specific detection rates:
 sbatch submit.slurm --mode clinical
 ```
 
-## 查看结果与绘图
+## View results and plot
 
-新增六个任务的结果位于 `outputs/模式/seed_42/`：
-`predictions.tsv` 是预测，`metrics.tsv` 是指标；关联、网络、嵌入等另存为对应名称的表。
-在该任务目录绘制本次结果，例如：
+The six additional tasks write results to `outputs/<mode>/seed_42/`:
+`predictions.tsv` contains predictions and `metrics.tsv` contains metrics. Associations, networks, embeddings, and other outputs use descriptive filenames.
+Plot the current results from the relevant task directory, for example:
 
 ```bash
 conda run -n qiime Rscript plot.R regression 42
 ```
 
-将 `regression` 换为当前任务模式，生成同一结果目录下的 `results.pdf`。
-原疾病分类与 Keystoneness 的 `Rscript plot.R` 重绘冻结底表，目前仍需补齐 `svglite`。
-新增任务的训练参数按需通过 `--epochs`、`--batch-size`、`--learning-rate`、`--device` 调整；
-更换数据或队列时使用 `--config` 指定对应任务的 JSON。
+Replace `regression` with the current task mode to generate `results.pdf` in the same result directory.
+For the original disease classification and Keystoneness tasks, `Rscript plot.R` redraws frozen source tables; the existing R environment still needs `svglite`.
+For the additional tasks, adjust training with `--epochs`, `--batch-size`, `--learning-rate`, and `--device` as needed.
+Use `--config` to select a task-specific JSON configuration when changing datasets or cohorts.
 
-## 模拟数据检查
+## Synthetic data check
 
 ```bash
 cd validation
@@ -156,5 +156,5 @@ mkdir -p logs
 sbatch remaining_submit.slurm
 ```
 
-验证报告在 `manifests/remaining_runtime_checks.json`；模拟数据、模型和结果自动清理。
-此检查使用小型随机模型与现有冻结先验，未运行真实队列训练。
+The validation report is written to `manifests/remaining_runtime_checks.json`; synthetic data, models, and results are removed automatically.
+This check uses a small randomly initialized model with the existing frozen priors; it does not train on real cohorts.
