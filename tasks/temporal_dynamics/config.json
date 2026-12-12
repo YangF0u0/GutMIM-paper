@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "epochs": 20,
+  "batch_size": 8,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "patience": 5,
+  "max_len": 512,
+  "modes": [
+    "development",
+    "stage",
+    "transition"
+  ],
+  "default_mode": "development",
+  "prepared_root": "downstream/community_ecology/longitudinal_development",
+  "stage_order": [
+    "6m",
+    "12m",
+    "24m",
+    "36m"
+  ],
+  "phenotype_order": [
+    "healthy",
+    "mild AD",
+    "moderate-to-severe AD"
+  ],
+  "age_scale": 36.0,
+  "state_order": [
+    "GMT1",
+    "GMT2"
+  ],
+  "state_labels": "downstream/community_ecology/gmt_reference/tables/gmt_reference.csv",
+  "split_manifest": "downstream/community_ecology/longitudinal_development/inputs/cocoa/splits/subject_split_seed{seed}.json"
+}

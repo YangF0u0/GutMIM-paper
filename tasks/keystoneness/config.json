@@ -1,0 +1,26 @@
+{
+  "task": "t2d_keystoneness_five_class",
+  "class_order": [
+    "normal_glycemia",
+    "IFG",
+    "IGT",
+    "IFG+IGT",
+    "untreated_T2D"
+  ],
+  "training_scope": "full_cohort",
+  "seed": 42,
+  "epochs": 40,
+  "batch_size": 16,
+  "learning_rate": 5e-05,
+  "weight_decay": 0.01,
+  "max_len": 512,
+  "loss": "cross_entropy",
+  "adaptation": "formal_pretrained_qkv_lora_plus_trainable_fusion",
+  "input_features": "microbial_taxonomy_and_abundance_only",
+  "excluded_input_fields": [
+    "phenotype_class",
+    "class_index",
+    "auc_glucose",
+    "subject_id"
+  ]
+}

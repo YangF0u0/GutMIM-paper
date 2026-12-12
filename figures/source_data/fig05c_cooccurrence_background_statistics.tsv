@@ -1,0 +1,2 @@
+n_valid_carriers	n_included	n_low	n_high	shannon_median	log10_relative_center	log10_relative_sd	slope_low	slope_high	slope_difference	ci95_low	ci95_high	interaction_p	q_bh	q_status	df_residual	inference	interpretation
+410	338	169	169	2.93915113794013	-2.37460962561314	0.710041623038171	-0.67899094105962	-0.175363358916798	0.503627582142822	0.032786655723502	0.974468508562142	0.0361195632929586	0.877278863346428	verified_original_28_test_family	334	HC3 covariance; residual-df t inference; unadjusted 95% CI	Exploratory association stratified by community diversity

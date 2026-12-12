@@ -1,0 +1,15 @@
+{
+  "private_path_scan": "passed",
+  "credential_scan": "passed",
+  "sanitized_provenance_files": [
+    "figures/source_data/fig05a_genus_phenotype_direction.tsv",
+    "figures/source_data/fig05h_reference_set_summary.tsv",
+    "figures/source_data/fig05f_score_agreement_summary.tsv",
+    "figures/source_data/keystoneness/discovery/genus_phenotype_direction.tsv"
+  ],
+  "data_values_unchanged": true,
+  "original_source_files_verified": 47,
+  "research_assets": "external existing research workspace",
+  "model_weights_included": false,
+  "raw_cohorts_included": false
+}

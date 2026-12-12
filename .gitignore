@@ -1,0 +1,8 @@
+tasks/*/outputs/
+tasks/*/logs/
+__pycache__/
+*.pyc
+validation/logs/
+.Rhistory
+.RData
+Rplots.pdf

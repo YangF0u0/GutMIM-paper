@@ -1,0 +1,234 @@
+{
+  "status": "passed",
+  "mode_checks": [
+    {
+      "task": "disease_transfer",
+      "mode": "cohort",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "disease_transfer",
+      "mode": "disease",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "metabolite_prediction",
+      "mode": "regression",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "metabolite_prediction",
+      "mode": "associations",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "mode": "development",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "mode": "stage",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "mode": "transition",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "community_reconstruction",
+      "mode": "composition",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "community_reconstruction",
+      "mode": "interactions",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "fmt_reassembly",
+      "mode": "prediction",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "fmt_reassembly",
+      "mode": "network",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "fmt_reassembly",
+      "mode": "attention",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "representation",
+      "mode": "embedding",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "representation",
+      "mode": "context",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "representation",
+      "mode": "reconstruction",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "representation",
+      "mode": "robustness",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "disease_classification",
+      "mode": "burden",
+      "status": "passed",
+      "native_cohort_adapter": true
+    },
+    {
+      "task": "keystoneness",
+      "mode": "clinical",
+      "status": "passed",
+      "native_cohort_adapter": true
+    }
+  ],
+  "model": "random small research backbone with registered frozen priors",
+  "data": "synthetic native-format cohort fixtures",
+  "real_cohort_training": false,
+  "plots_executed": false,
+  "github_operations": false,
+  "temporary_copy_removed": true,
+  "pilot_source_unchanged": true,
+  "original_files_verified": 47,
+  "scientific_kernels_unchanged": 12,
+  "python_modules_compiled": 67,
+  "slurm_scripts_checked": 10,
+  "R_syntax_files": 16,
+  "configured_input_assets": [
+    {
+      "task": "disease_transfer",
+      "path": "downstream/disease_phenotyping/cross_cohort_transfer/runs/prepared_inputs.pt",
+      "exists": true
+    },
+    {
+      "task": "disease_transfer",
+      "path": "downstream/disease_phenotyping/cross_disease_transfer/runs/prepared_inputs.pt",
+      "exists": true
+    },
+    {
+      "task": "disease_transfer",
+      "path": "downstream/disease_phenotyping/cross_cohort_transfer/tables/process/split_manifest.json",
+      "exists": true
+    },
+    {
+      "task": "disease_transfer",
+      "path": "downstream/disease_phenotyping/cross_disease_transfer/runs/split_manifest.json",
+      "exists": true
+    },
+    {
+      "task": "metabolite_prediction",
+      "path": "data/evaluation/PRISM_NLIBD/microbiome_PRISM.csv",
+      "exists": true
+    },
+    {
+      "task": "metabolite_prediction",
+      "path": "data/evaluation/PRISM_NLIBD/metabolome_PRISM.csv",
+      "exists": true
+    },
+    {
+      "task": "metabolite_prediction",
+      "path": "data/evaluation/PRISM_NLIBD/metabolome_annotation.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/longitudinal_development/inputs/cocoa/counts.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/longitudinal_development/inputs/cocoa/taxonomy.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/longitudinal_development/inputs/cocoa/cohort_metadata.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/longitudinal_development/inputs/cocoa/source_counts.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/longitudinal_development/inputs/cocoa/source_taxonomy.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/gmt_reference/tables/gmt_reference.csv",
+      "exists": true
+    },
+    {
+      "task": "temporal_dynamics",
+      "path": "downstream/community_ecology/longitudinal_development/inputs/cocoa/splits/subject_split_seed42.json",
+      "exists": true
+    },
+    {
+      "task": "community_reconstruction",
+      "path": "data/evaluation/Gut15/PRJEB72096/bhi_relative_abundance.csv",
+      "exists": true
+    },
+    {
+      "task": "community_reconstruction",
+      "path": "data/evaluation/Gut15/PRJEB72096/metadata/strain_taxonomy_silva.csv",
+      "exists": true
+    },
+    {
+      "task": "community_reconstruction",
+      "path": "downstream/community_ecology/steady_state_prediction/inputs/splits/assembly_split_seed42.tsv",
+      "exists": true
+    },
+    {
+      "task": "fmt_reassembly",
+      "path": "data/evaluation/GutBugs/gutbugs_metaphlan_table.tsv",
+      "exists": true
+    },
+    {
+      "task": "fmt_reassembly",
+      "path": "data/evaluation/GutBugs/gutbugs_sampledata.tsv",
+      "exists": true
+    },
+    {
+      "task": "representation",
+      "path": "data/evaluation/COCOA/PRJEB41351/silva_species-table.csv",
+      "exists": true
+    }
+  ],
+  "all_default_input_assets_present": true,
+  "no_outputs_or_caches_in_pilot": true,
+  "repository_index_unchanged": true,
+  "personal_paths_check": "passed",
+  "post_run_changes": "usage examples and result plotting; burden run also writes its existing summary; syntax checked; CLI rejects unsupported overrides",
+  "original_experiment_files_and_results_unchanged": true,
+  "validation_logs_cleaned": true
+}

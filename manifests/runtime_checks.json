@@ -1,0 +1,54 @@
+{
+  "status": "computation_passed",
+  "data": "synthetic; no real cohort or trained weights loaded",
+  "model": {
+    "d_model": 32,
+    "num_layers": 1,
+    "initialization": "random",
+    "frozen_priors": "registered"
+  },
+  "classification": {
+    "samples": 30,
+    "labels": 10,
+    "seeds": [
+      42
+    ],
+    "folds": 5,
+    "epochs": 1,
+    "single_label_oof_rows": 30,
+    "multilabel_oof_rows": 300,
+    "summary_tables": 5
+  },
+  "keystoneness": {
+    "samples": 30,
+    "classes": 5,
+    "genera": 20,
+    "epochs": 40,
+    "taxon_score_rows": 600,
+    "direction_rows": 80,
+    "decomposition_rows": 60
+  },
+  "plotting_status": "failed_missing_dependency",
+  "plot_inputs": "adopted frozen drawing tables",
+  "plot_artifacts": {},
+  "numerical_equivalence_tested": false,
+  "github_operations": false,
+  "temporary_copy_removed": true,
+  "pilot_source_and_frozen_tables_unchanged": true,
+  "plotting_missing_dependency": "svglite",
+  "keystoneness_plotting_status": "not_run_after_classification_plot_failure",
+  "batch_exit_status": "failed_at_optional_plotting_after_both_computations_passed",
+  "evidence": "both computation completion assertions in captured Slurm output; missing R package in captured error",
+  "harness_refinement_after_run": "optional plotting and separate stage reporting; syntax checked",
+  "original_source_and_table_hashes_verified": 47,
+  "scientific_kernels_unchanged": 12,
+  "python_modules_compiled": 32,
+  "slurm_scripts_checked": 3,
+  "no_outputs_or_caches_in_pilot": true,
+  "repository_index_unchanged": true,
+  "fixes": [
+    "classification summary explicitly converts OOF numeric columns read from TSV"
+  ],
+  "validation_logs_cleaned": true,
+  "protocol_parameters_unchanged": true
+}

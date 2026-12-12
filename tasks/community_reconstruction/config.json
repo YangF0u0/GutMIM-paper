@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "device": "auto",
+  "epochs": 20,
+  "batch_size": 8,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "patience": 5,
+  "max_len": 512,
+  "modes": [
+    "composition",
+    "interactions"
+  ],
+  "default_mode": "composition",
+  "abundance": "data/evaluation/Gut15/PRJEB72096/bhi_relative_abundance.csv",
+  "taxonomy": "data/evaluation/Gut15/PRJEB72096/metadata/strain_taxonomy_silva.csv",
+  "strain_codes": [
+    "Eh",
+    "Efe",
+    "Csy",
+    "Bt",
+    "Cc",
+    "Bp",
+    "Csc",
+    "Efm",
+    "Chy",
+    "Efs",
+    "Cha",
+    "Bf",
+    "Fp",
+    "Bu",
+    "Pd"
+  ],
+  "split_table": "downstream/community_ecology/steady_state_prediction/inputs/splits/assembly_split_seed{seed}.tsv"
+}
