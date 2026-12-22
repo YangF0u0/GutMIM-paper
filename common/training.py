@@ -66,6 +66,7 @@ def fit_binary_adapter(context: Mapping[str, Any], records: Sequence[Mapping[str
     test_score = predict_binary_model(model, head, records, test_indices, device, config)
     target_path = Path(adapter_path)
     target_path.parent.mkdir(parents=True, exist_ok=True)
+    save_full_model = save_full_model or initialization == 'random_init'
     selected = best_model if save_full_model else {key: value for key, value in best_model.items() if key.startswith('fusion.') or 'lora_' in key}
     artifact = {'adapter_state': selected, 'head_state': best_head, 'adapter': adapter, 'best_validation_average_precision': best_ap}
     if save_full_model:
@@ -156,6 +157,7 @@ def fit_multilabel_adapter(context: Mapping[str, Any], records: Sequence[Mapping
     test_score = predict(test_indices)
     path = Path(adapter_path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    save_full_model = save_full_model or initialization == 'random_init'
     selected = best_model if save_full_model else {key: value for key, value in best_model.items() if key.startswith('fusion.') or 'lora_' in key}
     artifact = {'adapter_state': selected, 'head_state': best_head, 'adapter': adapter, 'classifier_head': head_type.__name__, 'best_validation_macro_average_precision': best_ap}
     if save_full_model:

@@ -61,6 +61,10 @@ def analyze_model(args):
                 values=np.asarray(reduced['abund_vals']);reduced['abund_vals']=(values-values.mean()).tolist()
                 perturbed,_=masked_log_reconstruction(model,reduced,device)
                 for target in keys:
-                    if target!=source: rows.append(dict(sample_id=data['sample_ids'][i],source=source,target=target,response=float(perturbed[target]-base[target]/(1-base[source]))))
+                    if target!=source:
+                        from common.interaction_response import relative_share_response
+                        retained_members=[key for key in keys if key!=source]
+                        _,_,response,issue=relative_share_response(base,perturbed,target,retained_members)
+                        if not issue: rows.append(dict(sample_id=data['sample_ids'][i],source=source,target=target,response=response))
     if not rows: raise ValueError('no eligible analysis records')
     ex.save_table(out/('attention.tsv' if cfg['mode']=='attention' else 'network.tsv'),rows)

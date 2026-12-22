@@ -211,7 +211,7 @@ def validate(paper, research, work, include_plots=False):
         for task in ("disease_classification", "keystoneness"):
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
             try:
-                subprocess.run(["conda", "run", "--no-capture-output", "-n", "qiime", "Rscript", str(clone / "tasks" / task / "plot.R")],
+                subprocess.run(["Rscript", str(clone / "tasks" / task / "plot.R")],
                                check=True, env=env, timeout=900)
                 images = [p for p in (clone / "tasks" / task / "outputs/figures").rglob("*")
                           if p.suffix in (".pdf", ".svg", ".png")]

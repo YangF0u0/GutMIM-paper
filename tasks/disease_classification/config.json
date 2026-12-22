@@ -46,9 +46,6 @@
     "lora_rank": 8,
     "lora_alpha": 16,
     "lora_dropout": 0.05,
-    "threshold": "per-label validation F1",
-    "deep_epochs": 80,
-    "deep_batch_size": 64,
-    "ae_epochs": 80
+    "threshold": "per-label validation F1"
   }
 }

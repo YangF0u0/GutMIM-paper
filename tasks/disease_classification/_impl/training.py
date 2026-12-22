@@ -127,7 +127,9 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
     val_score = infer(val_idx)
     test_score = infer(test_idx)
     adapter_path.parent.mkdir(parents=True, exist_ok=True)
-    selected = {k: v for k, v in best_state.items() if k.startswith('fusion.') or 'lora_' in k}
+    selected = best_state
+    if adaptation == 'pretrained':
+        selected = {k: v for k, v in best_state.items() if k.startswith('fusion.') or 'lora_' in k}
     torch.save({'adapter_state': selected, 'head_state': best_head, 'adapter': adapter, 'best_validation_macro_ap': best_ap}, adapter_path)
     return (val_score, test_score, {'adapter': adapter, 'best_validation_macro_ap': best_ap})
 

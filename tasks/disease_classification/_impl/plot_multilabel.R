@@ -153,46 +153,23 @@ save_plot <- function(plot, filename, width, height) {
 
 plot_macro_auroc <- function() {
   data <- read_tsv("multilabel_summary.tsv")
-  summary_required <- c("method", "seed", "common_axis_macro_auroc")
+  summary_required <- c("method", "seed", "full_ten_label_macro_auroc")
   if (!all(summary_required %in% names(data))) stop("Multilabel summary lacks required AUROC fields.")
   data$seed <- as_number(data$seed)
-  data$common_axis_macro_auroc <- as_number(data$common_axis_macro_auroc)
+  data$full_ten_label_macro_auroc <- as_number(data$full_ten_label_macro_auroc)
   expected_seeds <- c(42, 43, 44)
   summary_keys <- paste(as.character(data$method), data$seed, sep = "\r")
   expected_summary <- as.vector(outer(methods, expected_seeds, paste, sep = "\r"))
   if (nrow(data) != length(methods) * length(expected_seeds) || anyDuplicated(summary_keys) ||
-      !setequal(summary_keys, expected_summary) || any(!is.finite(data$common_axis_macro_auroc)) ||
-      any(data$common_axis_macro_auroc < 0 | data$common_axis_macro_auroc > 1)) {
+      !setequal(summary_keys, expected_summary) || any(!is.finite(data$full_ten_label_macro_auroc)) ||
+      any(data$full_ten_label_macro_auroc < 0 | data$full_ten_label_macro_auroc > 1)) {
     stop("Multilabel summary must contain three valid seeds for every registered method.")
   }
   macro_values <- vapply(methods, function(method) {
     part <- data[data$method == method, , drop = FALSE]
     if (!identical(sort(part$seed), expected_seeds)) stop(paste("Missing AUROC seed for", method))
-    mean(part$common_axis_macro_auroc)
+    mean(part$full_ten_label_macro_auroc)
   }, numeric(1))
-
-  single <- read_tsv("single_label_per_disease_metrics.tsv")
-  single_required <- c("method", "seed", "disease", "auroc")
-  if (!all(single_required %in% names(single))) stop("Single-label per-disease table lacks required fields.")
-  single$seed <- as_number(single$seed)
-  single_evaluable_flag <- is.finite(suppressWarnings(as.numeric(single$auroc)))
-  single_evaluable <- single[single_evaluable_flag, , drop = FALSE]
-  single_evaluable$auroc <- as_number(single_evaluable$auroc)
-  common_diseases <- sort(unique(as.character(single_evaluable$disease)))
-  if (length(common_diseases) != 7L ||
-      any(!single_evaluable$method %in% methods) ||
-      any(!single_evaluable$seed %in% expected_seeds) ||
-      any(!is.finite(single_evaluable$auroc) | single_evaluable$auroc < 0 | single_evaluable$auroc > 1)) {
-    stop("Single-label common-disease reference set is invalid.")
-  }
-  expected_single <- expand.grid(method = methods, disease = common_diseases, seed = expected_seeds,
-                                 stringsAsFactors = FALSE)
-  single_keys <- paste(single_evaluable$method, single_evaluable$disease, single_evaluable$seed, sep = "\r")
-  expected_single_keys <- paste(expected_single$method, expected_single$disease, expected_single$seed, sep = "\r")
-  if (nrow(single_evaluable) != nrow(expected_single) || anyDuplicated(single_keys) ||
-      !setequal(single_keys, expected_single_keys)) {
-    stop("Single-label common-disease table has incomplete method, disease, or seed coverage.")
-  }
 
   per_disease <- read_tsv("multilabel_per_disease_metrics.tsv")
   disease_required <- c("method", "seed", "disease", "auroc")
@@ -212,18 +189,18 @@ plot_macro_auroc <- function() {
       any(!is.finite(per_disease$auroc) | per_disease$auroc < 0 | per_disease$auroc > 1)) {
     stop("Multilabel per-disease table contains invalid keys or AUROC values.")
   }
-  per_disease <- per_disease[per_disease$disease %in% common_diseases, , drop = FALSE]
+  common_diseases <- diseases
   distribution <- aggregate(auroc ~ method + disease, data = per_disease, FUN = mean)
   distribution_sets <- split(as.character(distribution$disease), as.character(distribution$method))
   if (length(distribution_sets) != length(methods) ||
       any(!vapply(distribution_sets, function(x) setequal(unique(x), common_diseases), logical(1)))) {
-    stop("Multilabel AUROC disease coverage differs from the shared single-label set.")
+    stop("Multilabel AUROC disease coverage differs from the ten-label set.")
   }
   disease_means <- vapply(methods, function(method) {
     mean(distribution$auroc[distribution$method == method])
   }, numeric(1))
   if (any(abs(disease_means - macro_values) > 1e-10)) {
-    stop("Multilabel common-axis macro AUROC differs from the mean across shared diseases.")
+    stop("Multilabel ten-label macro AUROC differs from the mean across ten diseases.")
   }
 
   plot_data <- data.frame(

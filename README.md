@@ -3,12 +3,14 @@
 Running these experiments requires the existing GutMIM research source tree (including `model/`), frozen priors, model weights, and the relevant cohort data.
 Place this repository at `GutMIM-paper/` under the research project root to reuse the existing data and model assets.
 
-Start each example from this repository's root directory. Activate the existing research environment and select its Python executable:
+Start each example from this repository's root directory. Install the Python dependencies in your chosen environment and select its Python executable:
 
 ```bash
-conda activate bioinfo
+python -m pip install -r requirements.txt
 export PAPER_PYTHON="$(command -v python)"
 ```
+
+Before submitting a task, check its dependencies and inputs with `python check_inputs.py --task disease_transfer` (replace the task name as needed).
 
 Original data and experiment directories stay in place; new results are written to each task's `outputs/` directory.
 Disease transfer and longitudinal analysis reuse existing prepared inputs and splits.
@@ -95,7 +97,7 @@ sbatch submit.slurm --mode transition --seed 42
 
 Use `gutbugs_metaphlan_table.tsv` and `gutbugs_sampledata.tsv` in `data/evaluation/GutBugs/`
 to match recipients with donors and predict follow-up community composition.
-After fitting, extract MVM removal-response networks and K/C attention decompositions.
+After fitting, extract MAM removal-response networks and K/C attention decompositions.
 
 ```bash
 cd tasks/fmt_reassembly
@@ -140,11 +142,11 @@ The six additional tasks write results to `outputs/<mode>/seed_42/`:
 Plot the current results from the relevant task directory, for example:
 
 ```bash
-conda run -n qiime Rscript plot.R regression 42
+Rscript plot.R regression 42
 ```
 
 Replace `regression` with the current task mode to generate `results.pdf` in the same result directory.
-For the original disease classification and Keystoneness tasks, `Rscript plot.R` redraws frozen source tables; the existing R environment still needs `svglite`.
+For the original disease classification and Keystoneness tasks, `Rscript plot.R` redraws frozen source tables; plotting requires the R packages `ggplot2` and `svglite`.
 For the additional tasks, adjust training with `--epochs`, `--batch-size`, `--learning-rate`, and `--device` as needed.
 Use `--config` to select a task-specific JSON configuration when changing datasets or cohorts.
 
@@ -160,3 +162,5 @@ The validation report is written to `manifests/remaining_runtime_checks.json`; s
 This check uses a small randomly initialized model with the existing frozen priors; it does not train on real cohorts.
 
 Plotting tables contain only identifiers, groups, and plotted metrics. Method labels are already the figure labels; no renaming is required in R. Colors are kept separately in `manifests/plot_methods.tsv`.
+
+The multilabel macro plot uses all ten disease labels. FMT removal responses use the signed, renormalized difference `(u - v) / (u + v)`.
