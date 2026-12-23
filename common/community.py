@@ -48,9 +48,9 @@ def load_bhi_observations(abundance_path: str | Path, taxonomy_path: str | Path,
         lineage = str(row['model_taxonomy']).strip().rstrip(';')
         species = str(row['paper_species']).strip()
         if 's__' not in lineage.split(';')[-1]:
-            lineage = f'{lineage};s__{species.replace(' ', '_')}'
+            lineage = f"{lineage};s__{species.replace(' ', '_')}"
         else:
-            lineage = ';'.join((f's__{species.replace(' ', '_')}' if part.startswith('s__') else part for part in lineage.split(';')))
+            lineage = ';'.join((f"s__{species.replace(' ', '_')}" if part.startswith('s__') else part for part in lineage.split(';')))
         lineages.append(lineage)
     membership = np.zeros((len(assembly_ids), len(codes)), dtype=bool)
     for row_index, assembly_id in enumerate(assembly_ids):

@@ -112,6 +112,6 @@ def main() -> None:
     if taxa is not None:
         unmapped = summarize_unmapped_mass(taxa)
         unmapped.to_csv(artifact_dir / 'unmapped_or_unresolved_taxon_mass.tsv', sep='\t', index=False)
-    print(f't2d_summary\tsamples={sample_count}\tgenera={sample_genus['genus_key'].nunique()}\theatmap={len(heatmap)}')
+    print(f"t2d_summary\tsamples={sample_count}\tgenera={sample_genus['genus_key'].nunique()}\theatmap={len(heatmap)}")
 if __name__ == '__main__':
     main()

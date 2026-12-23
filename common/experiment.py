@@ -20,7 +20,7 @@ def settings(name, args):
     return cfg
 
 def location(name, cfg):
-    return task_root(name) / 'outputs' / cfg['mode'] / f'seed_{cfg['seed']}'
+    return task_root(name) / 'outputs' / cfg['mode'] / f"seed_{cfg['seed']}"
 
 def context(cfg):
     return load_task_context(source_root())

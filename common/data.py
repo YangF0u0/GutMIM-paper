@@ -15,16 +15,16 @@ def validate_grouped_splits(manifest, sample_ids, independent_units):
     for split in split_folds:
         partitions = {name: list(split.get(f'{name}_ids', [])) for name in ('fit', 'validation', 'test')}
         if any((len(values) != len(set(values)) for values in partitions.values())):
-            raise ValueError(f'split fold {split.get('fold')} repeats a sample within a partition')
+            raise ValueError(f"split fold {split.get('fold')} repeats a sample within a partition")
         if any((sample not in sample_set for values in partitions.values() for sample in values)):
-            raise ValueError(f'split fold {split.get('fold')} contains an unknown sample')
+            raise ValueError(f"split fold {split.get('fold')} contains an unknown sample")
         combined = [sample for values in partitions.values() for sample in values]
         if len(combined) != len(sample_set) or set(combined) != sample_set:
-            raise ValueError(f'split fold {split.get('fold')} does not partition the full sample axis')
+            raise ValueError(f"split fold {split.get('fold')} does not partition the full sample axis")
         groups = {name: {unit_by_sample[sample] for sample in values} for name, values in partitions.items()}
         names = ('fit', 'validation', 'test')
         if any((groups[a] & groups[b] for i, a in enumerate(names) for b in names[i + 1:])):
-            raise ValueError(f'independent unit leaks across fit, validation, or test in fold {split.get('fold')}')
+            raise ValueError(f"independent unit leaks across fit, validation, or test in fold {split.get('fold')}")
         for sample in partitions['test']:
             test_counts[sample] += 1
             unit_test_fold_ids[unit_by_sample[sample]].add(int(split['fold']))

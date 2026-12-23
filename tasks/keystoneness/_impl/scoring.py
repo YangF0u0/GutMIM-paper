@@ -66,7 +66,7 @@ def main() -> None:
     branch_names = tuple((str(name) for name in model.fusion.branch_names))
     if set(branch_names) != set(SOURCES) or len(branch_names) != len(SOURCES):
         raise ValueError(f'unexpected model gate branches: {branch_names}')
-    class_columns = {name: f'prob_{re.sub('[^A-Za-z0-9]+', '_', name).strip('_').lower()}' for name in CLASS_ORDER}
+    class_columns = {name: f"prob_{re.sub('[^A-Za-z0-9]+', '_', name).strip('_').lower()}" for name in CLASS_ORDER}
     scored_by_sample = {}
     collector = PerformerAttentionCollector(model)
     collector.__enter__()

@@ -30,6 +30,6 @@ def main() -> None:
     context = project_context()
     records, _, _ = canonical_records(sample_ids, counts, features, context, source_id='t2d_keystoneness')
     artifact = fit_full_cohort_classifier(context, records, labels.to_numpy(dtype=int), sample_ids, class_names=class_names, seed=int(config['seed']), config=config, output_path=Path(args.output), device_name=args.device)
-    print(f'full_cohort_classifier\tsamples={len(sample_ids)}\tclasses={len(class_names)}\tq_update={artifact['lora_update_norms']['q']:.6g}\tk_update={artifact['lora_update_norms']['k']:.6g}')
+    print(f"full_cohort_classifier\tsamples={len(sample_ids)}\tclasses={len(class_names)}\tq_update={artifact['lora_update_norms']['q']:.6g}\tk_update={artifact['lora_update_norms']['k']:.6g}")
 if __name__ == '__main__':
     main()

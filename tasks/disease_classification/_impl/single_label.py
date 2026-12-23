@@ -49,7 +49,7 @@ def run_task(task: dict[str, str], task_file: Path) -> None:
     split_doc = read_json(prep_manifest)
     disease_split = split_doc['diseases'][disease]
     if disease_split['status'] != 'five_fold_grouped':
-        raise ValueError(f'{disease} is not eligible for the locked five-fold protocol: {disease_split['reason']}')
+        raise ValueError(f"{disease} is not eligible for the locked five-fold protocol: {disease_split['reason']}")
     payload = torch.load(prep, map_location='cpu', weights_only=False)
     ids = [str(x) for x in payload['sample_ids']]
     index = {sample: i for i, sample in enumerate(ids)}

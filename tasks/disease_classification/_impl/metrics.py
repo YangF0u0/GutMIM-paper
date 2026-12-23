@@ -75,7 +75,7 @@ def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
     split_sha = sha256_file(split_path)
     prepared_sha = sha256_file(prepared_path)
     if enforce_lock and split.get('split_payload_sha256') != LOCKED_SPLIT_SHA256:
-        raise ValueError(f'locked split mismatch: expected {LOCKED_SPLIT_SHA256}, observed {split.get('split_payload_sha256')}')
+        raise ValueError(f"locked split mismatch: expected {LOCKED_SPLIT_SHA256}, observed {split.get('split_payload_sha256')}")
     if prepared_sha != split.get('prepared_inputs_sha256'):
         raise ValueError('prepared_inputs.pt does not match runs/split_manifest.json')
     if split.get('split_payload_sha256') != fingerprint(split.get('split_fingerprint_payload')):

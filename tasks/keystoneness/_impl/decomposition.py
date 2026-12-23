@@ -152,6 +152,6 @@ def main() -> None:
     result = build(direction, heatmap)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(args.output, sep='\t', index=False, na_rep='')
-    print(f'direction_aligned_decomposition\tgenera={result['genus_key'].nunique()}\trows={len(result)}')
+    print(f"direction_aligned_decomposition\tgenera={result['genus_key'].nunique()}\trows={len(result)}")
 if __name__ == '__main__':
     main()

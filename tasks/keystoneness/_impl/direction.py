@@ -148,9 +148,9 @@ def _validate_selected_identities(selected: list[dict[str, object]], sample_scor
         names = {value.strip() for value in current['genus_name'].astype(str)}
         ids = {_finite_integer(value, f'{key} sample genus_taxon_id') for value in current['genus_taxon_id'].astype(str).unique()}
         if names != {str(candidate['genus_name']).strip()}:
-            raise ValueError(f'genus identity name mismatch for {key}: candidate={candidate['genus_name']!r}, sample scores={sorted(names)}')
+            raise ValueError(f"genus identity name mismatch for {key}: candidate={candidate['genus_name']!r}, sample scores={sorted(names)}")
         if ids != {int(candidate['genus_taxon_id'])}:
-            raise ValueError(f'genus identity id mismatch for {key}: candidate={candidate['genus_taxon_id']}, sample scores={sorted(ids)}')
+            raise ValueError(f"genus identity id mismatch for {key}: candidate={candidate['genus_taxon_id']}, sample scores={sorted(ids)}")
     return rows
 
 def _boolean_values(series: pd.Series, label: str) -> pd.Series:
@@ -296,8 +296,8 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     audit.to_csv(args.output_dir / 'genus_phenotype_direction_audit.tsv', sep='\t', index=False, na_rep='')
     result.to_csv(args.output_dir / 'genus_phenotype_direction.tsv', sep='\t', index=False, na_rep='')
-    print(f't2d_direction_summary\tselected={result['genus_key'].nunique()}\trows={len(result)}\tnamed_qualified={len(qualified)}\tfour_comparison_eligible={audit['S'].notna().sum()}')
+    print(f"t2d_direction_summary\tselected={result['genus_key'].nunique()}\trows={len(result)}\tnamed_qualified={len(qualified)}\tfour_comparison_eligible={audit['S'].notna().sum()}")
     for candidate in result.loc[result['phenotype_class'].eq('untreated_T2D')].to_dict('records'):
-        print(f'selected\tdisplay_rank={candidate['display_rank']}\tgenus_key={candidate['genus_key']}\tname={candidate['display_name']}\tS={candidate['S']}')
+        print(f"selected\tdisplay_rank={candidate['display_rank']}\tgenus_key={candidate['genus_key']}\tname={candidate['display_name']}\tS={candidate['S']}")
 if __name__ == '__main__':
     main()
