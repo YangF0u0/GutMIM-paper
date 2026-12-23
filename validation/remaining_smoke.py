@@ -15,7 +15,7 @@ def fixture(paper,research,work):
     exec(compile(code,'<synthetic fixture>','exec'),module.__dict__)
     return module.build_fixture(paper,research,work)
 
-def run_checks(paper,research,work,tasks=None):
+def run_checks(paper,research,work,tasks=None,modes=None):
     import numpy as np
     import pandas as pd
     import torch
@@ -125,6 +125,10 @@ def run_checks(paper,research,work,tasks=None):
     validation_records=[dict(r,split='validation') for r in records];torch.save(validation_records,shard)
     from gutmim.taxonomy import IDENTITY_CONTRACT
     dump(source/cfg['validation_token_manifest'],dict(schema='guttum.token_build.data_identity',identity_contract=IDENTITY_CONTRACT,max_len=512,shards=[str(shard)]))
+    eligible=[key for key in records[0]['data_taxon_keys'] if context['cooccurrence_map'].get(key,0) in context['cooccurrence_available']]
+    assert eligible,'fixture requires one target with a registered co-occurrence prior'
+    save(source/cfg['context_samples'],dict(sample_id=samples,subject_id=samples,target_taxon_key=[eligible[0]]*len(samples)),sep='\t')
+
 
     spec=importlib.util.spec_from_file_location('paper_cli',clone/'run.py');cli=importlib.util.module_from_spec(spec);spec.loader.exec_module(cli)
     checks=[]
@@ -133,6 +137,7 @@ def run_checks(paper,research,work,tasks=None):
     for name in names:
         cfg=json.loads((clone/'tasks'/name/'config.json').read_text())
         for mode in cfg['modes']:
+            if modes is not None and mode not in modes:continue
             for stage in ('prepare','run','summarize'):
                 with arguments([stage,'--task',str(clone/'tasks'/name),'--mode',mode,'--seed','42','--device','cpu']): cli.main()
             out=clone/'tasks'/name/'outputs'/mode/'seed_42';metrics=pd.read_csv(out/'metrics.tsv',sep='\t')
@@ -141,6 +146,8 @@ def run_checks(paper,research,work,tasks=None):
             if name=='community_reconstruction' and mode=='interactions': assert len(pd.read_csv(out/'interactions.tsv',sep='\t'))==210
             if name=='temporal_dynamics' and mode=='transition': assert len(pd.read_csv(out/'transitions.tsv',sep='\t'))>0
             extra={('metabolite_prediction','associations'):'associations.tsv',('fmt_reassembly','network'):'network.tsv',('fmt_reassembly','attention'):'attention.tsv',('representation','reconstruction'):'masked_reconstruction.tsv',('representation','robustness'):'robustness.tsv'}.get((name,mode))
+            if name=='representation' and mode=='context':
+                tokens=pd.read_csv(out/'contextual_tokens.tsv',sep='\t');assert len(tokens)==len(samples) and tokens.taxon_key.nunique()==1
             if extra:
                 frame=pd.read_csv(out/extra,sep='\t');assert len(frame)>0
                 if name=='fmt_reassembly' and mode=='attention': assert np.allclose(frame.K,frame[['C_cooccurrence','C_taxonomy','C_abundance']].sum(axis=1))
@@ -154,6 +161,7 @@ def run_checks(paper,research,work,tasks=None):
     save(clinical,[dict(sample_id=s,subject_id=s,genus_key='genus_'+str(j),abundance=float(counts[i,j]),C_cooccurrence=float(counts[i,j]/counts[i].sum()),auc_glucose=float(i),phenotype_class='group_'+str(i%5)) for i,s in enumerate(samples) for j in range(20)],sep='\t')
     for name,mode,inputfile in [('disease_classification','burden',burden),('keystoneness','clinical',clinical)]:
         if tasks is not None and name not in tasks:continue
+        if modes is not None and mode not in modes:continue
         for stage in ('prepare','run','summarize'):
             with arguments([stage,'--task',str(clone/'tasks'/name),'--mode',mode,'--input',str(inputfile)]): cli.main()
         result=clone/'tasks'/name/'outputs'/mode/('burden_summary.tsv' if mode=='burden' else 'associations.tsv')
@@ -166,6 +174,7 @@ def run_checks(paper,research,work,tasks=None):
 def main():
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--modes',nargs='+')
     parser.add_argument('--tasks',nargs='+',choices=['disease_classification','disease_transfer','metabolite_prediction','temporal_dynamics','community_reconstruction','fmt_reassembly','representation','keystoneness'])
     args=parser.parse_args()
     paper=Path(__file__).resolve().parents[1];research=Path(os.environ['GUTMIM_MODEL_DIR'])
@@ -173,7 +182,7 @@ def main():
     spec=spec_from_file_location('old_smoke',paper/'validation/smoke.py');old=module_from_spec(spec);spec.loader.exec_module(old)
     before=old.snapshot(paper);report={'status':'failed'}
     try:
-        with tempfile.TemporaryDirectory(prefix='gutmim_remaining_smoke_') as directory: report=run_checks(paper,research,Path(directory),args.tasks)
+        with tempfile.TemporaryDirectory(prefix='gutmim_remaining_smoke_') as directory: report=run_checks(paper,research,Path(directory),args.tasks,args.modes)
     finally:
         report['temporary_copy_removed']=True
         report['pilot_source_unchanged']=old.snapshot(paper)==before

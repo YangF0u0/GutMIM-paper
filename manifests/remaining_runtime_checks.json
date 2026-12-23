@@ -99,7 +99,7 @@
       "status": "not_rerun_after_request_table_interface_fix"
     }
   ],
-  "data": "synthetic native-format cohorts",
+  "data": "synthetic native-format cohorts, including the fixed context sample/target and token-shard interface",
   "model": "small random public GutMIM backbone with public frozen priors",
   "real_cohort_training": false,
   "private_research_model_imported": false,

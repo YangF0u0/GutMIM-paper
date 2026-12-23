@@ -27,7 +27,7 @@ def digest(path):
 def snapshot(root):
     return {p.relative_to(root).as_posix(): digest(p) for p in root.rglob("*")
             if p.is_file() and "__pycache__" not in p.parts
-            and "outputs" not in p.parts and "logs" not in p.parts
+            and "outputs" not in p.parts and "logs" not in p.parts and ".git" not in p.parts
             and p.name != "runtime_checks.json"}
 
 
@@ -40,7 +40,7 @@ def validate(paper, research, work, include_plots=False):
     torch.manual_seed(42)
     rng = np.random.default_rng(42)
     clone = work / "paper"
-    shutil.copytree(paper, clone, ignore=shutil.ignore_patterns("outputs", "logs", "__pycache__"))
+    shutil.copytree(paper, clone, ignore=shutil.ignore_patterns("outputs", "logs", "__pycache__", ".git"))
     fixture = work / "research"
     fixture.mkdir()
     os.environ["GUTMIM_DATA_ROOT"] = str(fixture)

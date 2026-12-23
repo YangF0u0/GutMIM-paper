@@ -29,13 +29,18 @@ def run(args):
         for start in range(0,len(data['sample_ids']),cfg['batch_size']):
             ix=np.arange(start,min(start+cfg['batch_size'],len(data['sample_ids'])))
             batch=ex.inputs(data,ix,model,device,cfg);result=model(batch);mask=batch['input_mask'].bool();hidden=result['hidden_states']
-            vectors.append(((hidden*mask[:,:,None]).sum(1)/mask.sum(1,keepdim=True).clamp_min(1)).cpu().numpy())
+            if cfg['mode']=='context':
+                positions=[data['records'][i]['data_taxon_keys'].index(data['context_target'][i]) for i in ix]
+                vectors.append(torch.stack([hidden[row,pos] for row,pos in enumerate(positions)]).cpu().numpy())
+            else:
+                vectors.append(((hidden*mask[:,:,None]).sum(1)/mask.sum(1,keepdim=True).clamp_min(1)).cpu().numpy())
             gates=result['gate_weights'].cpu().numpy();keys=model.fusion.branch_names
             for row,i in enumerate(ix):
                 valid=mask[row].cpu().numpy()
                 gate_rows.append(dict(sample_id=data['sample_ids'][i],**{name:float(gates[row,valid,j].mean()) for j,name in enumerate(keys)}))
                 if cfg['mode']=='context':
                     for pos,key in enumerate(data['records'][i]['data_taxon_keys']):
+                        if key!=data['context_target'][i]:continue
                         token_rows.append(dict(sample_id=data['sample_ids'][i],taxon_key=key,**{f'hidden_{j}':float(v) for j,v in enumerate(hidden[row,pos].cpu())}))
     np.save(out/'embeddings.npy',np.concatenate(vectors));ex.save_table(out/'gates.tsv',gate_rows)
     if token_rows:ex.save_table(out/'contextual_tokens.tsv',token_rows)

@@ -106,7 +106,45 @@ def fmt(cfg,ctx):
         time=np.asarray([r['time'] for r in rows]),y=np.stack([r['target'] for r in rows]),target_names=features,rows=rows,record_ids=allids,raw_values=matrix)
 
 def representation(cfg,ctx):
+    if cfg['mode']=='context':return context_selection(cfg,ctx)
     from common.abundance import read_abundance_matrix
     ids,features,x=read_abundance_matrix(resource(cfg['abundance']),cfg.get('sample_column','Sample'))
     records,_=encode_taxonomy_table(ids,features,x,'representation',ctx,max_len=cfg['max_len'])
     return dict(sample_ids=ids,groups=ids,records=records)
+
+
+def context_selection(cfg,ctx):
+    """Read the fixed sample/target selection without importing research code."""
+    import json
+    metadata=table(resource(cfg['context_samples']))
+    if metadata.empty or metadata.sample_id.duplicated().any() or metadata.target_taxon_key.nunique()!=1:
+        raise ValueError('context selection requires unique samples and one fixed target')
+    manifest_path=resource(cfg['context_token_manifest'])
+    manifest=json.loads(manifest_path.read_text())
+    wanted=set(metadata.sample_id.astype(str));found={}
+    # Load only one declared shard at a time, and stop once the selection is covered.
+    for value in manifest['shards']:
+        shard=__import__('pathlib').Path(value)
+        if not shard.is_absolute():shard=manifest_path.parent/shard
+        entries=torch.load(shard,map_location='cpu',weights_only=False)
+        for record in entries:
+            sample=str(record['sample_id'])
+            if sample in wanted:
+                if sample in found:raise ValueError('duplicate selected sample in token shards')
+                found[sample]=record
+        del entries
+        if set(found)==wanted:break
+    if set(found)!=wanted:raise ValueError('selected context samples are missing from token shards')
+    ids=metadata.sample_id.astype(str).tolist();targets=metadata.target_taxon_key.astype(str).tolist()
+    records=[found[sample] for sample in ids]
+    for record,target in zip(records,targets,strict=True):
+        if len(record['token_ids'])>cfg['max_len'] or target not in record['data_taxon_keys']:
+            raise ValueError('context target is outside the canonical top-k input')
+        pos=record['data_taxon_keys'].index(target);co_id=ctx['cooccurrence_map'].get(target,0)
+        if (record['token_ids'][pos]!=1 or record['data_taxon_ids'][pos]!=ctx['vocabulary'].data_taxon_id_by_key.get(target,0)
+                or record['data_residual_ids'][pos]!=ctx['vocabulary'].residual_id(target)
+                or record['cooccurrence_id'][pos]!=co_id or not record['co_available'][pos]
+                or co_id not in ctx['cooccurrence_available']):
+            raise ValueError('context target differs from the frozen model identity or co-occurrence prior')
+    groups=metadata.subject_id.astype(str).tolist() if 'subject_id' in metadata else ids
+    return dict(sample_ids=ids,groups=groups,records=records,context_target=targets)

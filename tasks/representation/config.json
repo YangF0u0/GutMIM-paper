@@ -30,5 +30,7 @@
   "mtm_mask_ratio": 0.15,
   "mvm_mask_ratio": 0.15,
   "eval_seed": 271828,
-  "huber_delta": 1.0
+  "huber_delta": 1.0,
+  "context_samples": "downstream/robust_representations/multi_source_inference/tables/branch_structure_validation/process/cooccurrence/contextual_token_selected_samples.tsv",
+  "context_token_manifest": "tokens/builds/silva_identity/manifest_resolved.json"
 }

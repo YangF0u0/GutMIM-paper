@@ -19,7 +19,8 @@ def required(task,cfg,mode=None):
     if task=='community_reconstruction':return [cfg['abundance'],cfg['taxonomy'],cfg['topology'],cfg['split_table'].format(seed=cfg['seed'])]
     if task=='fmt_reassembly':return [cfg['data_root']+'/'+s for s in ('gutbugs_metaphlan_table.tsv','gutbugs_sampledata.tsv')]
     if task=='representation':
-        keys={'embedding':'abundance','context':'abundance','ecology':'ecological_cases','robustness':'technical_cases','reconstruction':'validation_token_manifest'}
+        if mode=='context':return [cfg['context_samples'],cfg['context_token_manifest']]
+        keys={'embedding':'abundance','context':'context_samples','ecology':'ecological_cases','robustness':'technical_cases','reconstruction':'validation_token_manifest'}
         return [cfg[keys[mode or cfg['default_mode']]]]
     return ['data/evaluation/T2D_progression/PRJNA541332/'+s for s in ('asv_table.csv','label.csv','PRJNA541332_metadata.csv')]
 

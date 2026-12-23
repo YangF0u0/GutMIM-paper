@@ -112,9 +112,7 @@ The default TF36 case uses its held-out-batch model for observed donor-pool, rec
 
 ## Frozen representations: validation reconstruction, SHIME and HMC
 
-`embedding` and `context` use the configured abundance table (COCOA by default) and return sample or contextual taxon vectors. `reconstruction` uses the frozen validation token manifest under `tokens/builds/silva_identity/`, deterministic native MTM/MAM masks, and independent single-target joint views. It reports native losses and filtered complete-path top-k accuracy.
-
-For the manuscript context panels, supply the frozen selected profiles as the configured abundance table or an `input_bundle`; the default COCOA input is a general extraction example.
+`embedding` uses the configured abundance table (COCOA by default). `context` reuses the manuscript's fixed cross-source sample/target selection in `context_samples` and its canonical token manifest in `context_token_manifest`; it returns the selected target taxon's contextual vector for each sample. `reconstruction` uses the frozen validation token manifest under `tokens/builds/silva_identity/`, deterministic native MTM/MAM masks, and independent single-target joint views. It reports native losses and filtered complete-path top-k accuracy.
 
 `ecology` uses prepared ecological cases including SHIME, retaining the fixed candidate neighborhoods that exclude the same independent unit. `robustness` uses prepared technical cases, including paired taxonomy and measured HMC assay views. Abundance noise and dropout are applied before top-512 selection. Stability is separated by independence group.
 
