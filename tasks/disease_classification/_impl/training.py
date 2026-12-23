@@ -129,7 +129,7 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
     adapter_path.parent.mkdir(parents=True, exist_ok=True)
     selected = best_state
     if adaptation == 'pretrained':
-        selected = {k: v for k, v in best_state.items() if k.startswith('fusion.') or 'lora_' in k}
+        selected = {k: v for k, v in best_state.items()}
     torch.save({'adapter_state': selected, 'head_state': best_head, 'adapter': adapter, 'best_validation_macro_ap': best_ap}, adapter_path)
     return (val_score, test_score, {'adapter': adapter, 'best_validation_macro_ap': best_ap})
 
@@ -174,7 +174,7 @@ def main():
         raise ValueError('prepared independent-unit mapping contains an empty unit')
     validate_grouped_splits(manifest, ids, independent_units)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    context = load_task_context(ROOT, cfg['model_contract'])
+    context = load_task_context(ROOT)
     rows = []
     output_root = args.output_root.expanduser().resolve() if args.output_root else MODELS
     run_dir = output_root / method.replace(' ', '_') / f'seed_{args.seed}'

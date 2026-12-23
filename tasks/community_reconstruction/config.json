@@ -1,11 +1,11 @@
 {
   "seed": 42,
   "device": "auto",
-  "epochs": 20,
-  "batch_size": 8,
+  "epochs": 200,
+  "batch_size": 16,
   "learning_rate": 0.0001,
   "weight_decay": 0.01,
-  "patience": 5,
+  "patience": 30,
   "max_len": 512,
   "modes": [
     "composition",
@@ -31,5 +31,21 @@
     "Bu",
     "Pd"
   ],
-  "split_table": "downstream/community_ecology/steady_state_prediction/inputs/splits/assembly_split_seed{seed}.tsv"
+  "split_table": "downstream/community_ecology/steady_state_prediction/inputs/splits/assembly_split_seed{seed}.tsv",
+  "head_learning_rate": 0.0003,
+  "adapter_learning_rate": 3e-06,
+  "bray_loss_weight": 2.0,
+  "phylogeny_loss_weight": 0.01,
+  "phylogeny_margin": 0.2,
+  "phylogeny_warmup_epochs": 20,
+  "topology": "data/evaluation/Gut15/PRJEB72096/model_input/bhi_phylogeny.json",
+  "sampling": {
+    "random_seed": 81573,
+    "retained_richness": [
+      4,
+      7,
+      10
+    ],
+    "contexts_per_pair_richness": 16
+  }
 }

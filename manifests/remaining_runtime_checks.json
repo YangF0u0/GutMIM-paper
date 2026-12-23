@@ -1,0 +1,109 @@
+{
+  "status": "partial",
+  "mode_checks": [
+    {
+      "task": "community_reconstruction",
+      "mode": "composition",
+      "status": "passed"
+    },
+    {
+      "task": "disease_classification",
+      "mode": "burden",
+      "status": "passed"
+    },
+    {
+      "task": "disease_transfer",
+      "mode": "cohort",
+      "status": "passed"
+    },
+    {
+      "task": "disease_transfer",
+      "mode": "disease",
+      "status": "passed"
+    },
+    {
+      "task": "fmt_reassembly",
+      "mode": "attention",
+      "status": "passed"
+    },
+    {
+      "task": "fmt_reassembly",
+      "mode": "network",
+      "status": "passed"
+    },
+    {
+      "task": "fmt_reassembly",
+      "mode": "prediction",
+      "status": "passed"
+    },
+    {
+      "task": "keystoneness",
+      "mode": "clinical",
+      "status": "passed"
+    },
+    {
+      "task": "metabolite_prediction",
+      "mode": "associations",
+      "status": "passed"
+    },
+    {
+      "task": "metabolite_prediction",
+      "mode": "regression",
+      "status": "passed"
+    },
+    {
+      "task": "representation",
+      "mode": "context",
+      "status": "passed"
+    },
+    {
+      "task": "representation",
+      "mode": "ecology",
+      "status": "passed"
+    },
+    {
+      "task": "representation",
+      "mode": "embedding",
+      "status": "passed"
+    },
+    {
+      "task": "representation",
+      "mode": "reconstruction",
+      "status": "passed"
+    },
+    {
+      "task": "representation",
+      "mode": "robustness",
+      "status": "passed"
+    },
+    {
+      "task": "temporal_dynamics",
+      "mode": "development",
+      "status": "passed"
+    },
+    {
+      "task": "temporal_dynamics",
+      "mode": "stage",
+      "status": "passed"
+    },
+    {
+      "task": "temporal_dynamics",
+      "mode": "transition",
+      "status": "passed"
+    }
+  ],
+  "pending": [
+    {
+      "task": "community_reconstruction",
+      "mode": "interactions",
+      "status": "not_rerun_after_request_table_interface_fix"
+    }
+  ],
+  "data": "synthetic native-format cohorts",
+  "model": "small random public GutMIM backbone with public frozen priors",
+  "real_cohort_training": false,
+  "private_research_model_imported": false,
+  "plots_executed": false,
+  "temporary_copy_removed": true,
+  "source_and_frozen_tables_unchanged": true
+}

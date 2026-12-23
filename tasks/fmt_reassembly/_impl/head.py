@@ -1,9 +1,8 @@
 import torch
 from torch import nn
-TIMES=("Week 6","Week 12","Week 26")
+TIMES = ("Week 6", "Week 12", "Week 26")
 
 class DualHead(nn.Module):
-
     def __init__(self, hidden, features):
         super().__init__()
         self.time = nn.Embedding(len(TIMES), 16)
@@ -14,4 +13,4 @@ class DualHead(nn.Module):
     def forward(self, recipient, donor, baseline, donor_abundance, time):
         joined = torch.cat((recipient, donor, baseline, donor_abundance, self.time(time)), dim=1)
         shared = self.shared(joined)
-        return (self.abundance(shared), self.embedding(shared))
+        return self.abundance(shared), self.embedding(shared)

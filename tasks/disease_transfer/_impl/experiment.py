@@ -11,8 +11,11 @@ def run(args):
     y=np.asarray(data['y']).reshape(-1)
     if any(set(y[split[p]])!={0,1} for p in ('fit','validation','test')): raise ValueError('transfer requires both classes in each partition')
     device=torch.device(('cuda' if torch.cuda.is_available() else 'cpu') if cfg['device']=='auto' else cfg['device'])
-    val,test,metadata=fit_binary_adapter(ctx,data['records'],np.asarray(split['fit']),np.asarray(split['validation']),np.asarray(split['test']),y,seed=cfg['seed'],device=device,config=cfg,adapter_path=out/'model.pt',initialization='pretrained')
-    candidates=np.unique(np.r_[.5,val]);threshold=float(max(candidates,key=lambda t:(balanced_accuracy_score(y[split['validation']],val>=t),-abs(t-.5))))
+    val,test,metadata=fit_binary_adapter(ctx,data['records'],np.asarray(split['fit']),np.asarray(split['validation']),np.asarray(split['test']),y,seed=cfg['seed']+(cfg['pair_order'].index(cfg['pair_id']) if cfg['mode']=='disease' else 0),device=device,config=cfg,adapter_path=out/'model.pt',initialization='pretrained')
+    candidates=np.unique(np.r_[.5,val])
+    from sklearn.metrics import f1_score
+    objective=(lambda t:f1_score(y[split['validation']],val>=t,zero_division=0)) if cfg['mode']=='disease' else (lambda t:balanced_accuracy_score(y[split['validation']],val>=t))
+    threshold=float(max(candidates,key=lambda t:(objective(t),-abs(t-.5))))
     rows=[dict(sample_id=data['sample_ids'][i],observed=int(y[i]),score=float(s),threshold=threshold,predicted=int(s>=threshold)) for i,s in zip(split['test'],test)]
     ex.save_table(out/'predictions.tsv',rows)
 def summarize(args):

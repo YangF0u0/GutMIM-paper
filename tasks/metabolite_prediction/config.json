@@ -1,11 +1,10 @@
 {
   "seed": 42,
   "device": "auto",
-  "epochs": 20,
-  "batch_size": 8,
+  "epochs": 80,
+  "batch_size": 16,
   "learning_rate": 0.0001,
-  "weight_decay": 0.01,
-  "patience": 5,
+  "weight_decay": 0.0001,
   "max_len": 512,
   "modes": [
     "regression",
@@ -13,5 +12,6 @@
   ],
   "default_mode": "regression",
   "data_root": "data/evaluation/PRISM_NLIBD",
-  "analysis_taxa": 20
+  "association_fold": 0,
+  "min_association_samples": 20
 }

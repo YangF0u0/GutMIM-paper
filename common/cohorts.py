@@ -13,7 +13,7 @@ def transfer(cfg,ctx):
     import json
     manifest=json.loads(manifest_path.read_text());ids=list(map(str,data['sample_ids']));index={s:i for i,s in enumerate(ids)}
     if mode=='cohort':
-        matches=[s for s in manifest['splits'] if s['scope']=='single_cohort_transfer' and s['source_cohort']==cfg['source_cohort'] and s['test_cohort']==cfg['target_cohort']]
+        matches=[s for s in manifest['splits'] if s['scope']==cfg['cohort_scope'] and s['source_cohort']==cfg['source_cohort'] and s['test_cohort']==cfg['target_cohort']]
         if len(matches)!=1: raise ValueError('source/target cohort pair not present in prepared split manifest')
         split=matches[0];assignment=split['seed_assignments'][seed]
         parts={'fit':assignment['fit_ids'],'validation':assignment['validation_ids'],'test':split['test_ids']}
@@ -44,13 +44,23 @@ def metabolites(cfg,ctx):
     if cfg.get('subject_map'):
         frame=table(resource(cfg['subject_map']));mapping=dict(zip(frame.sample_id,frame.subject_id));groups=[mapping[s] for s in ids]
     records,_=encode_taxonomy_table(ids,features,x,'PRISM',ctx,max_len=cfg['max_len'])
-    return dict(sample_ids=ids,groups=groups,records=records,y=y,target_names=annotations)
+    genus_paths={}
+    for i,mapped_path in enumerate(mapped):
+        if not mapped_path:continue
+        resolved=ctx['resolver'].resolve_text(features[i],source='SILVA',feature_key=f'PRISM:feature:{i}')
+        if not resolved.confirmed or resolved.data_trusted_depth!=6:raise ValueError('invalid mapped PRISM genus')
+        genus_paths[str(resolved.data_taxon_key)]=';'.join(resolved.matched_path)
+    if len(ids)!=155 or len(peaks)!=8848 or len(annotations)!=466 or len(set(annotations))!=466:
+        raise ValueError('PRISM requires 155 samples, all 8848 peaks and 466 distinct annotated targets')
+    return dict(sample_ids=ids,groups=groups,records=records,y=y,target_names=annotations,genus_paths=genus_paths)
 
 def temporal(cfg,ctx):
-    from model.community_ecology.cocoa_protocol import load_prepared_inputs
+    from common.cocoa import load_prepared_inputs
     metadata,counts,taxonomy=load_prepared_inputs(resource(cfg['prepared_root']))
     ids=metadata.sample_id.astype(str).tolist();groups=metadata.subject_id.astype(str).tolist()
-    features=taxonomy.taxonomy_path.tolist();x=counts.iloc[:,1:].to_numpy(dtype=float)
+    source=table(resource(cfg['prepared_root'])/'inputs/cocoa/source_counts.csv')
+    if source.sample_id.astype(str).tolist()!=ids:raise ValueError('COCOA source axis mismatch')
+    features=source.columns[1:].tolist();x=source.iloc[:,1:].to_numpy(dtype=float)
     records,_=encode_taxonomy_table(ids,features,x,'COCOA',ctx,max_len=cfg['max_len'])
     stages=list(cfg['state_order']);phenotypes=list(cfg['phenotype_order'])
     reference=table(resource(cfg['state_labels'])).set_index('sample_id')
@@ -62,13 +72,13 @@ def temporal(cfg,ctx):
     manifest=json.loads(resource(cfg['split_manifest'].format(seed=cfg['seed'])).read_text())
     index={s:i for i,s in enumerate(ids)}
     split={name:[index[s] for s in manifest['splits'][key]['sample_ids']] for name,key in [('fit','train'),('validation','validation'),('test','test')]}
-    return dict(sample_ids=ids,groups=groups,records=records,y=y,split=split,stage_names=stages,phenotype_names=phenotypes,target_names=['age_months','state','phenotype'])
+    return dict(sample_ids=ids,groups=groups,records=records,y=y,split=split,stage_names=stages,phenotype_names=phenotypes,target_names=['age_months','state','phenotype'],metadata=metadata,reference=reference.reset_index(),feature_names=features,raw_values=x)
 
 def community(cfg,ctx):
-    from model.community_ecology.bhi import load_bhi_observations
+    from common.community import load_bhi_observations,encode_bhi_membership
     frame,features,y,membership=load_bhi_observations(resource(cfg['abundance']),resource(cfg['taxonomy']),cfg['strain_codes'])
     ids=frame.assembly_id.tolist()
-    records,_=encode_taxonomy_table(ids,features,membership.astype(float),'Gut15',ctx,max_len=cfg['max_len'])
+    records=encode_bhi_membership(ctx,ids,features,membership,max_len=cfg['max_len'])
     plan=table(resource(cfg['split_table'].format(seed=cfg['seed']))).set_index('assembly_id')
     if not plan.index.is_unique: raise ValueError('duplicate assembly split rows')
     split={name:[i for i,s in enumerate(ids) if plan.loc[s,'split']==key] for name,key in [('fit','train'),('validation','validation'),('test','test')]}
@@ -86,17 +96,17 @@ def fmt(cfg,ctx):
             sid=person['sample_ids'][t]
             if sid is None: continue
             donor=recipient_pool[person['participant_id']]
-            rows.append(dict(sample_id=sid,group=person['treatment_batch'],baseline_id=person['sample_ids']['Baseline'],donor_id=donor,target=person['vectors'][t],baseline=person['vectors']['Baseline'],donor=pools[donor],time=times.index(t)))
+            rows.append(dict(sample_id=sid,participant_id=person['participant_id'],group=person['treatment_batch'],baseline_id=person['sample_ids']['Baseline'],donor_id=donor,target=person['vectors'][t],baseline=person['vectors']['Baseline'],donor=pools[donor],time=times.index(t)))
     allids=list(sorted(vectors))+list(sorted(pools));matrix=np.stack([vectors[s] if s in vectors else pools[s] for s in allids])
     from tasks.fmt_reassembly._impl.data import silva_path
     records,_=encode_taxonomy_table(allids,[silva_path(f) for f in features],matrix,'GutBugs',ctx,max_len=cfg['max_len']);index={s:i for i,s in enumerate(allids)}
     return dict(sample_ids=[r['sample_id'] for r in rows],groups=[r['group'] for r in rows],records=records,
         row_records=[[index[r[k]] for r in rows] for k in ('baseline_id','donor_id','sample_id')],
         baseline=np.stack([r['baseline'] for r in rows]),donor_abundance=np.stack([r['donor'] for r in rows]),
-        time=np.asarray([r['time'] for r in rows]),y=np.stack([r['target'] for r in rows]),target_names=features)
+        time=np.asarray([r['time'] for r in rows]),y=np.stack([r['target'] for r in rows]),target_names=features,rows=rows,record_ids=allids,raw_values=matrix)
 
 def representation(cfg,ctx):
-    from model.community_ecology.core import read_abundance_matrix
+    from common.abundance import read_abundance_matrix
     ids,features,x=read_abundance_matrix(resource(cfg['abundance']),cfg.get('sample_column','Sample'))
     records,_=encode_taxonomy_table(ids,features,x,'representation',ctx,max_len=cfg['max_len'])
     return dict(sample_ids=ids,groups=ids,records=records)

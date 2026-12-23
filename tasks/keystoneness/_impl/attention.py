@@ -4,7 +4,7 @@ from types import MethodType
 from typing import Any
 import torch
 from einops import rearrange
-from model.backbone import _masked_softmax_kernel, _safe_performer_attention_forward
+from gutmim.backbone import _masked_softmax_kernel, _safe_performer_attention_forward
 
 class PerformerAttentionCollector:
     """Temporarily capture the effective Performer attention of this model instance."""

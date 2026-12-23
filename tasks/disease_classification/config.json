@@ -4,7 +4,6 @@
     "features": "data/evaluation/PRIME_multilabel/multi_label_samples_X.csv",
     "labels": "data/evaluation/PRIME_multilabel/multi_label_samples_y.csv"
   },
-  "model_contract": "downstream/robust_representations/model_contract.json",
   "output_root": "outputs",
   "labels": [
     "Acid reflux",

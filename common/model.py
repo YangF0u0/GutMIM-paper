@@ -8,15 +8,12 @@ import numpy as np
 import torch
 import torch.nn as nn
 from common.io import source_root
-import sys
-sys.path.insert(0, str(source_root()))
-from model.config import ModelConfig, load_yaml
-from model.contracts import model_input_dict
-from model.tokenization import collate_tokens
-from model.pretrain_model import GutTUMPretrainModel
-from model.robust_evaluation_contract import load_formal_contract
-from model.taxonomy import TaxonomyPool, TaxonomyResolver, TaskVocabulary
-from model.tokenization import encode_sample
+from gutmim import GutMIMModel, GutMIMProcessor
+from gutmim.configuration import GutMIMConfig
+from gutmim.contracts import model_input_dict
+from gutmim.taxonomy import TaxonomyPool, TaxonomyResolver, TaskVocabulary
+from common.tokens import collate_tokens, encode_sample
+from common.io import model_directory
 
 def sha256_file(path: str | Path) -> str:
     digest = hashlib.sha256()
@@ -29,41 +26,19 @@ def fingerprint(values: Any) -> str:
     payload = json.dumps(values, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()
     return hashlib.sha256(payload).hexdigest()
 
-def load_task_context(project_root: str | Path, contract_relative_path: str='downstream/robust_representations/model_contract.json') -> dict[str, Any]:
-    root = Path(project_root).resolve(strict=True)
-    contract_path = (root / contract_relative_path).resolve(strict=True)
-    if not contract_path.is_relative_to(root):
-        raise ValueError('model contract path must stay under the GutMIM repository')
-    contract = load_formal_contract(root, contract_path)
-    pretrain_config = load_yaml(root / contract['config'])
-    declared_model = dict(pretrain_config.get('model', {}))
-    model_values = dict(contract['model_configuration'])
-    if any((model_values.get(key) != value for key, value in declared_model.items())):
-        raise ValueError('pretraining model configuration differs from the registered model contract')
-    config = ModelConfig(**model_values)
-    pool_path = root / contract['taxonomy_pool_manifest']
-    vocabulary_path = root / contract['data_task_vocabulary']
-    pool = TaxonomyPool.load(pool_path)
-    vocabulary = TaskVocabulary.load(vocabulary_path)
-    if pool.pool_fingerprint != contract['asset_fingerprints']['taxonomy_pool']:
-        raise ValueError('taxonomy pool fingerprint differs from the registered model contract')
-    if vocabulary.task_fingerprint != contract['asset_fingerprints']['data_task_vocabulary'] or vocabulary.data_identity_fingerprint != contract['asset_fingerprints']['data_identity_fingerprint']:
-        raise ValueError('task vocabulary fingerprints differ from the registered model contract')
-    co_payload = torch.load(root / contract['cooccurrence_asset'], map_location='cpu', weights_only=False)
-    if co_payload.get('data_identity_fingerprint') != vocabulary.data_identity_fingerprint:
-        raise ValueError('official co-occurrence prior does not match the task vocabulary')
-    keys = co_payload.get('data_taxon_keys')
-    available = co_payload.get('available')
-    if not isinstance(keys, list) or not isinstance(available, torch.Tensor):
-        raise ValueError('official co-occurrence prior has an invalid frozen vocabulary')
-    co_map = {str(key): index + 1 for index, key in enumerate(keys)}
-    available_ids = {index + 1 for index, flag in enumerate(available[1:].tolist()) if bool(flag)}
-    checkpoint = torch.load(root / contract['checkpoint'], map_location='cpu', weights_only=False)
-    if checkpoint.get('asset_fingerprints') != contract.get('asset_fingerprints'):
-        raise ValueError('official checkpoint asset fingerprints differ from the registered model contract')
-    if not isinstance(checkpoint.get('model_state_dict'), Mapping):
-        raise ValueError('official checkpoint lacks model_state_dict')
-    return {'root': root, 'contract': contract, 'config': config, 'base_state': checkpoint['model_state_dict'], 'pool': pool, 'resolver': TaxonomyResolver(pool), 'vocabulary': vocabulary, 'cooccurrence_map': co_map, 'cooccurrence_available': available_ids, 'model_asset_source': contract['checkpoint'], 'model_asset_sha256': contract['checkpoint_sha256']}
+def load_task_context(project_root=None):
+    directory = model_directory()
+    processor = GutMIMProcessor.from_pretrained(directory)
+    config = GutMIMConfig(**json.loads((directory / 'config.json').read_text()))
+    # This is the tensor-only public bundle, with no research checkpoint dependency.
+    base_state = torch.load(directory / 'model.pt', map_location='cpu', weights_only=True)
+    manifest = json.loads((directory / 'manifest.json').read_text())
+    return dict(root=Path(project_root or source_root()), bundle=directory,
+        contract={'asset_fingerprints': dict(processor.asset_fingerprints)}, config=config,
+        base_state=base_state, pool=processor.pool, resolver=processor.resolver,
+        vocabulary=processor.vocabulary, cooccurrence_map=processor.key_to_id,
+        cooccurrence_available={i for i, flag in enumerate(processor.available.tolist()) if flag},
+        model_asset_source='pretrained/gutmim', model_asset_sha256=manifest['files']['model.pt'])
 
 class LoRALinear(nn.Module):
 
@@ -84,45 +59,41 @@ class LoRALinear(nn.Module):
     def forward(self, values: torch.Tensor) -> torch.Tensor:
         return self.base(values) + self.lora_b(self.lora_a(self.dropout(values))) * self.scale
 
-def new_task_model(context: Mapping[str, Any], device: torch.device, *, adaptation: str='pretrained', seed: int=42) -> tuple[GutTUMPretrainModel, dict[str, Any]]:
+def new_task_model(context, device, *, adaptation='pretrained', seed=42):
     torch.manual_seed(int(seed))
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(int(seed))
-    contract = context['contract']
-    root = Path(context['root'])
-    model = GutTUMPretrainModel(context['config'], pool_manifest=str(root / contract['taxonomy_pool_manifest']), taxonomy_asset=str(root / contract['taxonomy_asset']), data_task_vocabulary=str(root / contract['data_task_vocabulary']), cooccurrence_asset=str(root / contract['cooccurrence_asset']), cooccurrence_corpus=str(root / contract['cooccurrence_corpus_manifest']))
-    if model.asset_fingerprints != dict(contract['asset_fingerprints']):
-        raise ValueError('model priors differ from the registered formal checkpoint contract')
+    directory = Path(context['bundle'])
+    model = GutMIMModel(context['config'],
+        pool_manifest=str(directory / 'assets/pool.json'),
+        taxonomy_asset=str(directory / 'assets/taxonomy.pt'),
+        data_task_vocabulary=str(directory / 'assets/vocabulary.json'),
+        cooccurrence_asset=str(directory / 'assets/cooccurrence.pt'))
     if adaptation == 'pretrained':
         model.load_state_dict(context['base_state'], strict=True)
-    elif adaptation in {'random_init', 'random_init_lora'}:
-        pass
-    else:
-        raise ValueError(f'unsupported model initialization: {adaptation}')
-    lora_modules: list[str] = []
-    use_lora_scope = adaptation in {'pretrained', 'random_init_lora'}
-    if use_lora_scope:
+    elif adaptation not in {'random_init', 'random_init_lora'}:
+        raise ValueError('unsupported initialization: ' + adaptation)
+    lora_modules = []
+    use_lora = adaptation in {'pretrained', 'random_init_lora'}
+    if use_lora:
         for parameter in model.parameters():
             parameter.requires_grad_(False)
-
-        def inject(parent: nn.Module, prefix: str='') -> None:
+        def inject(parent, prefix=''):
             for name, child in list(parent.named_children()):
-                full_name = f'{prefix}.{name}' if prefix else name
+                full = f'{prefix}.{name}' if prefix else name
                 if name in {'to_q', 'to_k', 'to_v'} and isinstance(child, nn.Linear):
                     setattr(parent, name, LoRALinear(child))
-                    lora_modules.append(full_name)
+                    lora_modules.append(full)
                 else:
-                    inject(child, full_name)
+                    inject(child, full)
         inject(model.backbone)
         for parameter in model.fusion.parameters():
             parameter.requires_grad_(True)
-    else:
-        for parameter in model.parameters():
-            parameter.requires_grad_(True)
+        if not lora_modules:
+            raise ValueError('backbone exposes no Q/K/V layers')
     model.to(device)
-    if use_lora_scope and (not lora_modules):
-        raise ValueError('the registered Performer backbone exposes no q/k/v linear layers for LoRA')
-    return (model, {'initialization': adaptation, 'adapter': 'LoRA rank 8 alpha 16' if use_lora_scope else 'full model', 'lora_modules': lora_modules})
+    return model, dict(initialization=adaptation,
+        adapter='LoRA rank 8 alpha 16' if use_lora else 'full model', lora_modules=lora_modules)
 
 def encode_taxonomy_table(sample_ids: Sequence[str], feature_names: Sequence[str], values: np.ndarray, source_id: str, context: Mapping[str, Any], max_len: int=512, clr_eps: float=1e-12) -> tuple[list[dict[str, Any]], np.ndarray]:
     matrix = np.asarray(values, dtype=np.float64)
@@ -173,7 +144,7 @@ def collate_task_records(records: Sequence[Mapping[str, Any]], indices: Sequence
     batch = collate_tokens([records[int(index)] for index in indices], int(max_len))
     return model_input_dict(batch)
 
-def pooled_hidden(model: GutTUMPretrainModel, batch: Mapping[str, Any]) -> torch.Tensor:
+def pooled_hidden(model: GutMIMModel, batch: Mapping[str, Any]) -> torch.Tensor:
     output = model(dict(batch))
     mask = batch['input_mask'].bool()
     hidden = output['hidden_states']
@@ -188,7 +159,7 @@ class BinaryHead(nn.Module):
     def forward(self, pooled: torch.Tensor) -> torch.Tensor:
         return self.linear(pooled).squeeze(-1)
 
-def predict_binary_model(model: GutTUMPretrainModel, head: BinaryHead, records: Sequence[Mapping[str, Any]], indices: Sequence[int], device: torch.device, config: Mapping[str, Any]) -> np.ndarray:
+def predict_binary_model(model: GutMIMModel, head: BinaryHead, records: Sequence[Mapping[str, Any]], indices: Sequence[int], device: torch.device, config: Mapping[str, Any]) -> np.ndarray:
     model.eval()
     head.eval()
     values = []

@@ -9,7 +9,7 @@
 #SBATCH --output=logs/%x_%j.out
 #SBATCH --error=logs/%x_%j.err
 set -euo pipefail
-: "${PAPER_PYTHON:?Select the existing research Python environment}"
+: "${PAPER_PYTHON:?Select the Python environment containing gutmim}"
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK}"
 export PYTHONDONTWRITEBYTECODE=1

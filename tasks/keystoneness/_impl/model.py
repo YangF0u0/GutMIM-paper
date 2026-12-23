@@ -13,12 +13,12 @@ from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
 from common.model import collate_task_records, encode_taxonomy_table, load_task_context, new_task_model, pooled_hidden
 from common.io import source_root
 PROJECT_ROOT=source_root()
-MODEL_CONTRACT = 'downstream/keystoneness_mechanisms/config/model_contract.json'
+MODEL_CONTRACT = 'public_bundle'
 MAX_LEN = 512
 SEEDS = (42, 123, 2024, 3407, 777)
 
 def project_context() -> dict[str, Any]:
-    return load_task_context(PROJECT_ROOT, contract_relative_path=MODEL_CONTRACT)
+    return load_task_context(PROJECT_ROOT)
 
 def validate_axes(sample_ids: Sequence[str], feature_names: Sequence[str], values: np.ndarray) -> None:
     matrix = np.asarray(values)
@@ -289,7 +289,7 @@ def fit_full_cohort_classifier(context: Mapping[str, Any], records: Sequence[Map
         raise RuntimeError('the nominal classifier did not update both Q and K LoRA parameters')
     model.eval()
     head.eval()
-    artifact = {'task': str(config['task']), 'fit_scope': 'full_cohort', 'predictor_kind': 'categorical', 'class_names': list(names), 'class_to_index': {name: index for index, name in enumerate(names)}, 'head_spec': head_spec, 'model_state': {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}, 'head_state': {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}, 'adapter': adapter, 'training_config': dict(config), 'preprocessing': {'max_len': int(config['max_len']), 'top_k': MAX_LEN, 'selection': 'raw abundance descending; canonical key breaks ties', 'abundance': 'one CLR transform on retained microbial view'}, 'model_contract': MODEL_CONTRACT, 'model_asset_source': context['contract']['checkpoint'], 'model_asset_sha256': context['contract']['checkpoint_sha256'], 'seed': int(seed), 'n_samples': int(len(y)), 'sample_identity_sha256': hashlib.sha256('\n'.join(map(str, sample_ids)).encode()).hexdigest(), 'lora_update_norms': {'q': q_update, 'k': k_update, 'parameters': deltas}, 'epochs_run': 40, 'loss': 'nominal_cross_entropy'}
+    artifact = {'task': str(config['task']), 'fit_scope': 'full_cohort', 'predictor_kind': 'categorical', 'class_names': list(names), 'class_to_index': {name: index for index, name in enumerate(names)}, 'head_spec': head_spec, 'model_state': {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}, 'head_state': {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}, 'adapter': adapter, 'training_config': dict(config), 'preprocessing': {'max_len': int(config['max_len']), 'top_k': MAX_LEN, 'selection': 'raw abundance descending; canonical key breaks ties', 'abundance': 'one CLR transform on retained microbial view'}, 'model_contract': MODEL_CONTRACT, 'model_asset_source': context['model_asset_source'], 'model_asset_sha256': context['model_asset_sha256'], 'seed': int(seed), 'n_samples': int(len(y)), 'sample_identity_sha256': hashlib.sha256('\n'.join(map(str, sample_ids)).encode()).hexdigest(), 'lora_update_norms': {'q': q_update, 'k': k_update, 'parameters': deltas}, 'epochs_run': 40, 'loss': 'nominal_cross_entropy'}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = output_path.with_name(output_path.name + '.tmp')
     torch.save(artifact, temporary_path)
@@ -370,7 +370,7 @@ def fit_predictor(context: Mapping[str, Any], records: Sequence[Mapping[str, Any
             break
     if best_state is None:
         raise ValueError('validation failed to select a predictor')
-    artifact = {'task': str(config['task']), 'predictor_kind': kind, 'head_spec': dict(head_spec), 'model_state': best_state[0], 'head_state': best_state[1], 'adapter': adapter, 'training_config': dict(config), 'preprocessing': {'max_len': max_len, 'top_k': 512, 'selection': 'raw abundance descending; canonical key breaks ties', 'abundance': 'one CLR transform on retained view'}, 'model_contract': MODEL_CONTRACT, 'model_asset_source': context['contract']['checkpoint'], 'model_asset_sha256': context['contract']['checkpoint_sha256'], 'seed': int(seed), 'best_validation_metric': float(best_metric)}
+    artifact = {'task': str(config['task']), 'predictor_kind': kind, 'head_spec': dict(head_spec), 'model_state': best_state[0], 'head_state': best_state[1], 'adapter': adapter, 'training_config': dict(config), 'preprocessing': {'max_len': max_len, 'top_k': 512, 'selection': 'raw abundance descending; canonical key breaks ties', 'abundance': 'one CLR transform on retained view'}, 'model_contract': MODEL_CONTRACT, 'model_asset_source': context['model_asset_source'], 'model_asset_sha256': context['model_asset_sha256'], 'seed': int(seed), 'best_validation_metric': float(best_metric)}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(artifact, output_path)
     return artifact
@@ -380,7 +380,7 @@ def restore_predictor(context: Mapping[str, Any], checkpoint: Path, *, device_na
     artifact = torch.load(checkpoint, map_location='cpu', weights_only=False)
     if artifact.get('model_contract') != MODEL_CONTRACT:
         raise ValueError('predictor references a different model contract')
-    if artifact.get('model_asset_sha256') != context['contract']['checkpoint_sha256']:
+    if artifact.get('model_asset_sha256') != context['model_asset_sha256']:
         raise ValueError('predictor and loaded foundation contract differ')
     model, _adapter = new_task_model(context, device, adaptation='pretrained', seed=int(artifact['seed']))
     model.load_state_dict(artifact['model_state'], strict=True)

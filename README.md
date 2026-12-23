@@ -1,25 +1,34 @@
-# GutMIM-paper usage examples
+# GutMIM-paper
 
-Running these experiments requires the existing GutMIM research source tree (including `model/`), frozen priors, model weights, and the relevant cohort data.
-Place this repository at `GutMIM-paper/` under the research project root to reuse the existing data and model assets.
+Paper experiment code and frozen plotting tables for [GutMIM](https://github.com/YangF0u0/GutMIM). All model code comes from the public GutMIM package; no private research Python source is required.
 
-Start each example from this repository's root directory. Install the Python dependencies in your chosen environment and select its Python executable:
+## Setup and execution
+
+Clone GutMIM and GutMIM-paper side by side. From this repository:
 
 ```bash
-python -m pip install -r requirements.txt
+git -C ../GutMIM lfs pull
+python -m pip install ../GutMIM -r requirements.txt
+export GUTMIM_MODEL_DIR="$(cd ../GutMIM/pretrained/gutmim && pwd)"
+export GUTMIM_DATA_ROOT=/path/to/cohort-inputs
 export PAPER_PYTHON="$(command -v python)"
 ```
 
-Before submitting a task, check its dependencies and inputs with `python check_inputs.py --task disease_transfer` (replace the task name as needed).
+The public model bundle corresponds to the manuscript-selected training step 64,000. Cohort datasets are supplied separately. Each task's `config.json` contains input paths relative to `GUTMIM_DATA_ROOT`; absolute paths also work. Frozen splits and prepared inputs are data dependencies, not Python source dependencies.
 
-Original data and experiment directories stay in place; new results are written to each task's `outputs/` directory.
-Disease transfer and longitudinal analysis reuse existing prepared inputs and splits.
-The six additional task scripts run preparation, computation, and summarization sequentially after submission.
+Every task follows **prepare → run → summarize → plot**. Its Slurm script runs the first three stages. Submit from the script directory after creating `logs/`. To run stages directly on a compute node, for example:
+
+```bash
+python run.py prepare --task tasks/metabolite_prediction --mode regression
+python run.py run --task tasks/metabolite_prediction --mode regression
+python run.py summarize --task tasks/metabolite_prediction --mode regression
+```
+
+Before submission, run `python check_inputs.py --task metabolite_prediction --mode regression`. Use `--config` for different inputs/settings. The six general task runners accept `--seed`, `--device`, `--epochs`, `--batch-size`, and `--learning-rate` where applicable. Omitted values retain paper defaults.
 
 ## Disease classification: PRIME
 
-Use microbiome abundances and disease labels from `data/evaluation/PRIME_multilabel/`
-to obtain sample-level disease probabilities, out-of-fold (OOF) predictions, and classification metrics. Single-label classification uses the existing single-label prepared inputs.
+Use PRIME abundances and labels in `data/evaluation/PRIME_multilabel/`, the prepared inputs in `downstream/disease_phenotyping/multilabel_classification/`, and grouped splits in `data/eval_data/`. The native label-wise attention classifier produces grouped five-fold OOF predictions with validation-only thresholds. Multilabel macro AUROC includes all ten labels; single-label evaluation uses the seven eligible diseases.
 
 ```bash
 cd tasks/disease_classification
@@ -27,24 +36,16 @@ mkdir -p logs
 for seed in 42 43 44; do
   PAPER_SEED=$seed PAPER_LABEL_MODE=multilabel sbatch submit.slurm
 done
+# Use PAPER_LABEL_MODE=single for single-label classification.
 ```
 
-For single-label classification, replace `multilabel` with `single`. After all three seeds finish, summarize the results:
-
-```bash
-sbatch --output=logs/summary_%j.out --error=logs/summary_%j.err \
-  --wrap='"$PAPER_PYTHON" ../../run.py summarize --task . --label-mode multilabel'
-```
-
-Results are written to `outputs/models/` and `outputs/tables/`.
-After multilabel prediction finishes, run `PAPER_SEED=42 sbatch submit.slurm --mode burden`
-to summarize precision, recall, and F1 by disease burden in `outputs/burden/`.
+After all seeds finish, summarize with `python ../../run.py summarize --task . --label-mode multilabel`. Run `PAPER_SEED=42 sbatch submit.slurm --mode burden` after all multilabel seeds finish. `inputs/burden_samples.tsv` supplies the fixed 103-sample selection. Scores are averaged across seeds within each sample before burden-stratum means and normal 95% confidence intervals are calculated.
 
 ## Disease transfer: ASD cohorts and PRIME
 
-The default cohort example trains on ASD cohort PRJEB27306 and transfers to PRJEB42687,
-producing target-cohort ASD probabilities, AUROC, and balanced accuracy. Data reside in `data/evaluation/ASD_cohorts/`.
-The cross-disease example reuses existing PRIME splits, with SIBO to IBS as the default transfer pair.
+The default ASD example transfers PRJEB27306 to PRJEB42687 using prepared subject splits in `downstream/disease_phenotyping/cross_cohort_transfer/`. `cohort_scope`, `source_cohort`, and `target_cohort` can select a single-cohort, leave-one-cohort-out, or within-cohort split. The threshold maximizes source-validation balanced accuracy.
+
+The PRIME example uses the SIBO-to-IBS `same_high` split in `downstream/disease_phenotyping/cross_disease_transfer/`. Its threshold maximizes source-validation F1; `pair_id` selects another frozen pair.
 
 ```bash
 cd tasks/disease_transfer
@@ -55,112 +56,105 @@ sbatch submit.slurm --mode disease --seed 42
 
 ## Metabolite prediction: PRISM
 
-Use `microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and the annotation table
-in `data/evaluation/PRISM_NLIBD/` to obtain metabolite predictions and regression errors.
-After fitting, calculate distance-correlation associations between microbiome representations and metabolites.
+Provide `microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and `metabolome_annotation.csv` under `data/evaluation/PRISM_NLIBD/`. Five-fold GroupKFold produces OOF predictions for all 155 samples and 466 annotated metabolites. CLR is calculated over all 8,848 peaks before selecting annotated targets. Fine-tuning uses the native linear MSE head.
 
 ```bash
 cd tasks/metabolite_prediction
 mkdir -p logs
 sbatch submit.slurm --mode regression --seed 42
-# After the preceding job finishes:
+# After fitting:
 sbatch submit.slurm --mode associations --seed 42
 ```
 
+Associations use genus vectors from one corresponding held-out fold: 31 samples with the default sample-as-subject mapping. `association_fold` selects the fold. Outputs include unbiased squared distance correlation and co-occurrence branch sensitivity; training-fold samples do not enter the association analysis.
+
 ## Community reconstruction: Gut15 BHI
 
-Use community membership, abundance, and strain taxonomy tables in `data/evaluation/Gut15/PRJEB72096/`
-to predict community composition and calculate Bray–Curtis error. After fitting, remove community members to obtain an interaction-response table.
+Provide BHI abundances, named strain taxonomy, phylogenetic topology, and frozen assembly splits under `data/evaluation/Gut15/PRJEB72096/` and `downstream/community_ecology/steady_state_prediction/`. Membership-only prediction disables the abundance branch and uses cross entropy, Bray–Curtis loss, and the native phylogenetic regularizer. Validation Bray–Curtis selects the checkpoint.
 
 ```bash
 cd tasks/community_reconstruction
 mkdir -p logs
 sbatch submit.slurm --mode composition --seed 42
-# After the preceding job finishes:
+# After fitting:
 sbatch submit.slurm --mode interactions --seed 42
 ```
 
+Interactions add the source to unmeasured backgrounds containing the target. Predictions are reclosed over the original background, scored as `(u - v) / (u + v)`, averaged within/across richness strata, then divided by the source's RMS over nonself targets.
+
 ## Longitudinal analysis: COCOA
 
-Use longitudinal microbiome and participant information from `data/evaluation/COCOA/PRJEB41351/`,
-together with existing prepared inputs, subject splits, and GMT reference states, to predict age and phenotype, predict GMT states, or summarize transitions between adjacent visits.
+Provide source counts, metadata, taxonomy, and child splits under `downstream/community_ecology/longitudinal_development/inputs/cocoa/`, plus the shared GMT reference under `downstream/community_ecology/gmt_reference/`. Development predicts eight joint age-by-AD classes from the current microbiome. Microbiome age uses normalized probabilities over the four non-AD classes. Training-child OOF predictions supply healthy calibration; clinical readouts use outer-training children only. GMT classification and adjacent-observed-visit transitions share the frozen reference and child split.
 
 ```bash
 cd tasks/temporal_dynamics
 mkdir -p logs
 sbatch submit.slurm --mode development --seed 42
 sbatch submit.slurm --mode stage --seed 42
+# After stage finishes, reuse its model:
 sbatch submit.slurm --mode transition --seed 42
 ```
 
 ## FMT reconstruction: GutBugs
 
-Use `gutbugs_metaphlan_table.tsv` and `gutbugs_sampledata.tsv` in `data/evaluation/GutBugs/`
-to match recipients with donors and predict follow-up community composition.
-After fitting, extract MAM removal-response networks and K/C attention decompositions.
+Provide `gutbugs_metaphlan_table.tsv` and `gutbugs_sampledata.tsv` under `data/evaluation/GutBugs/`. Each treatment batch is held out in turn. Inputs are recipient baseline and the matched donor pool. Follow-up composition and frozen teacher embedding are training labels; the dual head uses KL plus scaled embedding MSE.
 
 ```bash
 cd tasks/fmt_reassembly
 mkdir -p logs
 sbatch submit.slurm --mode prediction --seed 42
-# After the preceding job finishes, run each analysis separately:
+# After prediction finishes:
 sbatch submit.slurm --mode network --seed 42
 sbatch submit.slurm --mode attention --seed 42
 ```
 
-## Representation analysis: COCOA example
+The default TF36 case uses its held-out-batch model for observed donor-pool, recipient-baseline, and week-26 MAM networks. P/B K/C decomposition uses baseline, week 6, and week 26 from the same model. `case_participant` and `focal_genera` select another eligible case.
 
-Use the existing COCOA abundance table to obtain sample embeddings, PCA coordinates, and gate weights.
-Additional modes extract contextual token representations, reconstruct individually masked tokens, and assess representation stability under abundance perturbations.
+## Frozen representations: validation reconstruction, SHIME and HMC
+
+`embedding` and `context` use the configured abundance table (COCOA by default) and return sample or contextual taxon vectors. `reconstruction` uses the frozen validation token manifest under `tokens/builds/silva_identity/`, deterministic native MTM/MAM masks, and independent single-target joint views. It reports native losses and filtered complete-path top-k accuracy.
+
+For the manuscript context panels, supply the frozen selected profiles as the configured abundance table or an `input_bundle`; the default COCOA input is a general extraction example.
+
+`ecology` uses prepared ecological cases including SHIME, retaining the fixed candidate neighborhoods that exclude the same independent unit. `robustness` uses prepared technical cases, including paired taxonomy and measured HMC assay views. Abundance noise and dropout are applied before top-512 selection. Stability is separated by independence group.
 
 ```bash
 cd tasks/representation
 mkdir -p logs
-sbatch submit.slurm --mode embedding --seed 42
-sbatch submit.slurm --mode context --seed 42
-sbatch submit.slurm --mode reconstruction --seed 42
-sbatch submit.slurm --mode robustness --seed 42
+sbatch submit.slurm --mode embedding
+sbatch submit.slurm --mode context
+sbatch submit.slurm --mode reconstruction
+sbatch submit.slurm --mode ecology
+sbatch submit.slurm --mode robustness
 ```
 
-## Keystoneness: T2D progression cohort
+## Keystoneness: T2D progression
 
-Use abundances, five-class phenotype labels, and clinical information from `data/evaluation/T2D_progression/PRJNA541332/`
-to obtain sample/taxon K/C scores, genus-level phenotype directions, and three-branch decompositions.
+Provide abundances, five-class phenotype labels, and clinical information under `data/evaluation/T2D_progression/PRJNA541332/`. The full-cohort classifier supplies sample/taxon K/C, genus phenotype directions, and the native direction-aligned three-branch decomposition.
 
 ```bash
 cd tasks/keystoneness
 mkdir -p logs
 sbatch submit.slurm
-# After scoring finishes, calculate glucose AUC associations and phenotype-specific detection rates:
+# After scoring:
 sbatch submit.slurm --mode clinical
 ```
 
-## View results and plot
+## Outputs and synthetic checks
 
-The six additional tasks write results to `outputs/<mode>/seed_42/`:
-`predictions.tsv` contains predictions and `metrics.tsv` contains metrics. Associations, networks, embeddings, and other outputs use descriptive filenames.
-Plot the current results from the relevant task directory, for example:
+Existing paper tables remain in `figures/source_data/`. New runs write under each task's ignored `outputs/` directory. Plot tables contain the identifiers, features, groups, and metrics needed for drawing. Method names already match the figures; colors are in `manifests/plot_methods.tsv`.
 
-```bash
-Rscript plot.R regression 42
-```
+From a task directory, run `Rscript plot.R MODE SEED` for new outputs, or `Rscript plot.R` for frozen classification/Keystoneness tables. Plotting requires R with `ggplot2` and `svglite`.
 
-Replace `regression` with the current task mode to generate `results.pdf` in the same result directory.
-For the original disease classification and Keystoneness tasks, `Rscript plot.R` redraws frozen source tables; plotting requires the R packages `ggplot2` and `svglite`.
-For the additional tasks, adjust training with `--epochs`, `--batch-size`, `--learning-rate`, and `--device` as needed.
-Use `--config` to select a task-specific JSON configuration when changing datasets or cohorts.
-
-## Synthetic data check
+Synthetic checks use small random models with public frozen priors. They verify execution, held-out coverage, checkpoint restoration, response direction, and table schemas. They do not retrain real cohorts or reproduce paper metrics:
 
 ```bash
 cd validation
 mkdir -p logs
+sbatch submit.slurm
 sbatch remaining_submit.slurm
 ```
 
-The validation report is written to `manifests/remaining_runtime_checks.json`; synthetic data, models, and results are removed automatically.
-This check uses a small randomly initialized model with the existing frozen priors; it does not train on real cohorts.
+Reports are written under `manifests/`. Temporary synthetic data and models are removed automatically.
 
-Plotting tables contain only identifiers, groups, and plotted metrics. Method labels are already the figure labels; no renaming is required in R. Colors are kept separately in `manifests/plot_methods.tsv`.
-
-The multilabel macro plot uses all ten disease labels. FMT removal responses use the signed, renormalized difference `(u - v) / (u + v)`.
+The Gut15 interaction request-table interface has been simplified after a synthetic-check failure. Its end-to-end rerun remains pending; other validated modes are listed in `manifests/remaining_runtime_checks.json`.

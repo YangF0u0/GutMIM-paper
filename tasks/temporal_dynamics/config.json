@@ -1,11 +1,11 @@
 {
   "seed": 42,
   "device": "auto",
-  "epochs": 20,
-  "batch_size": 8,
+  "epochs": 80,
+  "batch_size": 16,
   "learning_rate": 0.0001,
-  "weight_decay": 0.01,
-  "patience": 5,
+  "weight_decay": 0.0001,
+  "patience": 12,
   "max_len": 512,
   "modes": [
     "development",
@@ -25,11 +25,13 @@
     "mild AD",
     "moderate-to-severe AD"
   ],
-  "age_scale": 36.0,
   "state_order": [
     "GMT1",
     "GMT2"
   ],
   "state_labels": "downstream/community_ecology/gmt_reference/tables/gmt_reference.csv",
-  "split_manifest": "downstream/community_ecology/longitudinal_development/inputs/cocoa/splits/subject_split_seed{seed}.json"
+  "split_manifest": "downstream/community_ecology/longitudinal_development/inputs/cocoa/splits/subject_split_seed{seed}.json",
+  "calibration_shrinkage": 20,
+  "calibration_floor_fraction": 0.5,
+  "clinical_logistic_c": 1.0
 }

@@ -43,33 +43,29 @@ def validate(paper, research, work, include_plots=False):
     shutil.copytree(paper, clone, ignore=shutil.ignore_patterns("outputs", "logs", "__pycache__"))
     fixture = work / "research"
     fixture.mkdir()
-    (fixture / "model").symlink_to(research / "model", target_is_directory=True)
-    os.environ["GUTMIM_RESEARCH_ROOT"] = str(fixture)
+    os.environ["GUTMIM_DATA_ROOT"] = str(fixture)
     sys.path.insert(0, str(clone))
     from common import model as cm
     from common.io import invoke
 
-    # Read only frozen priors and vocabulary; never load a cohort or trained weight.
-    contract = json.loads((research / "downstream/keystoneness_mechanisms/config/model_contract.json").read_text())
-    pool = cm.TaxonomyPool.load(research / contract["taxonomy_pool_manifest"])
-    vocab = cm.TaskVocabulary.load(research / contract["data_task_vocabulary"])
-    co = torch.load(research / contract["cooccurrence_asset"], map_location="cpu", weights_only=False)
-    cfg = cm.ModelConfig(**contract["model_configuration"])
-    cfg = dataclasses.replace(cfg, d_model=32, num_layers=1, num_heads=2,
-                              intermediate_size=64, dropout=0, gate_hidden_dim=16, gate_dropout=0)
-    base = cm.GutTUMPretrainModel(
-        cfg, pool_manifest=str(research / contract["taxonomy_pool_manifest"]),
-        taxonomy_asset=str(research / contract["taxonomy_asset"]),
-        data_task_vocabulary=str(research / contract["data_task_vocabulary"]),
-        cooccurrence_asset=str(research / contract["cooccurrence_asset"]),
-        cooccurrence_corpus=str(research / contract["cooccurrence_corpus_manifest"]))
-    context = dict(root=research, contract=contract, config=cfg, base_state=base.state_dict(),
-                   pool=pool, resolver=cm.TaxonomyResolver(pool), vocabulary=vocab,
-                   cooccurrence_map={str(k): i + 1 for i, k in enumerate(co["data_taxon_keys"])},
-                   cooccurrence_available={i + 1 for i, v in enumerate(co["available"][1:].tolist()) if v},
-                   model_asset_source="synthetic random initialization",
-                   model_asset_sha256="synthetic random initialization")
-    cm.load_task_context = lambda *a, **kw: context
+    from gutmim import GutMIMModel, GutMIMProcessor
+    from gutmim.configuration import GutMIMConfig
+    directory=Path(os.environ['GUTMIM_MODEL_DIR'])
+    processor=GutMIMProcessor.from_pretrained(directory)
+    cfg=GutMIMConfig(**json.loads((directory/'config.json').read_text()))
+    cfg=dataclasses.replace(cfg,d_model=32,num_layers=1,num_heads=2,
+        intermediate_size=64,dropout=0,gate_hidden_dim=16,gate_dropout=0)
+    base=GutMIMModel(cfg,pool_manifest=str(directory/'assets/pool.json'),
+        taxonomy_asset=str(directory/'assets/taxonomy.pt'),
+        data_task_vocabulary=str(directory/'assets/vocabulary.json'),
+        cooccurrence_asset=str(directory/'assets/cooccurrence.pt'))
+    pool=processor.pool;vocab=processor.vocabulary
+    context=dict(root=fixture,bundle=directory,config=cfg,base_state=base.state_dict(),
+        contract={'asset_fingerprints':processor.asset_fingerprints},pool=pool,
+        resolver=processor.resolver,vocabulary=vocab,cooccurrence_map=processor.key_to_id,
+        cooccurrence_available={i for i,flag in enumerate(processor.available.tolist()) if flag},
+        model_asset_source='synthetic random initialization',model_asset_sha256='synthetic random initialization')
+    cm.load_task_context=lambda *a,**kw:context
     from tasks.keystoneness._impl.names import qualify_genus_name
     features, genera = [], set()
     for key, path in vocab.data_path_by_key.items():
@@ -184,7 +180,7 @@ def validate(paper, research, work, include_plots=False):
         "fig03a_single_label_per_disease_metrics.tsv", "fig03a_single_label_macro_summary.tsv")}
     pd.DataFrame([dict(method="GutMIM-FT", disease=disease, seed=42, status="evaluable", auroc=0,
                        average_precision=0)]).to_csv(source_data / "fig03a_single_label_per_disease_metrics.tsv", sep="\t", index=False)
-    pd.DataFrame([dict(method="GutMIM-FT", seed=42, common_axis=json.dumps([disease]),
+    pd.DataFrame([dict(method="GutMIM-FT", seed=42,
                        single_label_macro_auroc=0, single_label_macro_average_precision=0)]).to_csv(
                            source_data / "fig03a_single_label_macro_summary.tsv", sep="\t", index=False)
     dp.summarize(SimpleNamespace(label_mode="single"))
@@ -198,7 +194,7 @@ def validate(paper, research, work, include_plots=False):
     assert len(list((dp.TASK / "outputs/tables").glob("*.tsv"))) == 5
     print("classification: prepare/binary/multilabel/OOF/summarize passed", flush=True)
 
-    report = dict(status="computation_passed", data="synthetic; no real cohort or trained weights loaded",
+    report = dict(status="computation_passed", data="synthetic; no real cohort or pretrained backbone weights loaded",
                 model=dict(d_model=32, num_layers=1, initialization="random", frozen_priors="registered"),
                 classification=dict(samples=30, labels=10, seeds=[42], folds=5, epochs=1,
                     single_label_oof_rows=30, multilabel_oof_rows=300, summary_tables=5),
@@ -227,11 +223,12 @@ def validate(paper, research, work, include_plots=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paper-root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--research-root", type=Path)
+    parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--plots", action="store_true", help="Also redraw frozen paper tables in the temporary copy")
     args = parser.parse_args()
     paper = args.paper_root.resolve(strict=True)
-    research = (args.research_root or paper.parent).resolve(strict=True)
+    research = (args.model_dir or Path(os.environ['GUTMIM_MODEL_DIR'])).resolve(strict=True)
+    os.environ['GUTMIM_MODEL_DIR'] = str(research)
     before = snapshot(paper)
     report_path = paper / "manifests/runtime_checks.json"
     report = dict(status="failed", temporary_copy_removed=False)

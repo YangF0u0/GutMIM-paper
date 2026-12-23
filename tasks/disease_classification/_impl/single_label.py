@@ -14,7 +14,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-sys.path[:0] = [str(ROOT), str(TASK), str(ROOT / 'downstream/disease_phenotyping')]
 from tasks.disease_classification._impl.data import EVAL_DATA, SINGLE_RUNS, config, fingerprint, read_json, read_tsv, sha256_file, stable_slug, write_tsv
 from common.model import load_task_context
 from tasks.disease_classification._impl.training import neural_scores
@@ -69,7 +68,7 @@ def run_task(task: dict[str, str], task_file: Path) -> None:
     hierarchy = np.asarray(payload['hierarchy'], dtype=np.int32)
     feature_frame = pd.DataFrame(raw, index=ids, columns=payload['feature_names'])
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    ctx = load_task_context(ROOT, cfg['model_contract'])
+    ctx = load_task_context(ROOT)
     run_root = task_dir(disease, method, seed)
     run_root.mkdir(parents=True, exist_ok=True)
     rows, fold_details, asset_paths = ([], [], [])
@@ -108,7 +107,7 @@ def run_task(task: dict[str, str], task_file: Path) -> None:
     pred_path = run_root / 'predictions.tsv'
     columns = ['disease', 'method', 'seed', 'fold', 'sample_id', 'independent_unit', 'case_control_pair_id', 'BioProject', 'study', 'role', 'y_true', 'score', 'threshold', 'prediction']
     write_tsv(pred_path, rows, columns)
-    manifest = {'schema': 'gutmim.single_label_comparison.run', 'disease': disease, 'method': method, 'seed': seed, 'task_fingerprint': expected_fingerprint, 'config_sha256': config_hash, 'prepared_inputs_sha256': sha256_file(prep), 'selection_manifest_sha256': sha256_file(prep_manifest), 'model_contract': cfg['model_contract'], 'model_asset_sha256': ctx.get('model_asset_sha256') if ctx else None, 'prediction_file': pred_path.name, 'prediction_sha256': sha256_file(pred_path), 'prediction_rows': len(rows), 'fold_count': len(fold_details), 'threshold_strategy': 'per-fold validation F1; test fold excluded', 'inference_state_complete': True, 'assets': asset_paths, 'folds': fold_details}
+    manifest = {'schema': 'gutmim.single_label_comparison.run', 'disease': disease, 'method': method, 'seed': seed, 'task_fingerprint': expected_fingerprint, 'config_sha256': config_hash, 'prepared_inputs_sha256': sha256_file(prep), 'selection_manifest_sha256': sha256_file(prep_manifest),  'model_asset_sha256': ctx.get('model_asset_sha256') if ctx else None, 'prediction_file': pred_path.name, 'prediction_sha256': sha256_file(pred_path), 'prediction_rows': len(rows), 'fold_count': len(fold_details), 'threshold_strategy': 'per-fold validation F1; test fold excluded', 'inference_state_complete': True, 'assets': asset_paths, 'folds': fold_details}
     manifest_path = run_root / 'run_manifest.json'
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')
     print(f'Saved {len(rows)} OOF rows for {disease} / {method} / seed {seed}.', flush=True)

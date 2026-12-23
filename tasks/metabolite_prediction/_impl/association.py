@@ -1,5 +1,6 @@
 import numpy as np
-from scipy.spatial.distance import pdist,squareform
+from scipy.spatial.distance import pdist, squareform
+
 
 def u_center(distances):
     n = distances.shape[-1]
