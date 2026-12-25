@@ -41,7 +41,7 @@ associations = pd.read_csv(
 )
 ```
 
-The lower disease-burden F1 panel in Figure 3c includes 12 methods selected by the original plotting script; the upper panel includes 13. P/A-LR has no lower-panel curve, and no values have been substituted. Both the sample-level F1 values and the curve summary are included; the summary averages repeated seeds within each sample before calculating means and confidence intervals across samples. Existing subset tables used by the task-specific plotters are retained under `figures/source_data/`.
+Both parts of Figure 3c include 13 methods, including P/A-LR. The lower panel evaluates 103 profiles using previously trained classifiers on samples excluded from the respective classifiers' training, without further training or threshold recalibration. Its sample-level F1 values and curve summary are included; repeated seeds are averaged within each sample before calculating means and confidence intervals across samples. Existing subset tables used by the task-specific plotters are retained under `figures/source_data/`.
 
 ## Install dependencies for experiments
 
@@ -110,6 +110,22 @@ R with `ggplot2` and `svglite` is required for the included task plotters:
 ```bash
 python run.py metabolite_prediction --stage plot --mode regression --output results
 ```
+
+The disease-burden plot can be redrawn directly from the included source data, including P/A-LR:
+
+```bash
+python run.py disease_classification --mode burden --output results
+python run.py disease_classification --stage plot --mode burden --output results
+```
+
+To summarize your own saved label predictions, without training or prediction, run the existing burden analysis and then plot its output:
+
+```bash
+python run.py disease_classification --mode burden --input saved_predictions.tsv --output results
+python run.py disease_classification --stage plot --mode burden --output results
+```
+
+The input table requires `method`, `seed`, `sample_id`, `label`, `y_true`, and `prediction`, with every configured label and seed for each sample in `tasks/disease_classification/inputs/burden_samples.tsv`.
 
 Classification and Keystoneness plotters use the existing frozen subset tables. Other task plotters read new experiment summaries. The manuscript PDFs and complete curated source-data directory are available independently through the figure index.
 

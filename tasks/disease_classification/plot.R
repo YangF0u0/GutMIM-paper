@@ -13,8 +13,16 @@ setwd(script_dir)
 paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 
 dir.create(file.path(paper_output_dir, "figures"),recursive=TRUE,showWarnings=FALSE)
+if (identical(Sys.getenv("GUTMIM_TASK_MODE"), "burden")) {
+  status <- system2(file.path(R.home("bin"), "Rscript"), "_impl/plot_burden.R")
+  if (status != 0) stop("Burden plotting failed")
+  quit(save = "no")
+}
 source("_impl/plot_single.R")
 for (stage in c("multilabel", "radar", "per_disease")) {
   status <- system2(file.path(R.home("bin"), "Rscript"), c("_impl/plot_multilabel.R", stage))
   if (status != 0) stop("Multilabel plotting failed: ", stage)
 }
+
+status <- system2(file.path(R.home("bin"), "Rscript"), "_impl/plot_burden.R")
+if (status != 0) stop("Burden plotting failed")

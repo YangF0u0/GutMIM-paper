@@ -32,6 +32,7 @@ def main():
         executable=shutil.which('Rscript')
         if executable is None:parser.error('plotting requires Rscript')
         env=dict(os.environ,GUTMIM_TASK_OUTPUT=str(output_root(args.task)))
+        if args.task=='disease_classification':env['GUTMIM_TASK_MODE']=args.mode or ''
         command=[executable,str(task_root(args.task)/'plot.R')]
         if args.task not in ('disease_classification','keystoneness'):
             cfg=config(args.task);command.extend([args.mode or cfg['default_mode'],str(args.seed if args.seed is not None else cfg['seed'])])

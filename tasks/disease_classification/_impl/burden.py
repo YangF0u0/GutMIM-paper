@@ -3,24 +3,35 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from common.io import task_root, config
-from common.experiment import table, save_table
+from common.io import read_tsv
+from common.plot_tables import METHOD_NAMES
 TASK = task_root('disease_classification')
+
+def save_table(path, frame):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(frame).to_csv(path, sep='\t', index=False)
+
 
 def sources(args):
     if args.input:
         return [Path(args.input)]
-    return [output_root('disease_classification') / 'models/multilabel/GutMIM-FT' / f'seed_{seed}' / 'predictions.tsv' for seed in config('disease_classification')['seeds']]
+    return [TASK.parents[1] / 'figures/source_data/manuscript/fig03c_burden_sample_metrics.tsv']
 
 def prepare(args):
     missing = [str(p) for p in sources(args) if not p.is_file()]
     if missing:
-        raise FileNotFoundError('run all classification seeds first: ' + ', '.join(missing))
+        raise FileNotFoundError('saved burden input missing: ' + ', '.join(missing))
 
 def run(args):
-    frame = pd.concat([table(path) for path in sources(args)], ignore_index=True)
+    frame = pd.concat([pd.DataFrame(read_tsv(path)) for path in sources(args)], ignore_index=True)
+    if not args.input:
+        frame = frame.rename(columns={'K': 'burden', 'set_f1': 'f1'})
+        save_table(output_root('disease_classification') / 'burden/sample_metrics.tsv', frame)
+        return
     if 'method' not in frame:
         frame['method'] = 'GutMIM-FT'
-    selection = table(TASK / 'inputs/burden_samples.tsv').set_index('sample_id').burden.astype(int)
+    frame['method'] = frame['method'].replace(METHOD_NAMES)
+    selection = pd.DataFrame(read_tsv(TASK / 'inputs/burden_samples.tsv')).set_index('sample_id').burden.astype(int)
     axis = set(config('disease_classification')['labels'])
     rows = []
     frame = frame.loc[frame.sample_id.isin(selection.index)]
@@ -47,10 +58,11 @@ def run(args):
 def summarize(args):
     out = output_root('disease_classification') / 'burden'
     frame = pd.read_csv(out / 'sample_metrics.tsv', sep='\t')
-    samples = frame.groupby(['method', 'sample_id', 'burden'], as_index=False)[['precision', 'recall', 'f1']].mean()
+    metric_names = [name for name in ('precision', 'recall', 'f1') if name in frame]
+    samples = frame.groupby(['method', 'sample_id', 'burden'], as_index=False)[metric_names].mean()
     rows = []
     for ((method, burden), part) in samples.groupby(['method', 'burden']):
-        for metric in ('precision', 'recall', 'f1'):
+        for metric in metric_names:
             values = part[metric].to_numpy()
             mean = float(values.mean())
             se = float(values.std(ddof=1) / np.sqrt(len(values)))
