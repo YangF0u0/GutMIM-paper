@@ -10,12 +10,13 @@ get_script_dir <- function() {
   stop("Cannot determine the current R script directory.")
 }
 setwd(get_script_dir())
+paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 
 
 plot_results <- function(mode, seed) {
 args <- c(mode, seed)
 if (length(args) != 2) stop("Usage: Rscript plot.R MODE SEED")
-directory <- file.path("outputs", args[1], paste0("seed_", args[2]))
+directory <- file.path(paper_output_dir, args[1], paste0("seed_", args[2]))
 read_result <- function(name) read.delim(file.path(directory, name), check.names = FALSE)
 metrics <- read_result("metrics.tsv")
 pdf(file.path(directory, "results.pdf"), width = 7, height = 5)

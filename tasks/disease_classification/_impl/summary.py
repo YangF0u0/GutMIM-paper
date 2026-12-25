@@ -1,11 +1,12 @@
 from __future__ import annotations
-from common.io import source_root,task_root
-ROOT=source_root()
-TASK=task_root("disease_classification")
-SOURCE_TASK=ROOT/"downstream/disease_phenotyping/multilabel_classification"
-PREPARED=SOURCE_TASK/"runs"
-MODELS=TASK/"outputs/models/multilabel"
-LEGACY_METHODS=()
+from common.io import output_root
+from common.io import source_root, task_root
+ROOT = source_root()
+TASK = task_root('disease_classification')
+SOURCE_TASK = ROOT / 'downstream/disease_phenotyping/multilabel_classification'
+PREPARED = SOURCE_TASK / 'runs'
+MODELS = output_root('disease_classification') / 'models/multilabel'
+LEGACY_METHODS = ()
 import argparse
 import hashlib
 import json
@@ -33,7 +34,7 @@ def compute_per_disease_and_summary(frame, context, prediction_sha: str):
     common = list(context['common_axis'])
     samples = list(context['samples'])
     sample_index = context['sample_index']
-    label_index = {label: i for i, label in enumerate(labels)}
+    label_index = {label: i for (i, label) in enumerate(labels)}
     unit_by_sample = context['unit_by_sample']
     per_disease = []
     summary = []
@@ -50,7 +51,7 @@ def compute_per_disease_and_summary(frame, context, prediction_sha: str):
             score_matrix = np.zeros((len(samples), len(labels)), dtype=np.float64)
             prediction_matrix = np.zeros((len(samples), len(labels)), dtype=np.int8)
             for row in part.itertuples(index=False):
-                i, j = (sample_index[str(row.sample_id)], label_index[str(row.label)])
+                (i, j) = (sample_index[str(row.sample_id)], label_index[str(row.label)])
                 truth_matrix[i, j] = int(row.y_true)
                 score_matrix[i, j] = float(row.score)
                 prediction_matrix[i, j] = int(row.prediction)
@@ -64,7 +65,7 @@ def compute_per_disease_and_summary(frame, context, prediction_sha: str):
                 auc = float(roc_auc_score(truth, scores)) if positive and negative else None
                 ap = float(average_precision_score(truth, scores)) if positive else None
                 units = defaultdict(set)
-                for sample, value in zip(label_part['sample_id'], truth):
+                for (sample, value) in zip(label_part['sample_id'], truth):
                     units[unit_by_sample[str(sample)]].add(int(value))
                 positive_units = sum((1 in values for values in units.values()))
                 negative_units = sum((0 in values for values in units.values()))
@@ -118,7 +119,7 @@ def compute_per_disease_and_summary(frame, context, prediction_sha: str):
                     raise ValueError(f'radar metric outside [0,1]: {method}/{seed}/{metric}')
                 radar_seed.append({'method': method, 'display_name': DISPLAY_NAMES[method], 'display_order': METHODS.index(method) + 1, 'color': METHOD_COLORS[method], 'seed': seed, 'metric': metric, 'value': value, 'valid_sample_count': len(cohort_samples), 'valid_subject_count': len(by_unit), 'label_space': json.dumps(labels, ensure_ascii=False, separators=(',', ':')), 'label_count': len(labels), 'lrap_excluded_full_positive_sample_count': full_positive if metric == 'LRAP' else 0, 'sample_population': '2 <= K_i < |D|' if metric == 'LRAP' else 'K_i >= 2', 'metric_definition': RADAR_DEFINITIONS[metric], 'score_source': 'predictions/oof_predictions.tsv:score' if metric == 'LRAP' else 'not used', 'threshold_source': 'not used for LRAP' if metric == 'LRAP' else 'predictions/oof_predictions.tsv:threshold and prediction', 'subject_aggregation': 'mean within subject, then equal-weight mean across subjects', 'prediction_sha256': prediction_sha})
     for method in METHODS:
-        for label_index_value, label in enumerate(labels):
+        for (label_index_value, label) in enumerate(labels):
             records = [row for row in per_disease if row['method'] == method and row['disease'] == label]
             values = [None if row['auroc'] == 'NA' else float(row['auroc']) for row in records]
             value = mean_complete(values, len(SEEDS))

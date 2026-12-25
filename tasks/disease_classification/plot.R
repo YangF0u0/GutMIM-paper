@@ -10,8 +10,9 @@ get_script_dir <- function() {
 script_dir <- get_script_dir()
 if (basename(script_dir) == "_impl") script_dir <- dirname(script_dir)
 setwd(script_dir)
+paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 
-dir.create("outputs/figures",recursive=TRUE,showWarnings=FALSE)
+dir.create(file.path(paper_output_dir, "figures"),recursive=TRUE,showWarnings=FALSE)
 source("_impl/plot_single.R")
 for (stage in c("multilabel", "radar", "per_disease")) {
   status <- system2(file.path(R.home("bin"), "Rscript"), c("_impl/plot_multilabel.R", stage))

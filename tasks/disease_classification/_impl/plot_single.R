@@ -22,6 +22,7 @@ get_script_dir <- function() {
 script_dir <- get_script_dir()
 if (basename(script_dir) == "_impl") script_dir <- dirname(script_dir)
 setwd(script_dir)
+paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 source("../../common/plot_style.R",chdir=FALSE)
 
 suppressPackageStartupMessages(library(ggplot2))
@@ -33,7 +34,7 @@ resolve_input <- function(name) {
   if (nrow(hit) != 1) stop(paste("Expected one confirmed input:", name))
   file.path("../..", hit$viz_path[[1]])
 }
-dir.create("outputs/figures", recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(paper_output_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
 plot_args <- commandArgs(trailingOnly = TRUE)
 if (length(plot_args) > 1L || (length(plot_args) == 1L && plot_args[[1]] != "per_disease")) {
   stop("Usage: Rscript plot.R [per_disease]")
@@ -198,7 +199,7 @@ macro_plot <- ggplot() +
 macro_plot <- macro_plot + theme(text = element_text(family = "sans"),
   axis.text.y = element_text(size = 5,face="plain"), axis.text.x = element_text(size = 6),
   axis.title.x = element_text(size = 7), panel.grid.major.x = element_blank(),plot.margin=margin(6,5,3,4))
-ggsave("outputs/figures/fig03a_single_label_auroc.svg", macro_plot,
+ggsave(file.path(paper_output_dir, "figures/fig03a_single_label_auroc.svg"), macro_plot,
        width = 54, height = 52, units = "mm", device = svglite::svglite, bg = "white")
 }
 
@@ -246,4 +247,4 @@ grid::grid.draw(tab$grobs[[ix]])
 dev.off()
 plot_grob <- apply_category_strip_fills(plot, present_categories)
 
-ggsave("outputs/figures/figS06_left_single_label_auroc.svg", plot_grob, width = 90, height = 77, units = "mm", device = svglite::svglite, bg = "white")
+ggsave(file.path(paper_output_dir, "figures/figS06_left_single_label_auroc.svg"), plot_grob, width = 90, height = 77, units = "mm", device = svglite::svglite, bg = "white")

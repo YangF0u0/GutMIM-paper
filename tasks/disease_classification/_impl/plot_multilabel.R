@@ -22,6 +22,7 @@ get_script_dir <- function() {
 script_dir <- get_script_dir()
 if (basename(script_dir) == "_impl") script_dir <- dirname(script_dir)
 setwd(script_dir)
+paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 source("../../common/plot_style.R",chdir=FALSE)
 
 manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE, check.names = FALSE)
@@ -44,7 +45,7 @@ if (length(args) != 1L || !args[[1]] %in% c("candidate", "multilabel", "radar", 
 stage <- args[[1]]
 task_dir <- getwd()
 tables_dir <- file.path(task_dir, "tables")
-figures_dir <- file.path(task_dir, "outputs", "figures")
+figures_dir <- file.path(paper_output_dir, "figures")
 dir.create(figures_dir, recursive = TRUE, showWarnings = FALSE)
 
 pending <- identical(stage, "candidate")
@@ -137,7 +138,7 @@ save_plot <- function(plot, filename, width, height) {
                multilabel_metrics_radar.png = "fig03c_multilabel_radar.svg",
                supplementary_multilabel_per_disease_metrics.png = "figS06_right_multilabel_auroc.svg")
   if (!filename %in% names(outputs)) stop(paste("Unexpected plot", filename))
-  dir.create("outputs/figures", recursive = TRUE, showWarnings = FALSE)
+  dir.create(file.path(paper_output_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
   if (inherits(plot, "ggplot") && !grepl("radar",filename)) {
     plot <- plot + theme(text = element_text(family = "sans"),
       axis.text.y = element_text(size = 5,face="plain"), axis.text.x = element_text(size = 6),
@@ -146,7 +147,7 @@ save_plot <- function(plot, filename, width, height) {
       legend.key.height = grid::unit(2, "mm"))
   }
   dims <- if (grepl("^supplementary", filename)) c(90, 77) else if (grepl("radar",filename)) c(72, 48) else c(54, 52)
-  ggplot2::ggsave(file.path("outputs/figures", outputs[[filename]]), plot,
+  ggplot2::ggsave(file.path(file.path(paper_output_dir, "figures"), outputs[[filename]]), plot,
                   width = dims[1], height = dims[2], units = "mm",
                   device = svglite::svglite, bg = "white")
 }
@@ -428,7 +429,7 @@ if (stage %in% c("multilabel", "per_disease")) plot_multilabel_per_disease()
 
 # Single color key for the two panels of the multi-label analysis.
 stopifnot(length(methods)==13L,!anyDuplicated(methods))
-svglite::svglite("outputs/figures/fig03c_methods.svg",width=72/25.4,height=18/25.4,pointsize=6,bg="white")
+svglite::svglite(file.path(paper_output_dir, "figures/fig03c_methods.svg"),width=72/25.4,height=18/25.4,pointsize=6,bg="white")
 par(mar=rep(0,4),xaxs="i",yaxs="i",family="sans")
 plot.new()
 plot.window(c(0,72),c(0,18))

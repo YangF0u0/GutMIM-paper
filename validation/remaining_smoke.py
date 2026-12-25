@@ -139,8 +139,8 @@ def run_checks(paper,research,work,tasks=None,modes=None):
         for mode in cfg['modes']:
             if modes is not None and mode not in modes:continue
             for stage in ('prepare','run','summarize'):
-                with arguments([stage,'--task',str(clone/'tasks'/name),'--mode',mode,'--seed','42','--device','cpu']): cli.main()
-            out=clone/'tasks'/name/'outputs'/mode/'seed_42';metrics=pd.read_csv(out/'metrics.tsv',sep='\t')
+                with arguments([name,'--stage',stage,'--mode',mode,'--seed','42','--device','cpu']): cli.main()
+            out=clone/'outputs'/name/mode/'seed_42';metrics=pd.read_csv(out/'metrics.tsv',sep='\t')
             assert len(metrics)>0 and np.isfinite(metrics.value.to_numpy()).all()
             assert (out/'model.pt').is_file() if name not in ('representation','fmt_reassembly') or mode=='prediction' else True
             if name=='community_reconstruction' and mode=='interactions': assert len(pd.read_csv(out/'interactions.tsv',sep='\t'))==210
@@ -163,8 +163,8 @@ def run_checks(paper,research,work,tasks=None,modes=None):
         if tasks is not None and name not in tasks:continue
         if modes is not None and mode not in modes:continue
         for stage in ('prepare','run','summarize'):
-            with arguments([stage,'--task',str(clone/'tasks'/name),'--mode',mode,'--input',str(inputfile)]): cli.main()
-        result=clone/'tasks'/name/'outputs'/mode/('burden_summary.tsv' if mode=='burden' else 'associations.tsv')
+            with arguments([name,'--stage',stage,'--mode',mode,'--input',str(inputfile)]): cli.main()
+        result=clone/'outputs'/name/mode/('burden_summary.tsv' if mode=='burden' else 'associations.tsv')
         assert len(pd.read_csv(result,sep='\t'))>0
         checks.append(dict(task=name,mode=mode,status='passed',native_cohort_adapter=True))
         print('mode_passed '+name+'/'+mode,flush=True)
@@ -174,9 +174,12 @@ def run_checks(paper,research,work,tasks=None,modes=None):
 def main():
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model-dir',type=Path)
     parser.add_argument('--modes',nargs='+')
     parser.add_argument('--tasks',nargs='+',choices=['disease_classification','disease_transfer','metabolite_prediction','temporal_dynamics','community_reconstruction','fmt_reassembly','representation','keystoneness'])
     args=parser.parse_args()
+    if args.model_dir is not None:os.environ['GUTMIM_MODEL_DIR']=str(args.model_dir.expanduser().resolve())
+    if 'GUTMIM_MODEL_DIR' not in os.environ:parser.error('provide --model-dir')
     paper=Path(__file__).resolve().parents[1];research=Path(os.environ['GUTMIM_MODEL_DIR'])
     from importlib.util import spec_from_file_location,module_from_spec
     spec=spec_from_file_location('old_smoke',paper/'validation/smoke.py');old=module_from_spec(spec);spec.loader.exec_module(old)

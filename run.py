@@ -1,29 +1,66 @@
-import argparse,importlib
-from common.io import task_root,source_root
+"""Run the paper experiments with the installed GutMIM package."""
+import argparse
+import importlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+
+TASKS=('disease_classification','disease_transfer','metabolite_prediction','community_reconstruction','temporal_dynamics','fmt_reassembly','representation','keystoneness')
+
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('stage',choices=['prepare','run','summarize'])
-    p.add_argument('--task',required=True)
-    p.add_argument('--seed',type=int)
-    p.add_argument('--label-mode',choices=['single','multilabel'],default='multilabel')
-    p.add_argument('--input')
-    p.add_argument('--config')
-    p.add_argument('--mode')
-    p.add_argument('--device',choices=['auto','cpu','cuda'])
-    p.add_argument('--epochs',type=int)
-    p.add_argument('--batch-size',type=int)
-    p.add_argument('--learning-rate',type=float)
-    a=p.parse_args()
-    task=__import__('pathlib').Path(a.task).resolve().name
-    if task not in {'temporal_dynamics', 'disease_classification', 'community_reconstruction', 'representation', 'metabolite_prediction', 'disease_transfer', 'fmt_reassembly', 'keystoneness'}:p.error('unknown task')
-    if __import__('pathlib').Path(a.task).resolve()!=task_root(task).resolve():p.error('task path must point inside this pilot')
-    if a.seed is not None and a.seed not in __import__('common.io',fromlist=['config']).config('disease_classification')['seeds'] and task=='disease_classification':p.error('seed not in paper protocol')
-    if task in {'disease_classification','keystoneness'}:
-        allowed={None,'burden'} if task=='disease_classification' else {None,'clinical'}
-        if a.mode not in allowed:p.error('unsupported analysis mode; classification uses --label-mode for single/multilabel')
-        if any(getattr(a,key) is not None for key in ('config','device','epochs','batch_size','learning_rate')):p.error('these overrides apply to the six new experiment tasks')
-    if a.input is not None and not (task=='disease_classification' and a.mode=='burden' or task=='keystoneness' and a.mode=='clinical'):p.error('--input is for burden or clinical analysis; other inputs belong in --config')
-    source_root()
-    module=importlib.import_module('tasks.'+task+'.pipeline')
-    getattr(module,a.stage)(a)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('task',choices=TASKS)
+    parser.add_argument('--stage',choices=['all','prepare','run','summarize','plot'],default='all')
+    parser.add_argument('--model',type=Path)
+    parser.add_argument('--data-root',type=Path)
+    parser.add_argument('--output',type=Path)
+    parser.add_argument('--mode')
+    parser.add_argument('--seed',type=int)
+    parser.add_argument('--label-mode',choices=['single','multilabel'],default='multilabel')
+    parser.add_argument('--config')
+    parser.add_argument('--input')
+    parser.add_argument('--device',choices=['auto','cpu','cuda'])
+    parser.add_argument('--epochs',type=int)
+    parser.add_argument('--batch-size',type=int)
+    parser.add_argument('--learning-rate',type=float)
+    args=parser.parse_args()
+    for key,value in [('GUTMIM_MODEL_DIR',args.model),('GUTMIM_DATA_ROOT',args.data_root),('GUTMIM_OUTPUT_DIR',args.output)]:
+        if value is not None:os.environ[key]=str(value.expanduser().resolve())
+    from common.io import task_root,output_root,config
+    if args.stage=='plot':
+        executable=shutil.which('Rscript')
+        if executable is None:parser.error('plotting requires Rscript')
+        env=dict(os.environ,GUTMIM_TASK_OUTPUT=str(output_root(args.task)))
+        command=[executable,str(task_root(args.task)/'plot.R')]
+        if args.task not in ('disease_classification','keystoneness'):
+            cfg=config(args.task);command.extend([args.mode or cfg['default_mode'],str(args.seed if args.seed is not None else cfg['seed'])])
+        subprocess.run(command,check=True,env=env)
+        return
+    if args.task in ('disease_classification','keystoneness'):
+        allowed={None,'burden'} if args.task=='disease_classification' else {None,'clinical'}
+        if args.mode not in allowed:parser.error('unsupported analysis mode')
+        if any(getattr(args,key) is not None for key in ('config','device','epochs','batch_size','learning_rate')):
+            parser.error('change the task configuration for classification or keystoneness training options')
+    classification=args.task=='disease_classification' and args.mode is None
+    if classification and args.seed is not None and args.seed not in config(args.task)['seeds']:parser.error('seed is absent from the paper protocol')
+    if args.input and not (args.task=='disease_classification' and args.mode=='burden' or args.task=='keystoneness' and args.mode=='clinical'):parser.error('--input is for burden or clinical analysis')
+    module=importlib.import_module('tasks.'+args.task+'.pipeline')
+    if args.stage!='all':
+        getattr(module,args.stage)(args)
+        return
+    selected_seed=args.seed
+    module.prepare(args)
+    if classification:
+        seeds=[selected_seed] if selected_seed is not None else config(args.task)['seeds']
+        for seed in seeds:
+            args.seed=seed;module.run(args)
+        if selected_seed is not None:
+            print('Per-seed predictions: '+str(output_root(args.task)))
+            print('Use --stage summarize after all configured seeds finish.')
+            return
+    else:module.run(args)
+    module.summarize(args)
+    print('Results: '+str(output_root(args.task)))
+
 if __name__=='__main__':main()

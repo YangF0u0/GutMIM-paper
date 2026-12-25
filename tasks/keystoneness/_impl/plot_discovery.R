@@ -10,10 +10,11 @@ get_script_dir <- function() {
 script_dir <- get_script_dir()
 if (basename(script_dir) == "_impl") script_dir <- dirname(script_dir)
 setwd(script_dir)
+paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 source("_impl/style.R")
 source("_impl/components.R")
 root <- "../../figures/source_data/keystoneness"
-output_root <- "outputs/figures"
+output_root <- file.path(paper_output_dir, "figures")
 data <- read_direction_data(root)
 save_figure(file.path(output_root, "discovery/genus_phenotype_direction"), 88, 72, function() {
   panel_tag("a", 3, 4)

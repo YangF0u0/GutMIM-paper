@@ -1,10 +1,11 @@
 from __future__ import annotations
+from common.io import output_root
 from common.io import source_root, task_root
 ROOT = source_root()
 TASK = task_root('disease_classification')
 SOURCE_TASK = ROOT / 'downstream/disease_phenotyping/multilabel_classification'
 PREPARED = SOURCE_TASK / 'runs'
-MODELS = TASK / 'outputs/models/multilabel'
+MODELS = output_root('disease_classification') / 'models/multilabel'
 LEGACY_METHODS = ()
 import argparse
 import csv
@@ -24,7 +25,7 @@ REQUIRED_OOF_FIELDS = ('method', 'seed', 'fold', 'sample_id', 'independent_unit'
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with Path(path).open('rb') as handle:
-        for block in iter(lambda: handle.read(8 * 1024 * 1024), b''):
+        for block in iter(lambda : handle.read(8 * 1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
 
@@ -122,7 +123,7 @@ def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
     mapping_payload = [{'sample_id': sample, 'global_unit_id': eligibility[sample]['unit'], 'unit_mapping_source': eligibility[sample]['source']} for sample in sample_axis]
     if fingerprint(mapping_payload) != split.get('independent_unit_mapping_sha256'):
         raise ValueError('sample_eligibility.tsv mapping fingerprint differs from the locked split')
-    sample_index = {sample: index for index, sample in enumerate(sample_axis)}
+    sample_index = {sample: index for (index, sample) in enumerate(sample_axis)}
     unit_by_sample = dict(zip(sample_axis, units))
     test_fold = {}
     unit_test_folds = defaultdict(set)
@@ -137,9 +138,9 @@ def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
         combined = partitions['fit'] + partitions['validation'] + partitions['test']
         if len(combined) != len(sample_axis) or set(combined) != set(sample_axis):
             raise ValueError(f'fold {fold_id} does not partition all prepared samples')
-        group_sets = {phase: {unit_by_sample[sample] for sample in values} for phase, values in partitions.items()}
+        group_sets = {phase: {unit_by_sample[sample] for sample in values} for (phase, values) in partitions.items()}
         names = ('fit', 'validation', 'test')
-        for index, left in enumerate(names):
+        for (index, left) in enumerate(names):
             for right in names[index + 1:]:
                 if group_sets[left] & group_sets[right]:
                     raise ValueError(f'global_unit_id leakage within fold {fold_id}: {left}/{right}')
@@ -193,14 +194,14 @@ def validate_method_run(method: str, seed: int, context: dict[str, Any], directo
     expected = {}
     for sample in context['sample_axis']:
         index = context['sample_index'][sample]
-        for label_index, label in enumerate(context['labels']):
+        for (label_index, label) in enumerate(context['labels']):
             expected[context['test_fold'][sample], sample, label] = {'label_index': label_index, 'y_true': int(context['y'][index, label_index]), 'independent_unit': context['unit_by_sample'][sample]}
     seen = set()
     thresholds = {}
     for row in rows:
         if row['method'] != method or int(row['seed']) != int(seed):
             raise ValueError(f'prediction method/seed mismatch: {directory}')
-        sample, label = (str(row['sample_id']), str(row['label']))
+        (sample, label) = (str(row['sample_id']), str(row['label']))
         if sample not in context['test_fold'] or label not in context['labels']:
             raise ValueError(f'prediction has an unknown sample or label: {directory}')
         fold = int(row['fold'])
@@ -218,7 +219,7 @@ def validate_method_run(method: str, seed: int, context: dict[str, Any], directo
         if str(row['independent_unit']) != record['independent_unit']:
             raise ValueError(f'independent_unit differs from the locked mapping: {directory}/{sample}')
         try:
-            score, threshold = (float(row['score']), float(row['threshold']))
+            (score, threshold) = (float(row['score']), float(row['threshold']))
         except (TypeError, ValueError) as exc:
             raise ValueError(f'non-numeric score or threshold: {directory}/{key}') from exc
         if not math.isfinite(score) or not math.isfinite(threshold) or (not 0 <= score <= 1) or (not 0 <= threshold <= 1):
@@ -296,8 +297,8 @@ def validate_official_oof(prediction_path: Path, manifest_path: Path, context: d
     seen = set()
     thresholds = {}
     for row in rows:
-        method, seed = (row['method'], int(row['seed']))
-        sample, label = (str(row['sample_id']), str(row['label']))
+        (method, seed) = (row['method'], int(row['seed']))
+        (sample, label) = (str(row['sample_id']), str(row['label']))
         if sample not in context['test_fold'] or label not in context['labels']:
             raise ValueError(f'formal OOF contains an unknown sample or label: {row}')
         key = (method, seed, sample, label)
@@ -315,7 +316,7 @@ def validate_official_oof(prediction_path: Path, manifest_path: Path, context: d
             raise ValueError(f'formal OOF y_true differs from prepared labels: {key}')
         if row['independent_unit'] != context['unit_by_sample'][sample]:
             raise ValueError(f'formal OOF independent-unit mapping mismatch: {key}')
-        score, threshold = (float(row['score']), float(row['threshold']))
+        (score, threshold) = (float(row['score']), float(row['threshold']))
         if not math.isfinite(score) or not math.isfinite(threshold) or (not 0 <= score <= 1) or (not 0 <= threshold <= 1):
             raise ValueError(f'formal OOF has an invalid score or threshold: {key}')
         prediction = int(row['prediction'])
@@ -330,11 +331,11 @@ def validate_official_oof(prediction_path: Path, manifest_path: Path, context: d
     return (rows, manifest)
 
 def validate_oof(prediction_path: Path, manifest_path: Path, context: dict[str, Any]) -> list[dict[str, str]]:
-    rows, _ = validate_official_oof(prediction_path, manifest_path, context)
+    (rows, _) = validate_official_oof(prediction_path, manifest_path, context)
     return rows
 
 def registry_tsv_rows() -> list[dict[str, Any]]:
-    return [{'method': method, 'display_name': DISPLAY_NAMES[method], 'display_order': index + 1, 'color': METHOD_COLORS[method]} for index, method in enumerate(METHODS)]
-TABLES = TASK / 'outputs/tables'
+    return [{'method': method, 'display_name': DISPLAY_NAMES[method], 'display_order': index + 1, 'color': METHOD_COLORS[method]} for (index, method) in enumerate(METHODS)]
+TABLES = output_root('disease_classification') / 'tables'
 PENDING_RUNS = MODELS / 'pending'
 METHODS = ('GutMIM-FT',)

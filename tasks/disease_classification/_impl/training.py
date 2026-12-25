@@ -1,10 +1,11 @@
 from __future__ import annotations
+from common.io import output_root
 from common.io import source_root, task_root
 ROOT = source_root()
 TASK = task_root('disease_classification')
 SOURCE_TASK = ROOT / 'downstream/disease_phenotyping/multilabel_classification'
 PREPARED = SOURCE_TASK / 'runs'
-MODELS = TASK / 'outputs/models/multilabel'
+MODELS = output_root('disease_classification') / 'models/multilabel'
 LEGACY_METHODS = ()
 import argparse, csv, json, sys
 from collections import defaultdict
@@ -56,7 +57,7 @@ def threshold_for(y, score):
     return best[1]
 
 def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device, adapter_path, adaptation='pretrained'):
-    model, adapter = new_task_model(ctx, device, adaptation=adaptation, seed=seed)
+    (model, adapter) = new_task_model(ctx, device, adaptation=adaptation, seed=seed)
     nlabels = y.shape[1]
     head_class = GutMIMFTDecoupledLabelWiseAttention if adaptation == 'pretrained' else LabelWiseAttention
     head = head_class(ctx['config'].d_model, nlabels).to(device)
@@ -78,7 +79,7 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
         for start in range(0, len(order), batch_size):
             ids = order[start:start + batch_size]
             batch = collate_task_records(records, ids, int(cfg['max_len']))
-            batch = {k: v.to(device) for k, v in batch.items()}
+            batch = {k: v.to(device) for (k, v) in batch.items()}
             labels = torch.as_tensor(y[ids], dtype=torch.float32, device=device)
             opt.zero_grad(set_to_none=True)
             hidden = model(batch)['hidden_states']
@@ -94,15 +95,15 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
             for start in range(0, len(val_idx), batch_size):
                 ids = val_idx[start:start + batch_size]
                 batch = collate_task_records(records, ids, int(cfg['max_len']))
-                batch = {k: v.to(device) for k, v in batch.items()}
+                batch = {k: v.to(device) for (k, v) in batch.items()}
                 val_parts.append(torch.sigmoid(head(model(batch)['hidden_states'], batch['input_mask'].bool())).cpu().numpy())
         val_score = np.concatenate(val_parts)
         aps = [average_precision_score(y[val_idx, j], val_score[:, j]) for j in range(nlabels) if np.unique(y[val_idx, j]).size > 1]
         score = float(np.mean(aps)) if aps else -1.0
         if score > best_ap:
             best_ap = score
-            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-            best_head = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}
+            best_state = {k: v.detach().cpu().clone() for (k, v) in model.state_dict().items()}
+            best_head = {k: v.detach().cpu().clone() for (k, v) in head.state_dict().items()}
             stale = 0
         else:
             stale += 1
@@ -121,7 +122,7 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
             for start in range(0, len(indices), batch_size):
                 ids = indices[start:start + batch_size]
                 batch = collate_task_records(records, ids, int(cfg['max_len']))
-                batch = {k: v.to(device) for k, v in batch.items()}
+                batch = {k: v.to(device) for (k, v) in batch.items()}
                 pieces.append(torch.sigmoid(head(model(batch)['hidden_states'], batch['input_mask'].bool())).cpu().numpy())
         return np.concatenate(pieces)
     val_score = infer(val_idx)
@@ -129,7 +130,7 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
     adapter_path.parent.mkdir(parents=True, exist_ok=True)
     selected = best_state
     if adaptation == 'pretrained':
-        selected = {k: v for k, v in best_state.items()}
+        selected = {k: v for (k, v) in best_state.items()}
     torch.save({'adapter_state': selected, 'head_state': best_head, 'adapter': adapter, 'best_validation_macro_ap': best_ap}, adapter_path)
     return (val_score, test_score, {'adapter': adapter, 'best_validation_macro_ap': best_ap})
 
@@ -189,14 +190,14 @@ def main():
             return
     for split in manifest['folds']:
         fold = int(split['fold'])
-        index = {sample: i for i, sample in enumerate(ids)}
+        index = {sample: i for (i, sample) in enumerate(ids)}
         fit = np.asarray([index[x] for x in split['fit_ids']])
         val = np.asarray([index[x] for x in split['validation_ids']])
         test = np.asarray([index[x] for x in split['test_ids']])
-        val_score, test_score, train_meta = neural_scores(context, records, fit, val, test, y, training_cfg, args.seed + fold, device, run_dir / f'fold_{fold}' / 'adapter.pt', adaptation='pretrained')
+        (val_score, test_score, train_meta) = neural_scores(context, records, fit, val, test, y, training_cfg, args.seed + fold, device, run_dir / f'fold_{fold}' / 'adapter.pt', adaptation='pretrained')
         thresholds = [threshold_for(y[val, j], val_score[:, j]) for j in range(y.shape[1])]
-        for p, sample_index in enumerate(test):
-            for j, label in enumerate(cfg['labels']):
+        for (p, sample_index) in enumerate(test):
+            for (j, label) in enumerate(cfg['labels']):
                 threshold = thresholds[j]
                 score = float(test_score[p, j])
                 rows.append({'method': method, 'seed': args.seed, 'fold': fold, 'sample_id': ids[int(sample_index)], 'independent_unit': independent_units[int(sample_index)], 'label': label, 'label_index': j, 'y_true': int(y[sample_index, j]), 'score': score, 'threshold': threshold, 'prediction': int(score >= threshold)})

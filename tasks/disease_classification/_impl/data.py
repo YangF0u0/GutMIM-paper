@@ -1,4 +1,5 @@
 from __future__ import annotations
+from common.io import output_root
 import csv
 import hashlib
 import json
@@ -7,14 +8,14 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 import numpy as np
-from common.io import source_root,task_root
-ROOT=source_root()
-TASK=task_root("disease_classification")
-TABLES=TASK/"outputs/tables"
-PREDICTIONS=TASK/"outputs/results"
-VALIDATION=TASK/"outputs/results/validation"
-EVAL_DATA=ROOT/"data/eval_data"
-SINGLE_RUNS=TASK/"outputs/models/single_label"
+from common.io import source_root, task_root
+ROOT = source_root()
+TASK = task_root('disease_classification')
+TABLES = output_root('disease_classification') / 'tables'
+PREDICTIONS = output_root('disease_classification') / 'results'
+VALIDATION = output_root('disease_classification') / 'results/validation'
+EVAL_DATA = ROOT / 'data/eval_data'
+SINGLE_RUNS = output_root('disease_classification') / 'models/single_label'
 SELECTION_SEED = 42
 VALIDATION_FRACTION = 0.2
 FOLDS = 5
@@ -25,7 +26,7 @@ DISEASE_ALIASES = {'Acid reflux': ['acid reflux', 'gerd', 'gastroesophageal refl
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with Path(path).open('rb') as handle:
-        for block in iter(lambda: handle.read(8 * 1024 * 1024), b''):
+        for block in iter(lambda : handle.read(8 * 1024 * 1024), b''):
             digest.update(block)
     return digest.hexdigest()
 

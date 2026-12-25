@@ -3,13 +3,15 @@ from contextlib import contextmanager
 from pathlib import Path
 PAPER_ROOT=Path(__file__).resolve().parents[1]
 def source_root():
-    return Path(os.environ.get('GUTMIM_DATA_ROOT', PAPER_ROOT.parent)).expanduser().resolve()
+    return Path(os.environ.get('GUTMIM_DATA_ROOT', Path.cwd())).expanduser().resolve()
 def model_directory():
     value = os.environ.get('GUTMIM_MODEL_DIR')
     root = Path(value).expanduser() if value else PAPER_ROOT.parent/'GutMIM/pretrained/gutmim'
     if not (root/'manifest.json').is_file():
-        raise FileNotFoundError('set GUTMIM_MODEL_DIR to the public pretrained/gutmim bundle')
+        raise FileNotFoundError('provide --model with the complete pretrained/gutmim bundle')
     return root.resolve()
+def output_root(name):
+    return Path(os.environ.get('GUTMIM_OUTPUT_DIR',PAPER_ROOT/'outputs')).expanduser().resolve()/name
 def task_root(name):return PAPER_ROOT/"tasks"/name
 def config(name):return json.loads((task_root(name)/"config.json").read_text())
 def sha256_file(path):

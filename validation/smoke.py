@@ -36,7 +36,7 @@ def validate(paper, research, work, include_plots=False):
     import pandas as pd
     import torch
 
-    torch.set_num_threads(int(os.environ.get("SLURM_CPUS_PER_TASK", "2")))
+    torch.set_num_threads(2)
     torch.manual_seed(42)
     rng = np.random.default_rng(42)
     clone = work / "paper"
@@ -44,6 +44,7 @@ def validate(paper, research, work, include_plots=False):
     fixture = work / "research"
     fixture.mkdir()
     os.environ["GUTMIM_DATA_ROOT"] = str(fixture)
+    os.environ["GUTMIM_OUTPUT_DIR"] = str(clone / "outputs")
     sys.path.insert(0, str(clone))
     from common import model as cm
     from common.io import invoke
@@ -106,7 +107,7 @@ def validate(paper, research, work, include_plots=False):
     kp.prepare(SimpleNamespace())
     kp.run(SimpleNamespace())
     kp.summarize(SimpleNamespace())
-    keyout = kp.TASK / "outputs"
+    keyout = clone / "outputs/keystoneness"
     taxa = pd.read_csv(keyout / "results/sample_taxon_scores.tsv", sep="\t")
     assert len(taxa) == 600 and taxa["K"].notna().all()
     assert np.isfinite(taxa[["K", "C_cooccurrence", "C_taxonomy", "C_abundance"]].to_numpy()).all()
@@ -191,7 +192,7 @@ def validate(paper, research, work, include_plots=False):
     assert len(single) == 30 and len(multi) == 300
     assert single.sample_id.nunique() == 30 and multi[["sample_id", "label"]].drop_duplicates().shape[0] == 300
     assert np.isfinite(single.score).all() and np.isfinite(multi.score).all()
-    assert len(list((dp.TASK / "outputs/tables").glob("*.tsv"))) == 5
+    assert len(list((clone / "outputs/disease_classification/tables").glob("*.tsv"))) == 5
     print("classification: prepare/binary/multilabel/OOF/summarize passed", flush=True)
 
     report = dict(status="computation_passed", data="synthetic; no real cohort or pretrained backbone weights loaded",
@@ -205,11 +206,11 @@ def validate(paper, research, work, include_plots=False):
     # Drawing is optional and reports its result separately from the two computations.
     if include_plots:
         for task in ("disease_classification", "keystoneness"):
-            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", GUTMIM_TASK_OUTPUT=str(clone / "outputs" / task))
             try:
                 subprocess.run(["Rscript", str(clone / "tasks" / task / "plot.R")],
                                check=True, env=env, timeout=900)
-                images = [p for p in (clone / "tasks" / task / "outputs/figures").rglob("*")
+                images = [p for p in (clone / "outputs" / task / "figures").rglob("*")
                           if p.suffix in (".pdf", ".svg", ".png")]
                 assert images and all(p.stat().st_size > 100 for p in images)
                 report["plot_artifacts"][task] = len(images)

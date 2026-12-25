@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from common.io import source_root, task_root
+from common.io import source_root, task_root, output_root
 from common.model import load_task_context, new_task_model, collate_task_records, pooled_hidden
 
 def settings(name, args):
@@ -20,7 +20,7 @@ def settings(name, args):
     return cfg
 
 def location(name, cfg):
-    return task_root(name) / 'outputs' / cfg['mode'] / f"seed_{cfg['seed']}"
+    return output_root(name) / cfg['mode'] / f"seed_{cfg['seed']}"
 
 def context(cfg):
     return load_task_context(source_root())
