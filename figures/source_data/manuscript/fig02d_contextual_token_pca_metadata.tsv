@@ -1,0 +1,5 @@
+target_taxon_key	genus_name	frequency_group	pc1_explained_percent	pc2_explained_percent
+silva:8055	Streptococcus	main	24.63212162256241	17.213396728038788
+silva:10335	Alkanibacter	low	59.863537549972534	17.346172034740448
+silva:6689	Flavihumibacter	middle	28.26119065284729	20.76801061630249
+silva:9079	Bosea	high	33.50823521614075	17.722205817699432

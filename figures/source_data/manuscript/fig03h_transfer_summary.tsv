@@ -1,0 +1,145 @@
+pair_id	source_disease	source_cluster	target_cluster	same_cluster	correlation_role	correlation	method	seed	auroc
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GutMIM-FT	42	0.8145472900647828
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GutMIM-FT	42	0.60342042429802956
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GutMIM-FT	42	0.8325193917082797
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GutMIM-FT	42	0.56499613134062387
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GutMIM-FT	43	0.7954447452571273
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GutMIM-FT	43	0.560423844037511
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GutMIM-FT	43	0.829447663948079
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GutMIM-FT	43	0.5615600578972737
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GutMIM-FT	44	0.8527320875066161
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GutMIM-FT	44	0.61233290486100223
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GutMIM-FT	44	0.8464888621332824
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GutMIM-FT	44	0.58257608534036243
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GutMIM-Rand	42	0.8172021827614603
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GutMIM-Rand	42	0.44880961037335904
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GutMIM-Rand	42	0.8258466486629995
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GutMIM-Rand	42	0.35062592900106704
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GutMIM-Rand	43	0.7821787368460213
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GutMIM-Rand	43	0.349178420626318
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GutMIM-Rand	43	0.8000273944341949
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GutMIM-Rand	43	0.31115426955785047
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GutMIM-Rand	44	0.8250256611443771
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GutMIM-Rand	44	0.38967990787353246
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GutMIM-Rand	44	0.8418732381743133
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GutMIM-Rand	44	0.42557845377020126
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	RF	42	0.8445154482625672
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	RF	42	0.515782237922352
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	RF	42	0.8232779977036023
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	RF	42	0.4044213263979194
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	RF	43	0.8521089486794023
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	RF	43	0.5391909510434405
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	RF	43	0.8438094497269858
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	RF	43	0.39888663608185193
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	RF	44	0.8417819233936631
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	RF	44	0.5359940882134602
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	RF	44	0.8447031508672367
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	RF	44	0.40888053151966397
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GIMIC-kNN	42	0.7989011788061777
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GIMIC-kNN	42	0.4702449096237324
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GIMIC-kNN	42	0.7989316170663943
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GIMIC-kNN	42	0.4229565358554251
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GIMIC-kNN	43	0.7927923890821343
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GIMIC-kNN	43	0.4543273905448617
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GIMIC-kNN	43	0.8020227914928445
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GIMIC-kNN	43	0.3920752298511401
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GIMIC-kNN	44	0.811254039410783
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GIMIC-kNN	44	0.45891764928698375
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GIMIC-kNN	44	0.8180595270908971
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GIMIC-kNN	44	0.39624188947191313
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepMicro	42	0.7883661587422911
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepMicro	42	0.5394200835022939
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepMicro	42	0.7232553381098855
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepMicro	42	0.5192141517617834
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepMicro	43	0.7958116953941838
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepMicro	43	0.4474339701130105
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepMicro	43	0.8105843976860158
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepMicro	43	0.4916556891644867
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepMicro	44	0.7857383222769172
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepMicro	44	0.4410926659012008
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepMicro	44	0.8009134860093919
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepMicro	44	0.518820145393423
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepBiome	42	0.8002353892123424
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepBiome	42	0.5311222755643338
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepBiome	42	0.7841166394131504
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepBiome	42	0.5291285695201409
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepBiome	43	0.8299465132127415
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepBiome	43	0.536582561244316
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepBiome	43	0.7927577232857763
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepBiome	43	0.5285958999663488
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepBiome	44	0.8038964355106273
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepBiome	44	0.4848341368470359
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepBiome	44	0.795779566119511
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepBiome	44	0.4982438814869429
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GUT-FORMer	42	0.5786651470083417
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GUT-FORMer	42	0.4411383232915258
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GUT-FORMer	42	0.7277272258400538
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GUT-FORMer	42	0.4945194221465399
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GUT-FORMer	43	0.609676661125776
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GUT-FORMer	43	0.4512658088714
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GUT-FORMer	43	0.6197584893153252
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GUT-FORMer	43	0.47926224421292585
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	GUT-FORMer	44	0.7398577180436315
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	GUT-FORMer	44	0.4356501358730116
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	GUT-FORMer	44	0.5743074027539862
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	GUT-FORMer	44	0.48574221161016706
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	MGM	42	0.8183935024460524
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	MGM	42	0.3901610014864017
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	MGM	42	0.8247246605711231
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	MGM	42	0.4204039495333646
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	MGM	43	0.8346948818065445
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	MGM	43	0.41873407275758795
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	MGM	43	0.8371908191443128
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	MGM	43	0.3485738829581254
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	MGM	44	0.8477892522503175
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	MGM	44	0.4292014522432152
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	MGM	44	0.8065859940036628
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	MGM	44	0.4041600646643928
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	MGM2	42	0.6374769387903496
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	MGM2	42	0.4576392423578829
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	MGM2	42	0.656774795767729
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	MGM2	42	0.519976799281657
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	MGM2	43	0.6481523130541242
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	MGM2	43	0.49033669788843026
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	MGM2	43	0.6525320404964142
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	MGM2	43	0.5155919987959977
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	MGM2	44	0.6597095513569545
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	MGM2	44	0.39317185272616895
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	MGM2	44	0.6634737495370848
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	MGM2	44	0.47924110653221974
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepPhylo	42	0.4509977830800475
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepPhylo	42	0.5562304582141873
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepPhylo	42	0.6515766173285015
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepPhylo	42	0.43423813880184864
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepPhylo	43	0.5616552325905835
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepPhylo	43	0.5367516626899644
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepPhylo	43	0.6393015433888944
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepPhylo	43	0.45417350822932184
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	DeepPhylo	44	0.6150422499961952
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	DeepPhylo	44	0.5008421251993284
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	DeepPhylo	44	0.472969979420354
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	DeepPhylo	44	0.5813910623121917
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	Phylo-Spec	42	0.6782853451614158
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	Phylo-Spec	42	0.5816624701324572
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	Phylo-Spec	42	0.6616449174023988
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	Phylo-Spec	42	0.5616687607062353
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	Phylo-Spec	43	0.6692122070951585
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	Phylo-Spec	43	0.5361310603844351
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	Phylo-Spec	43	0.6819134166777993
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	Phylo-Spec	43	0.49896509915263265
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	Phylo-Spec	44	0.6758595849235915
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	Phylo-Spec	44	0.5909224652961558
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	Phylo-Spec	44	0.681450078716723
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	Phylo-Spec	44	0.5049842651104824
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	Waypoint	42	0.7398002235521112
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	Waypoint	42	0.5269826721748645
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	Waypoint	42	0.7349301019174413
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	Waypoint	42	0.4461809284007569
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	Waypoint	43	0.7676681417949441
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	Waypoint	43	0.48510300814561663
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	Waypoint	43	0.7684037330835142
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	Waypoint	43	0.5041641230990884
+same_high	Small intestinal bacterial overgrowth (SIBO)	GI & Hepatobiliary	GI & Hepatobiliary	True	high	0.2076	Waypoint	44	0.7439880208535903
+same_low	Hepatocellular carcinoma (HCC)	GI & Hepatobiliary	GI & Hepatobiliary	True	low	-0.0776	Waypoint	44	0.5002671802841242
+cross_high	Migraine	Neurologic & Psychiatric	GI & Hepatobiliary	False	high	0.1485	Waypoint	44	0.7681475443933569
+cross_low	Graft-versus-host disease	Immune & Allergic	GI & Hepatobiliary	False	low	-0.0462	Waypoint	44	0.46588378334046376

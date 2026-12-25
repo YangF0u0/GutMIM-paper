@@ -1,0 +1,50 @@
+disease,category,sample_count,display_order
+Healthy,Healthy,4383,0
+Acid reflux,GI & Hepatobiliary,2814,1
+Barrett's,GI & Hepatobiliary,197,2
+Gastritis,GI & Hepatobiliary,28,3
+Gastric metaplasia,GI & Hepatobiliary,20,4
+Irritable bowel syndrome (IBS),GI & Hepatobiliary,3021,5
+Small intestinal bacterial overgrowth (SIBO),GI & Hepatobiliary,774,6
+Clostridioides difficile infection (CDI),GI & Hepatobiliary,449,7
+Inflammatory bowel disease (IBD),GI & Hepatobiliary,1471,8
+Microcolitis,GI & Hepatobiliary,29,9
+Paediatric-onset orofacial granulomatosis,GI & Hepatobiliary,29,10
+Colorectal cancer (CRC),GI & Hepatobiliary,52,11
+Esophageal cancer,GI & Hepatobiliary,64,12
+Gastric adenocarcinoma,GI & Hepatobiliary,167,13
+Cirrhotic,GI & Hepatobiliary,46,14
+Hepatocellular carcinoma (HCC),GI & Hepatobiliary,869,15
+Extrahepatic cholangiocarcinoma,GI & Hepatobiliary,41,16
+Intraductal papillary mucinous neoplasm (IPMN),GI & Hepatobiliary,317,17
+Diabetes,Cardiometabolic & Renal,672,18
+Chronic kidney disease (CKD),Cardiometabolic & Renal,98,19
+Heart failure (HF),Cardiometabolic & Renal,60,20
+Congenital heart disease (CHD),Cardiometabolic & Renal,15,21
+Chronic pelvic pain (CPP),Gynecologic & HPV-related,60,22
+Endometriosis (Endo),Gynecologic & HPV-related,38,23
+Endometrial hyperplasia,Gynecologic & HPV-related,18,24
+Endometrial cancer (EC),Gynecologic & HPV-related,66,25
+Condyloma acuminatum (CA),Gynecologic & HPV-related,80,26
+Cervical cancer,Gynecologic & HPV-related,36,27
+Atopic dermatitis (AD),Immune & Allergic,97,28
+Seasonal allergies,Immune & Allergic,8918,29
+Rheumatoid arthritis,Immune & Allergic,25,30
+Graft-versus-host disease,Immune & Allergic,315,31
+Guillain-Barre syndrome,Immune & Allergic,111,32
+Attention deficit/hyperactivity disorder (ADHD),Neurologic & Psychiatric,970,33
+Autism spectrum disorder (ASD),Neurologic & Psychiatric,547,34
+Schizophrenia (SZ),Neurologic & Psychiatric,114,35
+Posttraumatic stress disorder (PTSD),Neurologic & Psychiatric,169,36
+Alcohol use disorder (AUD),Neurologic & Psychiatric,69,37
+Alzheimer's disease (AD),Neurologic & Psychiatric,39,38
+Epilepsy,Neurologic & Psychiatric,50,39
+Migraine,Neurologic & Psychiatric,2539,40
+Brain cancer,Neurologic & Psychiatric,5,41
+COVID-19 infection,Respiratory & Pulmonary,92,42
+Respiratory syncytial virus bronchiolitis (RSV),Respiratory & Pulmonary,59,43
+Silicosis,Respiratory & Pulmonary,78,44
+Cystic fibrosis (CF),Respiratory & Pulmonary,36,45
+Neonatal respiratory distress syndrome (NRDS),Respiratory & Pulmonary,37,46
+Acute lymphoblastic leukemia (ALL),Hematologic Malignancy,41,47
+Chronic lymphocytic leukemia (CLL),Hematologic Malignancy,84,48

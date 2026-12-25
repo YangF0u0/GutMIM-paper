@@ -1,132 +1,123 @@
 # GutMIM-paper
 
-This repository extends the [GutMIM Python package](https://github.com/YangF0u0/GutMIM) with the paper's cohort-specific experiments and R plotting code. It is a collection of directly runnable scripts, not a separately installed package.
+Experiment scripts, manuscript figures, and numerical source data accompanying GutMIM. This repository extends the [GutMIM Python package](https://github.com/YangF0u0/GutMIM); it is used directly from the source directory.
 
-## Setup
+## Figures and source data
 
-Install GutMIM first. With the two repositories side by side, run from this directory:
+The PDFs in [`figures/manuscript/`](figures/manuscript/) are the figure files referenced by the manuscript. Their numerical plotting inputs are in [`figures/source_data/manuscript/`](figures/source_data/manuscript/). These files can be used independently of model training or cohort-data preparation.
 
-```bash
-python -m pip install ../GutMIM -r requirements.txt
+[`manifests/manuscript_figures.tsv`](manifests/manuscript_figures.tsv) maps figures and panels to their data tables using repository-relative paths.
+
+| Figure | Content |
+| --- | --- |
+| [Figure 1](figures/manuscript/fig01_gutmim_framework.pdf) | Framework and corpus composition |
+| [Figure 2](figures/manuscript/fig02_representations.pdf) | Reconstruction, representations, ecological structure, and robustness |
+| [Figure 3](figures/manuscript/fig03_disease_phenotyping.pdf) | Disease classification and transfer |
+| [Figure 4](figures/manuscript/fig04_community_ecology.pdf) | Community development, composition, and interactions |
+| [Figure 5](figures/manuscript/fig05_keystoneness.pdf) | Keystoneness and branch decomposition |
+| [Figure 6](figures/manuscript/fig06_metabolism_and_fmt.pdf) | Metabolite associations and FMT |
+| [Supplementary Figure 1](figures/manuscript/figS01_data_description.pdf) | Taxon counts and prevalence |
+| [Supplementary Figure 2](figures/manuscript/figS02_ablation.pdf) | Branch and architecture comparisons |
+| [Supplementary Figure 3](figures/manuscript/figS03_mtm_joint.pdf) | Taxonomy and joint reconstruction |
+| [Supplementary Figure 4](figures/manuscript/figS04_embeddings.pdf) | Taxonomy and contextual embeddings |
+| [Supplementary Figure 5](figures/manuscript/figS05_disease_distribution.pdf) | Disease counts and correlations |
+| [Supplementary Figure 6](figures/manuscript/figS06_per_disease_auroc.pdf) | Per-disease classification performance |
+| [Supplementary Figure 7](figures/manuscript/figS07_temporal_analysis.pdf) | Longitudinal analyses |
+| [Supplementary Figure 8](figures/manuscript/figS08_metabolism_and_fmt_prediction.pdf) | Metabolite and FMT prediction performance |
+
+Tables contain plotted observations, coordinates, scores, uncertainty intervals, and necessary grouping or ordering columns. Method names use the figure labels. Individual-level disease labels are summarized as counts for Supplementary Figure 5a. Framework diagrams are supplied as part of the figure PDFs.
+
+CSV files use commas; TSV files use tabs. For example:
+
+```python
+import pandas as pd
+
+coordinates = pd.read_csv(
+    'figures/source_data/manuscript/fig02d_contextual_token_pca_coordinates.tsv',
+    sep='\t',
+)
+associations = pd.read_csv(
+    'figures/source_data/manuscript/fig06b_taxon_metabolite_associations.csv',
+)
 ```
 
-Retrieve the complete `pretrained/gutmim/` bundle from GutMIM using Git LFS. Cohort data and frozen prepared inputs are supplied separately. In the examples below, replace `MODEL` with that bundle directory and `DATA` with the directory containing the cohort inputs. Neither environment variables nor a job scheduler are required.
+The lower disease-burden F1 panel in Figure 3c includes 12 methods selected by the original plotting script; the upper panel includes 13. P/A-LR has no lower-panel curve, and no values have been substituted. Both the sample-level F1 values and the curve summary are included; the summary averages repeated seeds within each sample before calculating means and confidence intervals across samples. Existing subset tables used by the task-specific plotters are retained under `figures/source_data/`.
 
-## Run an experiment
+## Install dependencies for experiments
 
-```bash
-python run.py disease_transfer --model MODEL --data-root DATA --output results
-```
-
-One command prepares inputs, runs the task, and summarizes its results. Files are written to `results/disease_transfer/`; the default is `outputs/<task>/` under this repository. Original data, frozen splits, and the plotting tables under `figures/source_data/` are preserved.
-
-The general task scripts accept `--mode`, `--seed`, `--device cpu` or `--device cuda`, `--epochs`, `--batch-size`, `--learning-rate`, and `--config`. Use `--config` to select other input files or task settings. Paper defaults are used when options are omitted. Classification and Keystoneness training settings are in their task configurations.
-
-## Disease classification: PRIME
-
-Use PRIME abundances/labels under `data/evaluation/PRIME_multilabel/`, prepared inputs under `downstream/disease_phenotyping/multilabel_classification/`, and the frozen grouped splits under `data/eval_data/`. The default command runs all configured seeds and produces grouped OOF probabilities and summaries. Multilabel macro AUROC includes all ten labels; single-label evaluation uses the seven eligible diseases.
+Install [Git LFS](https://git-lfs.com/) before cloning GutMIM to retrieve its complete model bundle. With the repositories side by side:
 
 ```bash
-python run.py disease_classification --model MODEL --data-root DATA
-python run.py disease_classification --model MODEL --data-root DATA --label-mode single
-# After multilabel predictions are available:
-python run.py disease_classification --data-root DATA --mode burden
+git clone https://github.com/YangF0u0/GutMIM.git
+git clone https://github.com/YangF0u0/GutMIM-paper.git
+python -m pip install ./GutMIM
+cd GutMIM-paper
+python -m pip install -r requirements.txt
 ```
 
-Burden analysis uses the frozen 103-sample selection, averages seeds within each sample, then calculates stratum means and confidence intervals. For an individual classification seed, add `--seed 42`; this saves per-seed predictions. Aggregate after all configured seeds finish with `python run.py disease_classification --data-root DATA --stage summarize`.
+Use the complete `pretrained/gutmim/` directory from GutMIM as the model input. Experiments additionally require the relevant cohort data and, where applicable, prepared inputs and fixed split manifests. These data are provided separately and are not downloaded by the experiment runner.
 
-## Disease transfer: ASD cohorts and PRIME
+## Configure your inputs
 
-The default ASD example transfers PRJEB27306 to PRJEB42687 using the frozen subject splits under `downstream/disease_phenotyping/cross_cohort_transfer/`. The PRIME example uses the SIBO-to-IBS split under `downstream/disease_phenotyping/cross_disease_transfer/`. These produce target probabilities, AUROC, and balanced accuracy. Cohort transfer uses a source-validation balanced-accuracy threshold; cross-disease transfer uses source-validation F1.
+The configuration files under [`tasks/`](tasks/) define each experiment's required inputs and settings. Set input locations to files on your own machine. Paths may be absolute or relative to the directory passed with `--data-root`.
+
+For example, copy [`tasks/metabolite_prediction/config.json`](tasks/metabolite_prediction/config.json) to `prism.json`. Set its `data_root` to a folder containing `microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and `metabolome_annotation.csv`. Update these entries in the copied configuration, retaining the other task settings:
+
+```json
+{
+  "data_root": "inputs/prism",
+  "device": "cpu",
+  "epochs": 80,
+  "batch_size": 16
+}
+```
+
+Then run from the repository root:
 
 ```bash
-python run.py disease_transfer --model MODEL --data-root DATA --mode cohort
-python run.py disease_transfer --model MODEL --data-root DATA --mode disease
+python run.py metabolite_prediction --mode regression \
+  --model ../GutMIM/pretrained/gutmim \
+  --data-root . --config prism.json --output results
 ```
 
-Select another frozen cohort split or disease pair in the task configuration.
+The command prepares inputs, runs the experiment, and writes summaries under `results/metabolite_prediction/`. Input locations in a custom configuration are resolved against `--data-root`, rather than the configuration file's parent directory.
 
-## Metabolite prediction: PRISM
+## Choose a task
 
-Provide `microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and `metabolome_annotation.csv` under `data/evaluation/PRISM_NLIBD/`. Five-fold GroupKFold produces OOF predictions for 155 samples and 466 annotated metabolites, with CLR calculated over all 8,848 peaks. Associations use genus vectors from one corresponding held-out fold, unbiased squared distance correlation, and co-occurrence branch sensitivity.
+| Task | Example cohort | Required data | Main outputs / modes |
+| --- | --- | --- | --- |
+| `disease_classification` | PRIME | Abundances, disease labels, prepared model inputs, grouped folds | OOF disease probabilities; `--label-mode single` or `multilabel`; `--mode burden` |
+| `disease_transfer` | ASD cohorts / PRIME | Prepared source and target inputs, subject or disease-transfer splits | Target-cohort probabilities and metrics; `cohort`, `disease` |
+| `metabolite_prediction` | PRISM | Matched microbiome/metabolome matrices, feature annotations, optional subject map | Five-fold OOF predictions for 466 metabolites; `regression`, `associations` |
+| `community_reconstruction` | Gut15 BHI | Membership and abundance observations, strain taxonomy, topology, assembly splits | Community compositions and directed responses; `composition`, `interactions` |
+| `temporal_dynamics` | COCOA | Visit metadata, source counts, taxonomy, child splits, GMT reference | Joint development readouts, GMT states, transitions; `development`, `stage`, `transition` |
+| `fmt_reassembly` | GutBugs | Genus abundances, recipient/donor metadata, treatment batches, follow-up visits | Held-out-batch predictions, networks, K/C decomposition; `prediction`, `network`, `attention` |
+| `representation` | COCOA / SHIME / HMC | Abundances or prepared canonical tokens, selected profiles, ecological/technical cases | `embedding`, `context`, `reconstruction`, `ecology`, `robustness` |
+| `keystoneness` | T2D progression | Abundances, five-class labels, clinical metadata | K/C scores, genus directions and branch contributions; optional `clinical` analysis |
 
-```bash
-python run.py metabolite_prediction --model MODEL --data-root DATA --mode regression
-python run.py metabolite_prediction --model MODEL --data-root DATA --mode associations
-```
+Classification and Keystoneness use task-specific preparation contracts and settings. Other tasks accept `--config` for input locations and settings. Raw cohort downloads alone are insufficient for analyses requiring fixed grouped splits, reference states, canonical tokens, or prepared case sets. Review the selected task's configuration and loader before substituting another cohort. For general pretraining, classification, or regression on new user data, use the GutMIM package APIs.
 
-## Community reconstruction: Gut15 BHI
+The default classification command runs all configured seeds. Selecting `--seed` writes per-seed predictions; aggregate after all required seeds finish using `--stage summarize`.
 
-Provide BHI abundances, strain taxonomy, phylogenetic topology, and frozen assembly splits under `data/evaluation/Gut15/PRJEB72096/` and `downstream/community_ecology/steady_state_prediction/`. Membership-only prediction disables the abundance branch and uses the native composition and phylogeny losses. Interaction responses add a source to unmeasured backgrounds, reclose over retained members, and normalize directed responses across richness strata.
+## Run follow-up analyses and plot
 
-```bash
-python run.py community_reconstruction --model MODEL --data-root DATA --mode composition
-python run.py community_reconstruction --model MODEL --data-root DATA --mode interactions
-```
+Use the same model, inputs, configuration, output directory, and seed for a fitted task and its follow-up analysis. Run `regression` before PRISM `associations`, `composition` before Gut15 `interactions`, `stage` before COCOA `transition`, and FMT `prediction` before `network` or `attention`.
 
-The interaction request-table interface has been corrected; its complete rerun remains pending. Existing validation status is recorded in `manifests/remaining_runtime_checks.json`.
+Options include `--seed`, `--device`, `--epochs`, `--batch-size`, and `--learning-rate` for the general task scripts. Omitted options use the task defaults. `--stage prepare`, `--stage run`, and `--stage summarize` allow targeted execution; a normal command runs the complete chain.
 
-## Longitudinal analysis: COCOA
-
-Provide prepared counts, metadata, taxonomy, child splits under `downstream/community_ecology/longitudinal_development/inputs/cocoa/`, and the shared GMT reference under `downstream/community_ecology/gmt_reference/`. Development predicts eight joint age-by-AD classes. Microbiome age and calibrated clinical readouts use the native subject OOF protocol. Transitions reuse the GMT model for adjacent observed visits.
-
-```bash
-python run.py temporal_dynamics --model MODEL --data-root DATA --mode development
-python run.py temporal_dynamics --model MODEL --data-root DATA --mode stage
-python run.py temporal_dynamics --model MODEL --data-root DATA --mode transition
-```
-
-## FMT reconstruction: GutBugs
-
-Provide `gutbugs_metaphlan_table.tsv` and `gutbugs_sampledata.tsv` under `data/evaluation/GutBugs/`. Leave-treatment-batch-out prediction uses recipient baseline and matched donor input, with a dual abundance/embedding head. The default TF36 case supplies observed donor-pool, baseline, and week-26 MAM networks, plus baseline/week-6/week-26 P/B attention decomposition.
-
-```bash
-python run.py fmt_reassembly --model MODEL --data-root DATA --mode prediction
-python run.py fmt_reassembly --model MODEL --data-root DATA --mode network
-python run.py fmt_reassembly --model MODEL --data-root DATA --mode attention
-```
-
-## Representation analysis
-
-`embedding` uses COCOA abundances by default. `context` uses the manuscript's frozen cross-source sample/target table and canonical token shards. `reconstruction` evaluates native MTM/MAM/joint masks on the frozen validation tokens. `ecology` evaluates locked independent-unit neighborhoods including SHIME; `robustness` evaluates paired perturbation and assay views including HMC.
-
-```bash
-python run.py representation --model MODEL --data-root DATA --mode embedding
-python run.py representation --model MODEL --data-root DATA --mode context
-python run.py representation --model MODEL --data-root DATA --mode reconstruction
-python run.py representation --model MODEL --data-root DATA --mode ecology
-python run.py representation --model MODEL --data-root DATA --mode robustness
-```
-
-## Keystoneness: T2D progression
-
-Provide abundances, five-class labels, and clinical metadata under `data/evaluation/T2D_progression/PRJNA541332/`. Outputs include sample/taxon K/C, genus phenotype directions, three-branch decomposition, and glucose-AUC associations.
-
-```bash
-python run.py keystoneness --model MODEL --data-root DATA
-python run.py keystoneness --data-root DATA --mode clinical
-```
-
-## Draw figures
-
-R with `ggplot2` and `svglite` is needed only for plotting. Use the same output directory as the experiment:
+R with `ggplot2` and `svglite` is required for the included task plotters:
 
 ```bash
 python run.py metabolite_prediction --stage plot --mode regression --output results
-python run.py disease_classification --stage plot --output results
 ```
 
-Classification and Keystoneness plot their frozen paper tables. Other tasks plot newly generated summaries. Method names already match the figures; plotting tables contain the identifiers, features, groups, and metrics needed for drawing.
+Classification and Keystoneness plotters use the existing frozen subset tables. Other task plotters read new experiment summaries. The manuscript PDFs and complete curated source-data directory are available independently through the figure index.
 
-For targeted work, `--stage prepare`, `--stage run`, and `--stage summarize` are optional. They are not required for a normal complete run. `python check_inputs.py --task representation --mode context --data-root DATA --model-dir MODEL` checks inputs without starting an experiment.
+## Validation and scope
 
-## Developer checks
+The included synthetic checks validate software execution rather than paper performance. The Gut15 interaction runner still requires a complete rerun after its request-table interface change. Validation records are in [`manifests/remaining_runtime_checks.json`](manifests/remaining_runtime_checks.json).
 
 ```bash
-python validation/smoke.py --model-dir MODEL
-python validation/remaining_smoke.py --model-dir MODEL --tasks representation --modes context
-python validation/check_response.py
+python validation/check_manuscript_figures.py
 python validation/check_plot_tables.py
 ```
-
-The synthetic checks use small random models and public frozen priors. They do not reproduce paper performance. Use `--model-dir` to select the model bundle for synthetic checks.

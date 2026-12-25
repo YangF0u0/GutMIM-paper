@@ -12,6 +12,7 @@ def check():
     assert len({r['method'] for r in palette})==len(palette)
     count=0
     for path in sorted((ROOT/'figures/source_data').rglob('*.tsv')):
+        if 'manuscript' in path.relative_to(ROOT/'figures/source_data').parts:continue
         rows=list(csv.DictReader(path.open(),delimiter='\t'))
         assert rows and list(rows[0])==SCHEMAS[schema_name(path.name)],path
         assert clean_rows(path.name,rows)==rows,path

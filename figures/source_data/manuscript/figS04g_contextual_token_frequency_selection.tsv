@@ -1,0 +1,4 @@
+frequency_group	selected_taxon_key	genus_name	training_frequency	sample_count
+low	silva:10335	Alkanibacter	68	65
+middle	silva:6689	Flavihumibacter	268	250
+high	silva:9079	Bosea	3353	1000

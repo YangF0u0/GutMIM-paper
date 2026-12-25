@@ -1,0 +1,261 @@
+canonical_taxonomy_key,taxonomy_path,phylum,genus,feature_id,compound_name,full_score,no_cooccurrence_score,delta_full_minus_no_cooccurrence,n_samples
+silva:5733,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanobrevibacter,Euryarchaeota,Methanobrevibacter,C18-neg_Cluster_0930,cholate,,,,0
+silva:5733,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanobrevibacter,Euryarchaeota,Methanobrevibacter,C18-neg_Cluster_0833,deoxycholic acid,,,,0
+silva:5733,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanobrevibacter,Euryarchaeota,Methanobrevibacter,C18-neg_Cluster_0832,chenodeoxycholate,,,,0
+silva:5733,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanobrevibacter,Euryarchaeota,Methanobrevibacter,C18-neg_Cluster_0731,lithocholic acid,,,,0
+silva:5734,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanosphaera,Euryarchaeota,Methanosphaera,C18-neg_Cluster_0930,cholate,,,,0
+silva:5734,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanosphaera,Euryarchaeota,Methanosphaera,C18-neg_Cluster_0833,deoxycholic acid,,,,0
+silva:5734,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanosphaera,Euryarchaeota,Methanosphaera,C18-neg_Cluster_0832,chenodeoxycholate,,,,0
+silva:5734,Archaea;Euryarchaeota;Methanobacteria;Methanobacteriales;Methanobacteriaceae;Methanosphaera,Euryarchaeota,Methanosphaera,C18-neg_Cluster_0731,lithocholic acid,,,,0
+silva:6054,Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium,Actinobacteriota,Bifidobacterium,C18-neg_Cluster_0930,cholate,0.40664828502085415,0.10483611828187281,0.30181216673898137,31
+silva:6054,Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium,Actinobacteriota,Bifidobacterium,C18-neg_Cluster_0833,deoxycholic acid,0.3854808452985699,0.16657204314998897,0.21890880214858094,31
+silva:6054,Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium,Actinobacteriota,Bifidobacterium,C18-neg_Cluster_0832,chenodeoxycholate,0.2795123858716554,0.09203975506996369,0.1874726308016917,31
+silva:6054,Bacteria;Actinobacteriota;Actinobacteria;Bifidobacteriales;Bifidobacteriaceae;Bifidobacterium,Actinobacteriota,Bifidobacterium,C18-neg_Cluster_0731,lithocholic acid,0.578254854491491,0.1968534578024081,0.38140139668908296,31
+silva:6279,Bacteria;Actinobacteriota;Actinobacteria;Micrococcales;Micrococcaceae;Rothia,Actinobacteriota,Rothia,C18-neg_Cluster_0930,cholate,,,,9
+silva:6279,Bacteria;Actinobacteriota;Actinobacteria;Micrococcales;Micrococcaceae;Rothia,Actinobacteriota,Rothia,C18-neg_Cluster_0833,deoxycholic acid,,,,9
+silva:6279,Bacteria;Actinobacteriota;Actinobacteria;Micrococcales;Micrococcaceae;Rothia,Actinobacteriota,Rothia,C18-neg_Cluster_0832,chenodeoxycholate,,,,9
+silva:6279,Bacteria;Actinobacteriota;Actinobacteria;Micrococcales;Micrococcaceae;Rothia,Actinobacteriota,Rothia,C18-neg_Cluster_0731,lithocholic acid,,,,9
+silva:6368,Bacteria;Actinobacteriota;Actinobacteria;Propionibacteriales;Propionibacteriaceae;Propionibacterium,Actinobacteriota,Propionibacterium,C18-neg_Cluster_0930,cholate,,,,4
+silva:6368,Bacteria;Actinobacteriota;Actinobacteria;Propionibacteriales;Propionibacteriaceae;Propionibacterium,Actinobacteriota,Propionibacterium,C18-neg_Cluster_0833,deoxycholic acid,,,,4
+silva:6368,Bacteria;Actinobacteriota;Actinobacteria;Propionibacteriales;Propionibacteriaceae;Propionibacterium,Actinobacteriota,Propionibacterium,C18-neg_Cluster_0832,chenodeoxycholate,,,,4
+silva:6368,Bacteria;Actinobacteriota;Actinobacteria;Propionibacteriales;Propionibacteriaceae;Propionibacterium,Actinobacteriota,Propionibacterium,C18-neg_Cluster_0731,lithocholic acid,,,,4
+silva:6472,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Coriobacteriaceae;Collinsella,Actinobacteriota,Collinsella,C18-neg_Cluster_0930,cholate,0.39148066593792313,0.24636530312074725,0.14511536281717588,21
+silva:6472,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Coriobacteriaceae;Collinsella,Actinobacteriota,Collinsella,C18-neg_Cluster_0833,deoxycholic acid,0.34890791526787274,0.23626385321650079,0.11264406205137195,21
+silva:6472,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Coriobacteriaceae;Collinsella,Actinobacteriota,Collinsella,C18-neg_Cluster_0832,chenodeoxycholate,0.3915231648284502,0.22123638622713643,0.17028677860131375,21
+silva:6472,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Coriobacteriaceae;Collinsella,Actinobacteriota,Collinsella,C18-neg_Cluster_0731,lithocholic acid,0.524410036975967,0.3422945690973698,0.18211546787859717,21
+silva:6479,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Adlercreutzia,Actinobacteriota,Adlercreutzia,C18-neg_Cluster_0930,cholate,,,,16
+silva:6479,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Adlercreutzia,Actinobacteriota,Adlercreutzia,C18-neg_Cluster_0833,deoxycholic acid,,,,16
+silva:6479,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Adlercreutzia,Actinobacteriota,Adlercreutzia,C18-neg_Cluster_0832,chenodeoxycholate,,,,16
+silva:6479,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Adlercreutzia,Actinobacteriota,Adlercreutzia,C18-neg_Cluster_0731,lithocholic acid,,,,16
+silva:6485,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Eggerthella,Actinobacteriota,Eggerthella,C18-neg_Cluster_0930,cholate,0.2411007947046565,-0.046338943847238905,0.2874397385518954,24
+silva:6485,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Eggerthella,Actinobacteriota,Eggerthella,C18-neg_Cluster_0833,deoxycholic acid,0.03063143117684626,-0.015099011903074711,0.04573044307992097,24
+silva:6485,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Eggerthella,Actinobacteriota,Eggerthella,C18-neg_Cluster_0832,chenodeoxycholate,0.18979323603494824,-0.033395758381060264,0.2231889944160085,24
+silva:6485,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Eggerthella,Actinobacteriota,Eggerthella,C18-neg_Cluster_0731,lithocholic acid,0.2489918442315893,-0.026705398257863985,0.27569724248945326,24
+silva:6488,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Gordonibacter,Actinobacteriota,Gordonibacter,C18-neg_Cluster_0930,cholate,,,,14
+silva:6488,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Gordonibacter,Actinobacteriota,Gordonibacter,C18-neg_Cluster_0833,deoxycholic acid,,,,14
+silva:6488,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Gordonibacter,Actinobacteriota,Gordonibacter,C18-neg_Cluster_0832,chenodeoxycholate,,,,14
+silva:6488,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Gordonibacter,Actinobacteriota,Gordonibacter,C18-neg_Cluster_0731,lithocholic acid,,,,14
+silva:6492,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Slackia,Actinobacteriota,Slackia,C18-neg_Cluster_0930,cholate,,,,2
+silva:6492,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Slackia,Actinobacteriota,Slackia,C18-neg_Cluster_0833,deoxycholic acid,,,,2
+silva:6492,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Slackia,Actinobacteriota,Slackia,C18-neg_Cluster_0832,chenodeoxycholate,,,,2
+silva:6492,Bacteria;Actinobacteriota;Coriobacteriia;Coriobacteriales;Eggerthellaceae;Slackia,Actinobacteriota,Slackia,C18-neg_Cluster_0731,lithocholic acid,,,,2
+silva:6546,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidaceae;Bacteroides,Bacteroidota,Bacteroides,C18-neg_Cluster_0930,cholate,0.43551100454208164,0.13083842858353142,0.30467257595855024,31
+silva:6546,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidaceae;Bacteroides,Bacteroidota,Bacteroides,C18-neg_Cluster_0833,deoxycholic acid,0.402227213121097,0.18609577811286016,0.21613143500823684,31
+silva:6546,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidaceae;Bacteroides,Bacteroidota,Bacteroides,C18-neg_Cluster_0832,chenodeoxycholate,0.31185618879355087,0.12966900097334164,0.18218718782020923,31
+silva:6546,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidaceae;Bacteroides,Bacteroidota,Bacteroides,C18-neg_Cluster_0731,lithocholic acid,0.5983589219508545,0.22556239398665276,0.3727965279642017,31
+silva:6547,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidales;Bacteroidales,Bacteroidota,Bacteroidales,C18-neg_Cluster_0930,cholate,,,,8
+silva:6547,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidales;Bacteroidales,Bacteroidota,Bacteroidales,C18-neg_Cluster_0833,deoxycholic acid,,,,8
+silva:6547,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidales;Bacteroidales,Bacteroidota,Bacteroidales,C18-neg_Cluster_0832,chenodeoxycholate,,,,8
+silva:6547,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidales;Bacteroidales,Bacteroidota,Bacteroidales,C18-neg_Cluster_0731,lithocholic acid,,,,8
+silva:6554,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Barnesiellaceae;Barnesiella,Bacteroidota,Barnesiella,C18-neg_Cluster_0930,cholate,,,,10
+silva:6554,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Barnesiellaceae;Barnesiella,Bacteroidota,Barnesiella,C18-neg_Cluster_0833,deoxycholic acid,,,,10
+silva:6554,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Barnesiellaceae;Barnesiella,Bacteroidota,Barnesiella,C18-neg_Cluster_0832,chenodeoxycholate,,,,10
+silva:6554,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Barnesiellaceae;Barnesiella,Bacteroidota,Barnesiella,C18-neg_Cluster_0731,lithocholic acid,,,,10
+silva:6579,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Marinifilaceae;Odoribacter,Bacteroidota,Odoribacter,C18-neg_Cluster_0930,cholate,,,,6
+silva:6579,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Marinifilaceae;Odoribacter,Bacteroidota,Odoribacter,C18-neg_Cluster_0833,deoxycholic acid,,,,6
+silva:6579,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Marinifilaceae;Odoribacter,Bacteroidota,Odoribacter,C18-neg_Cluster_0832,chenodeoxycholate,,,,6
+silva:6579,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Marinifilaceae;Odoribacter,Bacteroidota,Odoribacter,C18-neg_Cluster_0731,lithocholic acid,,,,6
+silva:6614,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Paraprevotella,Bacteroidota,Paraprevotella,C18-neg_Cluster_0930,cholate,,,,2
+silva:6614,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Paraprevotella,Bacteroidota,Paraprevotella,C18-neg_Cluster_0833,deoxycholic acid,,,,2
+silva:6614,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Paraprevotella,Bacteroidota,Paraprevotella,C18-neg_Cluster_0832,chenodeoxycholate,,,,2
+silva:6614,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Paraprevotella,Bacteroidota,Paraprevotella,C18-neg_Cluster_0731,lithocholic acid,,,,2
+silva:6615,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Prevotella,Bacteroidota,Prevotella,C18-neg_Cluster_0930,cholate,,,,12
+silva:6615,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Prevotella,Bacteroidota,Prevotella,C18-neg_Cluster_0833,deoxycholic acid,,,,12
+silva:6615,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Prevotella,Bacteroidota,Prevotella,C18-neg_Cluster_0832,chenodeoxycholate,,,,12
+silva:6615,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Prevotellaceae;Prevotella,Bacteroidota,Prevotella,C18-neg_Cluster_0731,lithocholic acid,,,,12
+silva:6639,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Rikenellaceae;Alistipes,Bacteroidota,Alistipes,C18-neg_Cluster_0930,cholate,0.4141699930778692,0.26215104431760794,0.15201894876026129,23
+silva:6639,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Rikenellaceae;Alistipes,Bacteroidota,Alistipes,C18-neg_Cluster_0833,deoxycholic acid,0.2505889437094209,0.15276545034302735,0.09782349336639357,23
+silva:6639,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Rikenellaceae;Alistipes,Bacteroidota,Alistipes,C18-neg_Cluster_0832,chenodeoxycholate,0.2686762652081667,0.21251013673302163,0.056166128475145044,23
+silva:6639,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Rikenellaceae;Alistipes,Bacteroidota,Alistipes,C18-neg_Cluster_0731,lithocholic acid,0.5567668983007436,0.3323242458599606,0.22444265244078293,23
+silva:6661,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Tannerellaceae;Parabacteroides,Bacteroidota,Parabacteroides,C18-neg_Cluster_0930,cholate,0.4800526842656998,0.1786345931077713,0.3014180911579285,25
+silva:6661,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Tannerellaceae;Parabacteroides,Bacteroidota,Parabacteroides,C18-neg_Cluster_0833,deoxycholic acid,0.3559727067458773,0.1647069943867295,0.19126571235914777,25
+silva:6661,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Tannerellaceae;Parabacteroides,Bacteroidota,Parabacteroides,C18-neg_Cluster_0832,chenodeoxycholate,0.3403066502289823,0.1695936523930135,0.17071299783596883,25
+silva:6661,Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Tannerellaceae;Parabacteroides,Bacteroidota,Parabacteroides,C18-neg_Cluster_0731,lithocholic acid,0.5774422460728652,0.24101797659390095,0.33642426947896426,25
+silva:7707,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Bilophila,Desulfobacterota,Bilophila,C18-neg_Cluster_0930,cholate,,,,17
+silva:7707,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Bilophila,Desulfobacterota,Bilophila,C18-neg_Cluster_0833,deoxycholic acid,,,,17
+silva:7707,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Bilophila,Desulfobacterota,Bilophila,C18-neg_Cluster_0832,chenodeoxycholate,,,,17
+silva:7707,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Bilophila,Desulfobacterota,Bilophila,C18-neg_Cluster_0731,lithocholic acid,,,,17
+silva:7710,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Desulfovibrio,Desulfobacterota,Desulfovibrio,C18-neg_Cluster_0930,cholate,,,,2
+silva:7710,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Desulfovibrio,Desulfobacterota,Desulfovibrio,C18-neg_Cluster_0833,deoxycholic acid,,,,2
+silva:7710,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Desulfovibrio,Desulfobacterota,Desulfovibrio,C18-neg_Cluster_0832,chenodeoxycholate,,,,2
+silva:7710,Bacteria;Desulfobacterota;Desulfovibrionia;Desulfovibrionales;Desulfovibrionaceae;Desulfovibrio,Desulfobacterota,Desulfovibrio,C18-neg_Cluster_0731,lithocholic acid,,,,2
+silva:7938,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Catenibacterium,Firmicutes,Catenibacterium,C18-neg_Cluster_0930,cholate,,,,1
+silva:7938,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Catenibacterium,Firmicutes,Catenibacterium,C18-neg_Cluster_0833,deoxycholic acid,,,,1
+silva:7938,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Catenibacterium,Firmicutes,Catenibacterium,C18-neg_Cluster_0832,chenodeoxycholate,,,,1
+silva:7938,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Catenibacterium,Firmicutes,Catenibacterium,C18-neg_Cluster_0731,lithocholic acid,,,,1
+silva:7939,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Coprobacillus,Firmicutes,Coprobacillus,C18-neg_Cluster_0930,cholate,0.3679292405511117,0.10001185580299225,0.26791738474811944,24
+silva:7939,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Coprobacillus,Firmicutes,Coprobacillus,C18-neg_Cluster_0833,deoxycholic acid,0.333016688356664,0.15592798503694633,0.17708870331971766,24
+silva:7939,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Coprobacillus,Firmicutes,Coprobacillus,C18-neg_Cluster_0832,chenodeoxycholate,0.23643739546075263,0.15201868303678628,0.08441871242396634,24
+silva:7939,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelatoclostridiaceae;Coprobacillus,Firmicutes,Coprobacillus,C18-neg_Cluster_0731,lithocholic acid,0.44140557845843625,0.15001906344849433,0.29138651500994195,24
+silva:7958,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Erysipelotrichaceae,Firmicutes,Erysipelotrichaceae,C18-neg_Cluster_0930,cholate,0.29995840150539993,-0.015243206011508493,0.3152016075169084,23
+silva:7958,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Erysipelotrichaceae,Firmicutes,Erysipelotrichaceae,C18-neg_Cluster_0833,deoxycholic acid,0.14503976686614412,-0.0676437152128475,0.21268348207899163,23
+silva:7958,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Erysipelotrichaceae,Firmicutes,Erysipelotrichaceae,C18-neg_Cluster_0832,chenodeoxycholate,0.20549724248349263,0.0320265273912467,0.17347071509224593,23
+silva:7958,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Erysipelotrichaceae,Firmicutes,Erysipelotrichaceae,C18-neg_Cluster_0731,lithocholic acid,0.3758141993732746,-0.04361535943453999,0.4194295588078146,23
+silva:7967,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Holdemania,Firmicutes,Holdemania,C18-neg_Cluster_0930,cholate,,,,15
+silva:7967,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Holdemania,Firmicutes,Holdemania,C18-neg_Cluster_0833,deoxycholic acid,,,,15
+silva:7967,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Holdemania,Firmicutes,Holdemania,C18-neg_Cluster_0832,chenodeoxycholate,,,,15
+silva:7967,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Holdemania,Firmicutes,Holdemania,C18-neg_Cluster_0731,lithocholic acid,,,,15
+silva:7971,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Turicibacter,Firmicutes,Turicibacter,C18-neg_Cluster_0930,cholate,,,,8
+silva:7971,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Turicibacter,Firmicutes,Turicibacter,C18-neg_Cluster_0833,deoxycholic acid,,,,8
+silva:7971,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Turicibacter,Firmicutes,Turicibacter,C18-neg_Cluster_0832,chenodeoxycholate,,,,8
+silva:7971,Bacteria;Firmicutes;Bacilli;Erysipelotrichales;Erysipelotrichaceae;Turicibacter,Firmicutes,Turicibacter,C18-neg_Cluster_0731,lithocholic acid,,,,8
+silva:8012,Bacteria;Firmicutes;Bacilli;Lactobacillales;Enterococcaceae;Enterococcus,Firmicutes,Enterococcus,C18-neg_Cluster_0930,cholate,,,,18
+silva:8012,Bacteria;Firmicutes;Bacilli;Lactobacillales;Enterococcaceae;Enterococcus,Firmicutes,Enterococcus,C18-neg_Cluster_0833,deoxycholic acid,,,,18
+silva:8012,Bacteria;Firmicutes;Bacilli;Lactobacillales;Enterococcaceae;Enterococcus,Firmicutes,Enterococcus,C18-neg_Cluster_0832,chenodeoxycholate,,,,18
+silva:8012,Bacteria;Firmicutes;Bacilli;Lactobacillales;Enterococcaceae;Enterococcus,Firmicutes,Enterococcus,C18-neg_Cluster_0731,lithocholic acid,,,,18
+silva:8029,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus,Firmicutes,Lactobacillus,C18-neg_Cluster_0930,cholate,,,,19
+silva:8029,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus,Firmicutes,Lactobacillus,C18-neg_Cluster_0833,deoxycholic acid,,,,19
+silva:8029,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus,Firmicutes,Lactobacillus,C18-neg_Cluster_0832,chenodeoxycholate,,,,19
+silva:8029,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus,Firmicutes,Lactobacillus,C18-neg_Cluster_0731,lithocholic acid,,,,19
+silva:8033,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Leuconostoc,Firmicutes,Leuconostoc,C18-neg_Cluster_0930,cholate,,,,4
+silva:8033,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Leuconostoc,Firmicutes,Leuconostoc,C18-neg_Cluster_0833,deoxycholic acid,,,,4
+silva:8033,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Leuconostoc,Firmicutes,Leuconostoc,C18-neg_Cluster_0832,chenodeoxycholate,,,,4
+silva:8033,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Leuconostoc,Firmicutes,Leuconostoc,C18-neg_Cluster_0731,lithocholic acid,,,,4
+silva:8042,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Pediococcus,Firmicutes,Pediococcus,C18-neg_Cluster_0930,cholate,,,,8
+silva:8042,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Pediococcus,Firmicutes,Pediococcus,C18-neg_Cluster_0833,deoxycholic acid,,,,8
+silva:8042,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Pediococcus,Firmicutes,Pediococcus,C18-neg_Cluster_0832,chenodeoxycholate,,,,8
+silva:8042,Bacteria;Firmicutes;Bacilli;Lactobacillales;Lactobacillaceae;Pediococcus,Firmicutes,Pediococcus,C18-neg_Cluster_0731,lithocholic acid,,,,8
+silva:8052,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus,Firmicutes,Lactococcus,C18-neg_Cluster_0930,cholate,,,,13
+silva:8052,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus,Firmicutes,Lactococcus,C18-neg_Cluster_0833,deoxycholic acid,,,,13
+silva:8052,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus,Firmicutes,Lactococcus,C18-neg_Cluster_0832,chenodeoxycholate,,,,13
+silva:8052,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Lactococcus,Firmicutes,Lactococcus,C18-neg_Cluster_0731,lithocholic acid,,,,13
+silva:8055,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Streptococcus,Firmicutes,Streptococcus,C18-neg_Cluster_0930,cholate,0.4653497848167915,0.2192649802413795,0.24608480457541201,30
+silva:8055,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Streptococcus,Firmicutes,Streptococcus,C18-neg_Cluster_0833,deoxycholic acid,0.4000708575307212,0.2411070886920141,0.15896376883870708,30
+silva:8055,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Streptococcus,Firmicutes,Streptococcus,C18-neg_Cluster_0832,chenodeoxycholate,0.31708987742973205,0.1595652278633624,0.15752464956636963,30
+silva:8055,Bacteria;Firmicutes;Bacilli;Lactobacillales;Streptococcaceae;Streptococcus,Firmicutes,Streptococcus,C18-neg_Cluster_0731,lithocholic acid,0.6137486675606137,0.3356421622098322,0.2781065053507816,30
+silva:8127,Bacteria;Firmicutes;Clostridia;Clostridiales;Caloramatoraceae;Clostridium,Firmicutes,Clostridium,C18-neg_Cluster_0930,cholate,0.43831352329979856,0.24799649173441532,0.19031703156538324,31
+silva:8127,Bacteria;Firmicutes;Clostridia;Clostridiales;Caloramatoraceae;Clostridium,Firmicutes,Clostridium,C18-neg_Cluster_0833,deoxycholic acid,0.43005542503705285,0.27882000893490994,0.15123541610214292,31
+silva:8127,Bacteria;Firmicutes;Clostridia;Clostridiales;Caloramatoraceae;Clostridium,Firmicutes,Clostridium,C18-neg_Cluster_0832,chenodeoxycholate,0.31552062247030305,0.20461066907012077,0.11090995340018228,31
+silva:8127,Bacteria;Firmicutes;Clostridia;Clostridiales;Caloramatoraceae;Clostridium,Firmicutes,Clostridium,C18-neg_Cluster_0731,lithocholic acid,0.6024617549207313,0.35604642036428225,0.24641533455644904,31
+silva:8134,Bacteria;Firmicutes;Clostridia;Clostridiales;Clostridiaceae;Clostridiaceae,Firmicutes,Clostridiaceae,C18-neg_Cluster_0930,cholate,,,,5
+silva:8134,Bacteria;Firmicutes;Clostridia;Clostridiales;Clostridiaceae;Clostridiaceae,Firmicutes,Clostridiaceae,C18-neg_Cluster_0833,deoxycholic acid,,,,5
+silva:8134,Bacteria;Firmicutes;Clostridia;Clostridiales;Clostridiaceae;Clostridiaceae,Firmicutes,Clostridiaceae,C18-neg_Cluster_0832,chenodeoxycholate,,,,5
+silva:8134,Bacteria;Firmicutes;Clostridia;Clostridiales;Clostridiaceae;Clostridiaceae,Firmicutes,Clostridiaceae,C18-neg_Cluster_0731,lithocholic acid,,,,5
+silva:8167,Bacteria;Firmicutes;Clostridia;Eubacteriales;Eubacteriaceae;Eubacterium,Firmicutes,Eubacterium,C18-neg_Cluster_0930,cholate,0.46259903843948186,0.12754358986738093,0.3350554485721009,31
+silva:8167,Bacteria;Firmicutes;Clostridia;Eubacteriales;Eubacteriaceae;Eubacterium,Firmicutes,Eubacterium,C18-neg_Cluster_0833,deoxycholic acid,0.38986406225126563,0.16991512693227107,0.21994893531899457,31
+silva:8167,Bacteria;Firmicutes;Clostridia;Eubacteriales;Eubacteriaceae;Eubacterium,Firmicutes,Eubacterium,C18-neg_Cluster_0832,chenodeoxycholate,0.32997987091779396,0.094555369766609,0.23542450115118496,31
+silva:8167,Bacteria;Firmicutes;Clostridia;Eubacteriales;Eubacteriaceae;Eubacterium,Firmicutes,Eubacterium,C18-neg_Cluster_0731,lithocholic acid,0.6066555170584348,0.2271346925815786,0.3795208244768562,31
+silva:8199,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Anaerostipes,Firmicutes,Anaerostipes,C18-neg_Cluster_0930,cholate,0.350886433167059,0.01869182395240199,0.332194609214657,26
+silva:8199,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Anaerostipes,Firmicutes,Anaerostipes,C18-neg_Cluster_0833,deoxycholic acid,0.3614925552870705,0.133472842447465,0.22801971283960554,26
+silva:8199,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Anaerostipes,Firmicutes,Anaerostipes,C18-neg_Cluster_0832,chenodeoxycholate,0.2734162573150169,0.034409291264414034,0.23900696605060287,26
+silva:8199,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Anaerostipes,Firmicutes,Anaerostipes,C18-neg_Cluster_0731,lithocholic acid,0.4738290418287935,0.11381950863858735,0.3600095331902061,26
+silva:8201,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Blautia,Firmicutes,Blautia,C18-neg_Cluster_0930,cholate,0.4067775655892194,0.04558489849344158,0.3611926670957778,21
+silva:8201,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Blautia,Firmicutes,Blautia,C18-neg_Cluster_0833,deoxycholic acid,0.3911881028258696,0.19393925421278538,0.1972488486130842,21
+silva:8201,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Blautia,Firmicutes,Blautia,C18-neg_Cluster_0832,chenodeoxycholate,0.26913719438922373,0.05656810263145116,0.21256909175777258,21
+silva:8201,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Blautia,Firmicutes,Blautia,C18-neg_Cluster_0731,lithocholic acid,0.51690217506888,0.20970552236540452,0.3071966527034755,21
+silva:8208,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Coprococcus,Firmicutes,Coprococcus,C18-neg_Cluster_0930,cholate,,,,14
+silva:8208,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Coprococcus,Firmicutes,Coprococcus,C18-neg_Cluster_0833,deoxycholic acid,,,,14
+silva:8208,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Coprococcus,Firmicutes,Coprococcus,C18-neg_Cluster_0832,chenodeoxycholate,,,,14
+silva:8208,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Coprococcus,Firmicutes,Coprococcus,C18-neg_Cluster_0731,lithocholic acid,,,,14
+silva:8210,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Dorea,Firmicutes,Dorea,C18-neg_Cluster_0930,cholate,0.3720457748247094,0.3647728134952708,0.00727296132943861,24
+silva:8210,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Dorea,Firmicutes,Dorea,C18-neg_Cluster_0833,deoxycholic acid,0.44577659591980107,0.42633259593642747,0.019443999983373594,24
+silva:8210,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Dorea,Firmicutes,Dorea,C18-neg_Cluster_0832,chenodeoxycholate,0.22918779349815996,0.22903559402571216,0.00015219947244779486,24
+silva:8210,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Dorea,Firmicutes,Dorea,C18-neg_Cluster_0731,lithocholic acid,0.5839259673845771,0.5647993802744938,0.019126587110083304,24
+silva:8228,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Lachnospiraceae,Firmicutes,Lachnospiraceae,C18-neg_Cluster_0930,cholate,0.3996428229615041,0.2291284872425001,0.170514335719004,29
+silva:8228,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Lachnospiraceae,Firmicutes,Lachnospiraceae,C18-neg_Cluster_0833,deoxycholic acid,0.27048839818319137,0.24147584170061664,0.029012556482574725,29
+silva:8228,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Lachnospiraceae,Firmicutes,Lachnospiraceae,C18-neg_Cluster_0832,chenodeoxycholate,0.3128018190504092,0.1649316778755296,0.14787014117487962,29
+silva:8228,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Lachnospiraceae,Firmicutes,Lachnospiraceae,C18-neg_Cluster_0731,lithocholic acid,0.5020041047900764,0.38665166028999554,0.11535244450008086,29
+silva:8262,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Roseburia,Firmicutes,Roseburia,C18-neg_Cluster_0930,cholate,0.4483045213104937,0.3069535072621175,0.1413510140483762,29
+silva:8262,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Roseburia,Firmicutes,Roseburia,C18-neg_Cluster_0833,deoxycholic acid,0.4046784340445185,0.39035570413464876,0.014322729909869714,29
+silva:8262,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Roseburia,Firmicutes,Roseburia,C18-neg_Cluster_0832,chenodeoxycholate,0.29944239682645296,0.19135997594036175,0.10808242088609121,29
+silva:8262,Bacteria;Firmicutes;Clostridia;Lachnospirales;Lachnospiraceae;Roseburia,Firmicutes,Roseburia,C18-neg_Cluster_0731,lithocholic acid,0.6345563695080771,0.557977925995038,0.07657844351303911,29
+silva:8280,Bacteria;Firmicutes;Clostridia;Oscillospirales;Butyricicoccaceae;Butyricicoccus,Firmicutes,Butyricicoccus,C18-neg_Cluster_0930,cholate,,,,2
+silva:8280,Bacteria;Firmicutes;Clostridia;Oscillospirales;Butyricicoccaceae;Butyricicoccus,Firmicutes,Butyricicoccus,C18-neg_Cluster_0833,deoxycholic acid,,,,2
+silva:8280,Bacteria;Firmicutes;Clostridia;Oscillospirales;Butyricicoccaceae;Butyricicoccus,Firmicutes,Butyricicoccus,C18-neg_Cluster_0832,chenodeoxycholate,,,,2
+silva:8280,Bacteria;Firmicutes;Clostridia;Oscillospirales;Butyricicoccaceae;Butyricicoccus,Firmicutes,Butyricicoccus,C18-neg_Cluster_0731,lithocholic acid,,,,2
+silva:8306,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Flavonifractor,Firmicutes,Flavonifractor,C18-neg_Cluster_0930,cholate,0.2516384554108604,0.01996733125636405,0.23167112415449634,24
+silva:8306,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Flavonifractor,Firmicutes,Flavonifractor,C18-neg_Cluster_0833,deoxycholic acid,0.18897261488746617,-0.001816449703989823,0.190789064591456,24
+silva:8306,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Flavonifractor,Firmicutes,Flavonifractor,C18-neg_Cluster_0832,chenodeoxycholate,0.1958632261608888,0.03493241620607408,0.16093080995481474,24
+silva:8306,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Flavonifractor,Firmicutes,Flavonifractor,C18-neg_Cluster_0731,lithocholic acid,0.35554000110585393,0.06042647596770172,0.2951135251381522,24
+silva:8309,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Oscillibacter,Firmicutes,Oscillibacter,C18-neg_Cluster_0930,cholate,0.25411899093931545,0.18694360592427928,0.06717538501503617,24
+silva:8309,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Oscillibacter,Firmicutes,Oscillibacter,C18-neg_Cluster_0833,deoxycholic acid,0.13486424675985287,0.07800031379721438,0.05686393296263849,24
+silva:8309,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Oscillibacter,Firmicutes,Oscillibacter,C18-neg_Cluster_0832,chenodeoxycholate,0.17941972913065493,0.14565287752246114,0.03376685160819379,24
+silva:8309,Bacteria;Firmicutes;Clostridia;Oscillospirales;Oscillospiraceae;Oscillibacter,Firmicutes,Oscillibacter,C18-neg_Cluster_0731,lithocholic acid,0.3613884935955854,0.1954536569727964,0.165934836622789,24
+silva:8325,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Anaerotruncus,Firmicutes,Anaerotruncus,C18-neg_Cluster_0930,cholate,,,,15
+silva:8325,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Anaerotruncus,Firmicutes,Anaerotruncus,C18-neg_Cluster_0833,deoxycholic acid,,,,15
+silva:8325,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Anaerotruncus,Firmicutes,Anaerotruncus,C18-neg_Cluster_0832,chenodeoxycholate,,,,15
+silva:8325,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Anaerotruncus,Firmicutes,Anaerotruncus,C18-neg_Cluster_0731,lithocholic acid,,,,15
+silva:8331,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Faecalibacterium,Firmicutes,Faecalibacterium,C18-neg_Cluster_0930,cholate,0.4514998743300825,0.2552943684085523,0.1962055059215302,31
+silva:8331,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Faecalibacterium,Firmicutes,Faecalibacterium,C18-neg_Cluster_0833,deoxycholic acid,0.40932866985257543,0.32751005618656254,0.0818186136660129,31
+silva:8331,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Faecalibacterium,Firmicutes,Faecalibacterium,C18-neg_Cluster_0832,chenodeoxycholate,0.3131897677186371,0.17203655326908351,0.1411532144495536,31
+silva:8331,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Faecalibacterium,Firmicutes,Faecalibacterium,C18-neg_Cluster_0731,lithocholic acid,0.6110916167094792,0.41947121538098137,0.19162040132849784,31
+silva:8339,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcaceae,Firmicutes,Ruminococcaceae,C18-neg_Cluster_0930,cholate,,,,13
+silva:8339,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcaceae,Firmicutes,Ruminococcaceae,C18-neg_Cluster_0833,deoxycholic acid,,,,13
+silva:8339,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcaceae,Firmicutes,Ruminococcaceae,C18-neg_Cluster_0832,chenodeoxycholate,,,,13
+silva:8339,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcaceae,Firmicutes,Ruminococcaceae,C18-neg_Cluster_0731,lithocholic acid,,,,13
+silva:8340,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcus,Firmicutes,Ruminococcus,C18-neg_Cluster_0930,cholate,0.4498749607270426,0.15349407408283125,0.29638088664421136,31
+silva:8340,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcus,Firmicutes,Ruminococcus,C18-neg_Cluster_0833,deoxycholic acid,0.3886070099106277,0.17507545390303297,0.21353155600759471,31
+silva:8340,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcus,Firmicutes,Ruminococcus,C18-neg_Cluster_0832,chenodeoxycholate,0.31730625484001296,0.11315148779014705,0.2041547670498659,31
+silva:8340,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Ruminococcus,Firmicutes,Ruminococcus,C18-neg_Cluster_0731,lithocholic acid,0.5912465671462193,0.2489737724793557,0.34227279466686356,31
+silva:8341,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Subdoligranulum,Firmicutes,Subdoligranulum,C18-neg_Cluster_0930,cholate,0.4835223461768337,0.30031417701840085,0.18320816915843285,30
+silva:8341,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Subdoligranulum,Firmicutes,Subdoligranulum,C18-neg_Cluster_0833,deoxycholic acid,0.4646971292338346,0.33588061822179516,0.12881651101203945,30
+silva:8341,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Subdoligranulum,Firmicutes,Subdoligranulum,C18-neg_Cluster_0832,chenodeoxycholate,0.32154685601882677,0.19996973496662973,0.12157712105219703,30
+silva:8341,Bacteria;Firmicutes;Clostridia;Oscillospirales;Ruminococcaceae;Subdoligranulum,Firmicutes,Subdoligranulum,C18-neg_Cluster_0731,lithocholic acid,0.6857088646807967,0.5022694294996972,0.1834394351810995,30
+silva:8401,Bacteria;Firmicutes;Clostridia;Peptostreptococcales-Tissierellales;Peptostreptococcaceae;Peptostreptococcaceae,Firmicutes,Peptostreptococcaceae,C18-neg_Cluster_0930,cholate,,,,17
+silva:8401,Bacteria;Firmicutes;Clostridia;Peptostreptococcales-Tissierellales;Peptostreptococcaceae;Peptostreptococcaceae,Firmicutes,Peptostreptococcaceae,C18-neg_Cluster_0833,deoxycholic acid,,,,17
+silva:8401,Bacteria;Firmicutes;Clostridia;Peptostreptococcales-Tissierellales;Peptostreptococcaceae;Peptostreptococcaceae,Firmicutes,Peptostreptococcaceae,C18-neg_Cluster_0832,chenodeoxycholate,,,,17
+silva:8401,Bacteria;Firmicutes;Clostridia;Peptostreptococcales-Tissierellales;Peptostreptococcaceae;Peptostreptococcaceae,Firmicutes,Peptostreptococcaceae,C18-neg_Cluster_0731,lithocholic acid,,,,17
+silva:8504,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Acidaminococcus,Firmicutes,Acidaminococcus,C18-neg_Cluster_0930,cholate,,,,19
+silva:8504,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Acidaminococcus,Firmicutes,Acidaminococcus,C18-neg_Cluster_0833,deoxycholic acid,,,,19
+silva:8504,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Acidaminococcus,Firmicutes,Acidaminococcus,C18-neg_Cluster_0832,chenodeoxycholate,,,,19
+silva:8504,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Acidaminococcus,Firmicutes,Acidaminococcus,C18-neg_Cluster_0731,lithocholic acid,,,,19
+silva:8505,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Phascolarctobacterium,Firmicutes,Phascolarctobacterium,C18-neg_Cluster_0930,cholate,,,,2
+silva:8505,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Phascolarctobacterium,Firmicutes,Phascolarctobacterium,C18-neg_Cluster_0833,deoxycholic acid,,,,2
+silva:8505,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Phascolarctobacterium,Firmicutes,Phascolarctobacterium,C18-neg_Cluster_0832,chenodeoxycholate,,,,2
+silva:8505,Bacteria;Firmicutes;Negativicutes;Acidaminococcales;Acidaminococcaceae;Phascolarctobacterium,Firmicutes,Phascolarctobacterium,C18-neg_Cluster_0731,lithocholic acid,,,,2
+silva:8512,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Selenomonadaceae;Megamonas,Firmicutes,Megamonas,C18-neg_Cluster_0930,cholate,,,,0
+silva:8512,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Selenomonadaceae;Megamonas,Firmicutes,Megamonas,C18-neg_Cluster_0833,deoxycholic acid,,,,0
+silva:8512,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Selenomonadaceae;Megamonas,Firmicutes,Megamonas,C18-neg_Cluster_0832,chenodeoxycholate,,,,0
+silva:8512,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Selenomonadaceae;Megamonas,Firmicutes,Megamonas,C18-neg_Cluster_0731,lithocholic acid,,,,0
+silva:8540,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Dialister,Firmicutes,Dialister,C18-neg_Cluster_0930,cholate,0.47407645270600146,0.11080484500678371,0.36327160769921774,23
+silva:8540,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Dialister,Firmicutes,Dialister,C18-neg_Cluster_0833,deoxycholic acid,0.39196362274648316,0.17800175146550226,0.2139618712809809,23
+silva:8540,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Dialister,Firmicutes,Dialister,C18-neg_Cluster_0832,chenodeoxycholate,0.42439783663294844,0.11697947004938795,0.3074183665835605,23
+silva:8540,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Dialister,Firmicutes,Dialister,C18-neg_Cluster_0731,lithocholic acid,0.4838178568774481,0.14913812986124084,0.3346797270162073,23
+silva:8541,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Megasphaera,Firmicutes,Megasphaera,C18-neg_Cluster_0930,cholate,,,,12
+silva:8541,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Megasphaera,Firmicutes,Megasphaera,C18-neg_Cluster_0833,deoxycholic acid,,,,12
+silva:8541,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Megasphaera,Firmicutes,Megasphaera,C18-neg_Cluster_0832,chenodeoxycholate,,,,12
+silva:8541,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Megasphaera,Firmicutes,Megasphaera,C18-neg_Cluster_0731,lithocholic acid,,,,12
+silva:8544,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Veillonella,Firmicutes,Veillonella,C18-neg_Cluster_0930,cholate,0.3802487358889619,0.11865604617418836,0.26159268971477356,27
+silva:8544,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Veillonella,Firmicutes,Veillonella,C18-neg_Cluster_0833,deoxycholic acid,0.474047372731133,0.24466211887623215,0.22938525385490086,27
+silva:8544,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Veillonella,Firmicutes,Veillonella,C18-neg_Cluster_0832,chenodeoxycholate,0.3010834210163912,0.1459885178473681,0.15509490316902308,27
+silva:8544,Bacteria;Firmicutes;Negativicutes;Veillonellales-Selenomonadales;Veillonellaceae;Veillonella,Firmicutes,Veillonella,C18-neg_Cluster_0731,lithocholic acid,0.5658475616272243,0.2334957952488575,0.3323517663783668,27
+silva:8591,Bacteria;Fusobacteriota;Fusobacteriia;Fusobacteriales;Fusobacteriaceae;Fusobacterium,Fusobacteriota,Fusobacterium,C18-neg_Cluster_0930,cholate,,,,3
+silva:8591,Bacteria;Fusobacteriota;Fusobacteriia;Fusobacteriales;Fusobacteriaceae;Fusobacterium,Fusobacteriota,Fusobacterium,C18-neg_Cluster_0833,deoxycholic acid,,,,3
+silva:8591,Bacteria;Fusobacteriota;Fusobacteriia;Fusobacteriales;Fusobacteriaceae;Fusobacterium,Fusobacteriota,Fusobacterium,C18-neg_Cluster_0832,chenodeoxycholate,,,,3
+silva:8591,Bacteria;Fusobacteriota;Fusobacteriia;Fusobacteriales;Fusobacteriaceae;Fusobacterium,Fusobacteriota,Fusobacterium,C18-neg_Cluster_0731,lithocholic acid,,,,3
+silva:9594,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Burkholderiales;Burkholderiales,Proteobacteria,Burkholderiales,C18-neg_Cluster_0930,cholate,,,,13
+silva:9594,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Burkholderiales;Burkholderiales,Proteobacteria,Burkholderiales,C18-neg_Cluster_0833,deoxycholic acid,,,,13
+silva:9594,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Burkholderiales;Burkholderiales,Proteobacteria,Burkholderiales,C18-neg_Cluster_0832,chenodeoxycholate,,,,13
+silva:9594,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Burkholderiales;Burkholderiales,Proteobacteria,Burkholderiales,C18-neg_Cluster_0731,lithocholic acid,,,,13
+silva:9791,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Parasutterella,Proteobacteria,Parasutterella,C18-neg_Cluster_0930,cholate,,,,13
+silva:9791,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Parasutterella,Proteobacteria,Parasutterella,C18-neg_Cluster_0833,deoxycholic acid,,,,13
+silva:9791,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Parasutterella,Proteobacteria,Parasutterella,C18-neg_Cluster_0832,chenodeoxycholate,,,,13
+silva:9791,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Parasutterella,Proteobacteria,Parasutterella,C18-neg_Cluster_0731,lithocholic acid,,,,13
+silva:9792,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Sutterella,Proteobacteria,Sutterella,C18-neg_Cluster_0930,cholate,,,,7
+silva:9792,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Sutterella,Proteobacteria,Sutterella,C18-neg_Cluster_0833,deoxycholic acid,,,,7
+silva:9792,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Sutterella,Proteobacteria,Sutterella,C18-neg_Cluster_0832,chenodeoxycholate,,,,7
+silva:9792,Bacteria;Proteobacteria;Gammaproteobacteria;Burkholderiales;Sutterellaceae;Sutterella,Proteobacteria,Sutterella,C18-neg_Cluster_0731,lithocholic acid,,,,7
+silva:9905,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Citrobacter,Proteobacteria,Citrobacter,C18-neg_Cluster_0930,cholate,,,,3
+silva:9905,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Citrobacter,Proteobacteria,Citrobacter,C18-neg_Cluster_0833,deoxycholic acid,,,,3
+silva:9905,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Citrobacter,Proteobacteria,Citrobacter,C18-neg_Cluster_0832,chenodeoxycholate,,,,3
+silva:9905,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Citrobacter,Proteobacteria,Citrobacter,C18-neg_Cluster_0731,lithocholic acid,,,,3
+silva:9908,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Enterobacter,Proteobacteria,Enterobacter,C18-neg_Cluster_0930,cholate,,,,3
+silva:9908,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Enterobacter,Proteobacteria,Enterobacter,C18-neg_Cluster_0833,deoxycholic acid,,,,3
+silva:9908,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Enterobacter,Proteobacteria,Enterobacter,C18-neg_Cluster_0832,chenodeoxycholate,,,,3
+silva:9908,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Enterobacter,Proteobacteria,Enterobacter,C18-neg_Cluster_0731,lithocholic acid,,,,3
+silva:9912,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Klebsiella,Proteobacteria,Klebsiella,C18-neg_Cluster_0930,cholate,,,,13
+silva:9912,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Klebsiella,Proteobacteria,Klebsiella,C18-neg_Cluster_0833,deoxycholic acid,,,,13
+silva:9912,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Klebsiella,Proteobacteria,Klebsiella,C18-neg_Cluster_0832,chenodeoxycholate,,,,13
+silva:9912,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Klebsiella,Proteobacteria,Klebsiella,C18-neg_Cluster_0731,lithocholic acid,,,,13
+silva:9974,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Morganellaceae;Proteus,Proteobacteria,Proteus,C18-neg_Cluster_0930,cholate,,,,1
+silva:9974,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Morganellaceae;Proteus,Proteobacteria,Proteus,C18-neg_Cluster_0833,deoxycholic acid,,,,1
+silva:9974,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Morganellaceae;Proteus,Proteobacteria,Proteus,C18-neg_Cluster_0832,chenodeoxycholate,,,,1
+silva:9974,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Morganellaceae;Proteus,Proteobacteria,Proteus,C18-neg_Cluster_0731,lithocholic acid,,,,1
+silva:9999,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Pasteurellaceae;Haemophilus,Proteobacteria,Haemophilus,C18-neg_Cluster_0930,cholate,,,,18
+silva:9999,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Pasteurellaceae;Haemophilus,Proteobacteria,Haemophilus,C18-neg_Cluster_0833,deoxycholic acid,,,,18
+silva:9999,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Pasteurellaceae;Haemophilus,Proteobacteria,Haemophilus,C18-neg_Cluster_0832,chenodeoxycholate,,,,18
+silva:9999,Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacterales;Pasteurellaceae;Haemophilus,Proteobacteria,Haemophilus,C18-neg_Cluster_0731,lithocholic acid,,,,18
+silva:10612,Bacteria;Verrucomicrobiota;Verrucomicrobiae;Verrucomicrobiales;Akkermansiaceae;Akkermansia,Verrucomicrobiota,Akkermansia,C18-neg_Cluster_0930,cholate,0.5349257963903267,0.2891792548805056,0.24574654150982106,24
+silva:10612,Bacteria;Verrucomicrobiota;Verrucomicrobiae;Verrucomicrobiales;Akkermansiaceae;Akkermansia,Verrucomicrobiota,Akkermansia,C18-neg_Cluster_0833,deoxycholic acid,0.32893906914980275,0.1539061039240579,0.17503296522574485,24
+silva:10612,Bacteria;Verrucomicrobiota;Verrucomicrobiae;Verrucomicrobiales;Akkermansiaceae;Akkermansia,Verrucomicrobiota,Akkermansia,C18-neg_Cluster_0832,chenodeoxycholate,0.4350125905860039,0.2495266599908016,0.1854859305952023,24
+silva:10612,Bacteria;Verrucomicrobiota;Verrucomicrobiae;Verrucomicrobiales;Akkermansiaceae;Akkermansia,Verrucomicrobiota,Akkermansia,C18-neg_Cluster_0731,lithocholic acid,0.570805465899723,0.29802644498937697,0.27277902091034606,24
