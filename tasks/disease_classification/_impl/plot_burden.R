@@ -20,7 +20,7 @@ if (file.exists(result)) {
   samples$K <- samples$burden
   samples$set_f1 <- samples$f1
 } else {
-  samples <- read.delim(file.path(paper_root, "figures/source_data/manuscript/fig03c_burden_sample_metrics.tsv"),
+  samples <- read.delim(file.path(paper_root, "figures/source_data/fig03c_burden_sample_metrics.tsv"),
                         stringsAsFactors = FALSE, colClasses = c(sample_id = "character"))
 }
 registry <- read.delim(file.path(paper_root, "manifests/plot_methods.tsv"), stringsAsFactors = FALSE)

@@ -4,28 +4,28 @@ Experiment scripts, manuscript figures, and numerical source data accompanying G
 
 ## Figures and source data
 
-The PDFs in [`figures/manuscript/`](figures/manuscript/) are the figure files referenced by the manuscript. Their numerical plotting inputs are in [`figures/source_data/manuscript/`](figures/source_data/manuscript/). These files can be used independently of model training or cohort-data preparation.
+The PNGs in [`figures/`](figures/) are the current manuscript figures. Each figure is stored once. The corresponding direct plotting tables are in [`figures/source_data/`](figures/source_data/). These files can be used independently of model training or cohort-data preparation.
 
-[`manifests/manuscript_figures.tsv`](manifests/manuscript_figures.tsv) maps figures and panels to their data tables using repository-relative paths.
+[`manifests/figures.tsv`](manifests/figures.tsv) maps figures and panels to their data tables using repository-relative paths.
 
 | Figure | Content |
 | --- | --- |
-| [Figure 1](figures/manuscript/fig01_gutmim_framework.pdf) | Framework and corpus composition |
-| [Figure 2](figures/manuscript/fig02_representations.pdf) | Reconstruction, representations, ecological structure, and robustness |
-| [Figure 3](figures/manuscript/fig03_disease_phenotyping.pdf) | Disease classification and transfer |
-| [Figure 4](figures/manuscript/fig04_community_ecology.pdf) | Community development, composition, and interactions |
-| [Figure 5](figures/manuscript/fig05_keystoneness.pdf) | Keystoneness and branch decomposition |
-| [Figure 6](figures/manuscript/fig06_metabolism_and_fmt.pdf) | Metabolite associations and FMT |
-| [Supplementary Figure 1](figures/manuscript/figS01_data_description.pdf) | Taxon counts and prevalence |
-| [Supplementary Figure 2](figures/manuscript/figS02_ablation.pdf) | Branch and architecture comparisons |
-| [Supplementary Figure 3](figures/manuscript/figS03_mtm_joint.pdf) | Taxonomy and joint reconstruction |
-| [Supplementary Figure 4](figures/manuscript/figS04_embeddings.pdf) | Taxonomy and contextual embeddings |
-| [Supplementary Figure 5](figures/manuscript/figS05_disease_distribution.pdf) | Disease counts and correlations |
-| [Supplementary Figure 6](figures/manuscript/figS06_per_disease_auroc.pdf) | Per-disease classification performance |
-| [Supplementary Figure 7](figures/manuscript/figS07_temporal_analysis.pdf) | Longitudinal analyses |
-| [Supplementary Figure 8](figures/manuscript/figS08_metabolism_and_fmt_prediction.pdf) | Metabolite and FMT prediction performance |
+| [Figure 1](figures/fig01_gutmim_framework.png) | Framework and corpus composition |
+| [Figure 2](figures/fig02_representations.png) | Reconstruction, representations, ecological structure, and robustness |
+| [Figure 3](figures/fig03_disease_phenotyping.png) | Disease classification and transfer |
+| [Figure 4](figures/fig04_community_ecology.png) | Community development, composition, and interactions |
+| [Figure 5](figures/fig05_keystoneness.png) | Keystoneness and branch decomposition |
+| [Figure 6](figures/fig06_metabolism_and_fmt.png) | Metabolite associations and FMT |
+| [Supplementary Figure 1](figures/figS01_data_description.png) | Taxon counts and prevalence |
+| [Supplementary Figure 2](figures/figS02_ablation.png) | Branch and architecture comparisons |
+| [Supplementary Figure 3](figures/figS03_mtm_joint.png) | Taxonomy and joint reconstruction |
+| [Supplementary Figure 4](figures/figS04_embeddings.png) | Taxonomy and contextual embeddings |
+| [Supplementary Figure 5](figures/figS05_disease_distribution.png) | Disease counts and correlations |
+| [Supplementary Figure 6](figures/figS06_per_disease_auroc.png) | Per-disease classification performance |
+| [Supplementary Figure 7](figures/figS07_temporal_analysis.png) | Longitudinal analyses |
+| [Supplementary Figure 8](figures/figS08_metabolism_and_fmt_prediction.png) | Metabolite and FMT prediction performance |
 
-Tables contain plotted observations, coordinates, scores, uncertainty intervals, and necessary grouping or ordering columns. Method names use the figure labels. Individual-level disease labels are summarized as counts for Supplementary Figure 5a. Framework diagrams are supplied as part of the figure PDFs.
+Tables contain plotted observations, coordinates, scores, uncertainty intervals, and necessary grouping or ordering columns. Method names use the figure labels. Individual-level disease labels are summarized as counts for Supplementary Figure 5a. Framework diagrams are supplied as part of the figure PNGs.
 
 CSV files use commas; TSV files use tabs. For example:
 
@@ -33,15 +33,15 @@ CSV files use commas; TSV files use tabs. For example:
 import pandas as pd
 
 coordinates = pd.read_csv(
-    'figures/source_data/manuscript/fig02d_contextual_token_pca_coordinates.tsv',
+    'figures/source_data/fig02d_contextual_token_pca_coordinates.tsv',
     sep='\t',
 )
 associations = pd.read_csv(
-    'figures/source_data/manuscript/fig06b_taxon_metabolite_associations.csv',
+    'figures/source_data/fig06b_taxon_metabolite_associations.csv',
 )
 ```
 
-Both parts of Figure 3c include 13 methods, including P/A-LR. The lower panel evaluates 103 profiles using previously trained classifiers on samples excluded from the respective classifiers' training, without further training or threshold recalibration. Its sample-level F1 values and curve summary are included; repeated seeds are averaged within each sample before calculating means and confidence intervals across samples. Existing subset tables used by the task-specific plotters are retained under `figures/source_data/`.
+Both parts of Figure 3c include 13 methods, including P/A-LR. The lower panel evaluates 103 profiles using previously trained classifiers on samples excluded from the respective classifiers' training, without further training or threshold recalibration. Its sample-level F1 values and curve summary are included; repeated seeds are averaged within each sample before calculating means and confidence intervals across samples.
 
 ## Install dependencies for experiments
 
@@ -127,13 +127,12 @@ python run.py disease_classification --stage plot --mode burden --output results
 
 The input table requires `method`, `seed`, `sample_id`, `label`, `y_true`, and `prediction`, with every configured label and seed for each sample in `tasks/disease_classification/inputs/burden_samples.tsv`.
 
-Classification and Keystoneness plotters use the existing frozen subset tables. Other task plotters read new experiment summaries. The manuscript PDFs and complete curated source-data directory are available independently through the figure index.
+Classification and Keystoneness plotters read the same source-data directory linked above. Other task plotters read new experiment summaries. Schematic panels have no data-table requirement; their image is included in the corresponding PNG.
 
 ## Validation and scope
 
 The included synthetic checks validate software execution rather than paper performance. The Gut15 interaction runner still requires a complete rerun after its request-table interface change. Validation records are in [`manifests/remaining_runtime_checks.json`](manifests/remaining_runtime_checks.json).
 
 ```bash
-python validation/check_manuscript_figures.py
-python validation/check_plot_tables.py
+python validation/check_figures.py
 ```

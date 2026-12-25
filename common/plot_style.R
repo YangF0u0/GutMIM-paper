@@ -15,16 +15,7 @@ if (basename(script_dir) == "_impl") script_dir <- dirname(script_dir)
 setwd(script_dir)
 
 suppressPackageStartupMessages(library(ggplot2))
-manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE)
 layout_table <- read.delim("../../manifests/layout.tsv", stringsAsFactors = FALSE)
-input <- function(name) {
-  hit <- manifest[basename(manifest$source_path) == basename(name), ]
-  paths <- unique(hit$viz_path)
-  if (length(paths) != 1L) stop("Ambiguous or missing manifest input ",name)
-  path <- file.path("../..",paths)
-  stopifnot(file.exists(path))
-  path
-}
 slot <- function(id) {
   idx <- match(id, paste0(layout_table$figure_id,layout_table$panel_id))
   stopifnot(!is.na(idx))
@@ -32,7 +23,9 @@ slot <- function(id) {
 }
 open_panel <- function(id) {
   s <- slot(id)
-  svglite::svglite(file.path("../..",s$path),width=s$width_mm/25.4,
+  folder <- file.path(Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs")), "figures")
+  dir.create(folder, recursive = TRUE, showWarnings = FALSE)
+  svglite::svglite(file.path(folder,basename(s$path)),width=s$width_mm/25.4,
     height=s$height_mm/25.4,pointsize=7,bg="white")
   par(family="sans", ps=7, mgp=c(2.2,.55,0), tcl=-.23, lwd=1.33)
 }

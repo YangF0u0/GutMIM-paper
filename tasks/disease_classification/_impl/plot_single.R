@@ -27,13 +27,6 @@ source("../../common/plot_style.R",chdir=FALSE)
 
 suppressPackageStartupMessages(library(ggplot2))
 
-manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE, check.names = FALSE)
-resolve_input <- function(name) {
-  hit <- manifest[manifest$figure_id == "fig03" & manifest$panel_id == "a" &
-                  base::basename(manifest$source_path) == name, ]
-  if (nrow(hit) != 1) stop(paste("Expected one confirmed input:", name))
-  file.path("../..", hit$viz_path[[1]])
-}
 dir.create(file.path(paper_output_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
 plot_args <- commandArgs(trailingOnly = TRUE)
 if (length(plot_args) > 1L || (length(plot_args) == 1L && plot_args[[1]] != "per_disease")) {
@@ -96,8 +89,8 @@ apply_category_strip_fills <- function(plot, categories) {
 }
 expected_seeds <- c(42, 43, 44)
 
-single <- read.delim(resolve_input("single_label_per_disease_metrics.tsv"), check.names = FALSE, stringsAsFactors = FALSE)
-if (nrow(single) != 390L || any(!single$method %in% methods) ||
+single <- read.delim("../../figures/source_data/fig03a_single_label_per_disease_metrics.tsv", check.names = FALSE, stringsAsFactors = FALSE)
+if (nrow(single) != length(methods) * length(expected_seeds) * length(unique(single$disease)) || any(!single$method %in% methods) ||
     anyDuplicated(paste(single$disease, single$method, single$seed, sep = "\r"))) {
   stop("Single-label per-disease table has invalid coverage.")
 }
@@ -109,7 +102,7 @@ for (method in methods) for (disease in unique(single$disease)) {
 }
 
 if (!per_disease_only) {
-single_macro <- read.delim(resolve_input("single_label_macro_summary.tsv"), check.names = FALSE, stringsAsFactors = FALSE)
+single_macro <- read.delim("../../figures/source_data/fig03a_single_label_macro_summary.tsv", check.names = FALSE, stringsAsFactors = FALSE)
 if (nrow(single_macro) != 39L || any(!single_macro$method %in% methods) ||
     anyDuplicated(paste(single_macro$method, single_macro$seed, sep = "\r"))) {
   stop("Single-label macro table has invalid coverage.")

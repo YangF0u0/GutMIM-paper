@@ -19,7 +19,7 @@ if (identical(Sys.getenv("GUTMIM_TASK_MODE"), "burden")) {
   quit(save = "no")
 }
 source("_impl/plot_single.R")
-for (stage in c("multilabel", "radar", "per_disease")) {
+for (stage in c("multilabel", "per_disease")) {
   status <- system2(file.path(R.home("bin"), "Rscript"), c("_impl/plot_multilabel.R", stage))
   if (status != 0) stop("Multilabel plotting failed: ", stage)
 }

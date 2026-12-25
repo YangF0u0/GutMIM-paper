@@ -15,7 +15,7 @@ def save_table(path, frame):
 def sources(args):
     if args.input:
         return [Path(args.input)]
-    return [TASK.parents[1] / 'figures/source_data/manuscript/fig03c_burden_sample_metrics.tsv']
+    return [TASK.parents[1] / 'figures/source_data/fig03c_burden_sample_metrics.tsv']
 
 def prepare(args):
     missing = [str(p) for p in sources(args) if not p.is_file()]

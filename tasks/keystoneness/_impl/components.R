@@ -11,13 +11,13 @@ script_dir <- get_script_dir()
 if (basename(script_dir) == "_impl") script_dir <- dirname(script_dir)
 setwd(script_dir)
 read_direction_data <- function(result_root) {
-  direction <- read.delim(file.path(result_root, "discovery", "genus_phenotype_direction.tsv"), check.names = FALSE)
-  branch <- read.delim(file.path(result_root, "branches", "genus_direction_aligned_decomposition.tsv"), check.names = FALSE)
+  direction <- read.delim(file.path(result_root, "fig05a_genus_phenotype_direction.tsv"), check.names = FALSE)
+  branch <- read.delim(file.path(result_root, "fig05a_genus_direction_aligned_decomposition.tsv"), check.names = FALSE)
   classes <- c("IFG", "IGT", "IFG+IGT", "untreated_T2D")
   kinds <- c("cooccurrence", "abundance", "taxonomy")
   if (anyDuplicated(direction[c("genus_key", "phenotype_class")]) || anyDuplicated(branch[c("genus_key", "branch")])) stop("Duplicate taxon/metric rows")
-  order_table <- unique(direction[c("genus_key", "S")])
-  keys <- order_table$genus_key[order(-order_table$S, order_table$genus_key)]
+  order_table <- unique(direction[c("genus_key", "display_rank")])
+  keys <- order_table$genus_key[order(order_table$display_rank)]
   for (key in keys) {
     indices <- which(branch$genus_key == key)
     indices <- indices[match(kinds, branch$branch[indices])]

@@ -13,7 +13,7 @@ setwd(script_dir)
 paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 source("_impl/style.R")
 source("_impl/components.R")
-root <- "../../figures/source_data/keystoneness"
+root <- "../../figures/source_data"
 output_root <- file.path(paper_output_dir, "figures")
 data <- read_direction_data(root)
 save_figure(file.path(output_root, "branches/genus_direction_aligned_decomposition"), 88, 72, function() {

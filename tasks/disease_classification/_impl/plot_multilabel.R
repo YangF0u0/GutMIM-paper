@@ -25,22 +25,12 @@ setwd(script_dir)
 paper_output_dir <- Sys.getenv("GUTMIM_TASK_OUTPUT", unset = file.path(getwd(), "outputs"))
 source("../../common/plot_style.R",chdir=FALSE)
 
-manifest <- read.delim("../../manifests/figures.tsv", stringsAsFactors = FALSE, check.names = FALSE)
-resolve_input <- function(name) {
-  hit <- manifest[manifest$figure_id %in% c("fig03", "figS06") &
-                  base::basename(manifest$source_path) == name, ]
-  paths <- unique(hit$viz_path)
-  if (length(paths) != 1) stop(paste("Missing or ambiguous input", name))
-  file.path("../..", paths[[1]])
-}
-
-
 suppressPackageStartupMessages(library(ggplot2))
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) == 0L) args <- "multilabel"
-if (length(args) != 1L || !args[[1]] %in% c("candidate", "multilabel", "radar", "per_disease")) {
-  stop("Usage: Rscript plot_comparison.R candidate|multilabel|radar|per_disease")
+if (length(args) != 1L || !args[[1]] %in% c("multilabel", "radar", "per_disease")) {
+  stop("Usage: Rscript plot_comparison.R multilabel|radar|per_disease")
 }
 stage <- args[[1]]
 task_dir <- getwd()
@@ -48,25 +38,8 @@ tables_dir <- file.path(task_dir, "tables")
 figures_dir <- file.path(paper_output_dir, "figures")
 dir.create(figures_dir, recursive = TRUE, showWarnings = FALSE)
 
-pending <- identical(stage, "candidate")
-source_name <- function(name) {
-  if (pending) {
-    path <- tools::file_path_sans_ext(name)
-    ext <- tools::file_ext(name)
-    return(paste0(path, ".pending.", ext))
-  }
-  name
-}
-output_name <- function(name) {
-  if (pending) {
-    path <- tools::file_path_sans_ext(name)
-    ext <- tools::file_ext(name)
-    return(paste0(path, ".pending.", ext))
-  }
-  name
-}
 read_tsv <- function(name) {
-  path <- resolve_input(source_name(name))
+  path <- file.path("../../figures/source_data", name)
   if (!file.exists(path)) {
     stop(paste("Required result table is missing:", path))
   }
@@ -129,9 +102,7 @@ apply_category_strip_fills <- function(plot, categories) {
   }
   plot_grob
 }
-all_metrics <- c("LRAP", "Precision", "Recall", "Jaccard",
-                 "Complete detection", "Exact match")
-metrics <- setdiff(all_metrics, "Exact match")
+metrics <- c("LRAP", "Precision", "Recall", "Jaccard", "Complete detection")
 
 save_plot <- function(plot, filename, width, height) {
   outputs <- c(multilabel_macro_auroc.png = "fig03b_multilabel_auroc.svg",
@@ -153,7 +124,7 @@ save_plot <- function(plot, filename, width, height) {
 }
 
 plot_macro_auroc <- function() {
-  data <- read_tsv("multilabel_summary.tsv")
+  data <- read_tsv("fig03b_multilabel_summary.tsv")
   summary_required <- c("method", "seed", "full_ten_label_macro_auroc")
   if (!all(summary_required %in% names(data))) stop("Multilabel summary lacks required AUROC fields.")
   data$seed <- as_number(data$seed)
@@ -172,7 +143,7 @@ plot_macro_auroc <- function() {
     mean(part$full_ten_label_macro_auroc)
   }, numeric(1))
 
-  per_disease <- read_tsv("multilabel_per_disease_metrics.tsv")
+  per_disease <- read_tsv("fig03b_multilabel_per_disease_metrics.tsv")
   disease_required <- c("method", "seed", "disease", "auroc")
   if (!all(disease_required %in% names(per_disease)) ||
       nrow(per_disease) != length(methods) * length(expected_seeds) * 10L) {
@@ -268,14 +239,15 @@ plot_macro_auroc <- function() {
   save_plot(plot, "multilabel_macro_auroc.png", width = 6.5, height = 6.2)
 }
 plot_radar <- function() {
-  data <- read_tsv("multilabel_radar_metrics.tsv")
+  data <- read_tsv("fig03c_multilabel_radar_metrics.tsv")
+  data <- data[data$metric %in% metrics, , drop = FALSE]
   required <- c("method", "seed", "metric", "value")
   if (!all(required %in% names(data))) stop("Radar table lacks metric columns")
   data$seed <- as_number(data$seed)
   data$value <- as_number(data$value)
   expected_seeds <- c(42, 43, 44)
   actual <- paste(data$method, data$metric, data$seed, sep = "\r")
-  expected <- as.vector(outer(as.vector(outer(methods, all_metrics, paste, sep = "\r")), expected_seeds, paste, sep = "\r"))
+  expected <- as.vector(outer(as.vector(outer(methods, metrics, paste, sep = "\r")), expected_seeds, paste, sep = "\r"))
   if (anyDuplicated(actual) || !setequal(actual, expected) || any(!is.finite(data$value) | data$value < 0 | data$value > 1)) stop("Invalid radar metric coverage")
   aggregated <- vector("list", length(methods) * length(metrics))
   i <- 1L
@@ -362,7 +334,7 @@ plot_radar <- function() {
   save_plot(radar+theme(legend.position="none"), "multilabel_metrics_radar.png", width = 7, height = 7)
 }
 plot_multilabel_per_disease <- function() {
-  data <- read_tsv("multilabel_per_disease_metrics.tsv")
+  data <- read_tsv("fig03b_multilabel_per_disease_metrics.tsv")
   required <- c("method", "seed", "disease", "auroc")
   if (!all(required %in% names(data)) || nrow(data) != length(methods) * 3L * 10L) {
     stop("Multilabel per-disease table has incomplete coverage.")
@@ -417,10 +389,10 @@ plot <- compact(plot)+scale_y_discrete(labels=function(x)vapply(x,function(v)pas
 plot_grob <- apply_category_strip_fills(plot, present_categories)
   save_plot(plot_grob, "supplementary_multilabel_per_disease_metrics.png", width = 12, height = 8)
 }
-if (stage %in% c("candidate", "multilabel")) {
+if (stage %in% c("multilabel")) {
   plot_macro_auroc()
 }
-if (stage %in% c("candidate", "multilabel", "radar")) {
+if (stage %in% c("multilabel", "radar")) {
   plot_radar()
 }
 
