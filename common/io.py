@@ -13,7 +13,13 @@ def model_directory():
 def output_root(name):
     return Path(os.environ.get('GUTMIM_OUTPUT_DIR',PAPER_ROOT/'outputs')).expanduser().resolve()/name
 def task_root(name):return PAPER_ROOT/"tasks"/name
-def config(name):return json.loads((task_root(name)/"config.json").read_text())
+def config(name, args=None):
+    from common.options import resolve_options
+    return resolve_options(name, args)
+
+def input_path(value):
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else source_root() / path
 def sha256_file(path):
     h=hashlib.sha256()
     with Path(path).open('rb') as stream:

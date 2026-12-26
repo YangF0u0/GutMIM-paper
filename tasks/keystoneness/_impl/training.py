@@ -13,7 +13,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('--device', choices=('auto', 'cpu', 'cuda'), default='auto')
     return parser.parse_args()
 
-def main() -> None:
+def main(config_values=None) -> None:
     args = parse_args()
     sample_ids, counts, features, metadata, manifest = read_full_cohort_prepared(Path(args.input_dir))
     class_names = tuple((str(value) for value in manifest['class_order']))
@@ -26,7 +26,7 @@ def main() -> None:
     if set(labels.to_numpy(dtype=int)) != set(range(len(class_names))):
         raise ValueError('all five nominal classes must be represented for full-cohort fitting')
     from common.io import config as paper_config
-    config=paper_config('keystoneness')
+    config=config_values if config_values is not None else paper_config('keystoneness')
     context = project_context()
     records, _, _ = canonical_records(sample_ids, counts, features, context, source_id='t2d_keystoneness')
     artifact = fit_full_cohort_classifier(context, records, labels.to_numpy(dtype=int), sample_ids, class_names=class_names, seed=int(config['seed']), config=config, output_path=Path(args.output), device_name=args.device)

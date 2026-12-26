@@ -134,24 +134,21 @@ def neural_scores(ctx, records, fit_idx, val_idx, test_idx, y, cfg, seed, device
     torch.save({'adapter_state': selected, 'head_state': best_head, 'adapter': adapter, 'best_validation_macro_ap': best_ap}, adapter_path)
     return (val_score, test_score, {'adapter': adapter, 'best_validation_macro_ap': best_ap})
 
-def main():
+def main(config_values=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('--method', required=True)
     parser.add_argument('--seed', type=int, required=True)
-    parser.add_argument('--config', type=Path, default=TASK / 'config.json')
     parser.add_argument('--prepared-inputs', type=Path)
     parser.add_argument('--label-metadata', type=Path)
     parser.add_argument('--split-manifest', type=Path)
     parser.add_argument('--output-root', type=Path)
     args = parser.parse_args()
-    cfg = json.loads(args.config.expanduser().resolve(strict=True).read_text())
+    from common.io import config
+    cfg = config_values if config_values is not None else config('disease_classification')
     method = args.method
     if method not in cfg['methods']:
         raise ValueError(f'unknown configured method: {method}')
-    training_cfg = cfg.get('training')
-    if training_cfg is None:
-        training_source = ROOT / cfg['training_config']
-        training_cfg = json.loads(training_source.read_text())['training']
+    training_cfg = cfg['training']
     split_path = args.split_manifest.expanduser().resolve() if args.split_manifest else TASK / 'runs/split_manifest.json'
     if not split_path.is_file():
         raise FileNotFoundError('missing split manifest; run the configured preparation entry first')
@@ -174,7 +171,8 @@ def main():
     if any((not str(unit).strip() for unit in independent_units)):
         raise ValueError('prepared independent-unit mapping contains an empty unit')
     validate_grouped_splits(manifest, ids, independent_units)
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    from common.experiment import device as select_device
+    device = select_device(training_cfg)
     context = load_task_context(ROOT)
     rows = []
     output_root = args.output_root.expanduser().resolve() if args.output_root else MODELS

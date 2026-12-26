@@ -35,14 +35,15 @@ def choose_threshold(truth: np.ndarray, score: np.ndarray) -> float:
 def task_dir(disease: str, method: str, seed: int) -> Path:
     return SINGLE_RUNS / stable_slug(disease) / method.replace(' ', '_') / f'seed_{seed}'
 
-def run_task(task: dict[str, str], task_file: Path) -> None:
-    cfg = config()
+def run_task(task: dict[str, str], task_file: Path, config_values=None) -> None:
+    cfg = config_values if config_values is not None else config()
     (disease, method, seed) = (task['disease'], task['method'], int(task['seed']))
     if disease not in cfg['labels'] or method not in cfg['methods'] or seed not in cfg['seeds']:
         raise ValueError(f'unconfigured task: {task}')
     expected_fingerprint = task['task_fingerprint']
-    prep = SOURCE_TASK / 'runs/single_label/prepared_inputs.pt'
-    prep_manifest = EVAL_DATA / 'split_manifest.json'
+    from common.io import input_path
+    prep = input_path(cfg['single_label_inputs'])
+    prep_manifest = input_path(cfg['single_label_splits'])
     if not prep.is_file() or not prep_manifest.is_file():
         raise FileNotFoundError('comparison preparation outputs are missing')
     if sha256_file(prep) != read_json(prep_manifest).get('prepared_inputs_sha256'):
@@ -68,12 +69,13 @@ def run_task(task: dict[str, str], task_file: Path) -> None:
         raise ValueError('prepared features contain nonfinite values')
     hierarchy = np.asarray(payload['hierarchy'], dtype=np.int32)
     feature_frame = pd.DataFrame(raw, index=ids, columns=payload['feature_names'])
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    from common.experiment import device as select_device
+    device = select_device(cfg['training'])
     ctx = load_task_context(ROOT)
     run_root = task_dir(disease, method, seed)
     run_root.mkdir(parents=True, exist_ok=True)
     (rows, fold_details, asset_paths) = ([], [], [])
-    config_hash = sha256_file(TASK / 'config.json')
+    config_hash = fingerprint(cfg)
     for fold in disease_split['folds']:
         fold_id = int(fold['fold'])
         fit = np.asarray([index[x] for x in fold['fit_ids']], dtype=int)

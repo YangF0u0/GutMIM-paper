@@ -143,4 +143,5 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, sort_keys=True, default=json_default) + '\n', encoding='utf-8')
 
 def config() -> dict[str, Any]:
-    return read_json(TASK / 'config.json')
+    from common.io import config as defaults
+    return defaults('disease_classification')

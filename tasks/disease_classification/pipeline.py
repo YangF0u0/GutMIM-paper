@@ -2,7 +2,7 @@ from common.io import output_root
 import json
 from pathlib import Path
 import pandas as pd
-from common.io import source_root, task_root, config, read_tsv, invoke, sha256_file
+from common.io import source_root, task_root, config, read_tsv, invoke, sha256_file, input_path
 TASK = task_root('disease_classification')
 SOURCE = source_root() / 'downstream/disease_phenotyping/multilabel_classification'
 
@@ -10,35 +10,34 @@ def prepare(args):
     if getattr(args, 'mode', None) == 'burden':
         from tasks.disease_classification._impl.burden import prepare as action
         return action(args)
-    required = [SOURCE / 'runs/prepared_inputs.pt', SOURCE / 'runs/split_manifest.json', SOURCE / 'runs/single_label/prepared_inputs.pt', source_root() / 'data/eval_data/split_manifest.json', source_root() / 'data/eval_data/single_label_tasks.tsv']
-    if any((not p.is_file() for p in required)):
-        raise FileNotFoundError('locked paper prepared inputs or split files missing')
-    out = output_root('disease_classification') / 'prepared'
-    out.mkdir(parents=True, exist_ok=True)
-    snapshots = {str(p.relative_to(source_root())): json.loads(p.read_text()) for p in required if p.suffix == '.json'}
-    (out / 'locked_splits.json').write_text(json.dumps(snapshots, indent=2))
+    cfg = config('disease_classification', args)
+    keys = ('single_label_inputs', 'single_label_splits', 'single_label_tasks') if getattr(args, 'label_mode', 'multilabel') == 'single' else ('prepared_inputs', 'split_manifest')
+    for key in keys:
+        if not input_path(cfg[key]).is_file():
+            raise FileNotFoundError(input_path(cfg[key]))
 
 def run(args):
     if getattr(args, 'mode', None) == 'burden':
         from tasks.disease_classification._impl.burden import run as action
         action(args)
         return None
-    cfg = config('disease_classification')
+    cfg = config('disease_classification', args)
     if args.seed is None:
-        raise ValueError('specify a seed from the task configuration')
+        raise ValueError('specify a seed from the paper protocol')
     if args.label_mode == 'multilabel':
         from tasks.disease_classification._impl.training import main
-        invoke(main, ['--method', 'GutMIM-FT', '--seed', args.seed, '--config', TASK / 'config.json', '--prepared-inputs', SOURCE / 'runs/prepared_inputs.pt', '--split-manifest', SOURCE / 'runs/split_manifest.json', '--output-root', output_root('disease_classification') / 'models/multilabel'])
+        invoke(lambda: main(cfg), ['--method', 'GutMIM-FT', '--seed', args.seed, '--prepared-inputs', input_path(cfg['prepared_inputs']), '--split-manifest', input_path(cfg['split_manifest']), '--output-root', output_root('disease_classification') / 'models/multilabel'])
     else:
         from tasks.disease_classification._impl.single_label import run_task
-        table = source_root() / 'data/eval_data/single_label_tasks.tsv'
+        table = input_path(cfg['single_label_tasks'])
         jobs = [r for r in read_tsv(table) if r['method'] == 'GutMIM-FT' and int(r['seed']) == args.seed]
         if not jobs:
             raise ValueError('no locked single-label tasks for selected seed')
         for job in jobs:
-            run_task(job, table)
+            run_task(job, table, config_values=cfg)
 
 def summarize(args):
+    cfg = config('disease_classification', args)
     if getattr(args, 'mode', None) == 'burden':
         from tasks.disease_classification._impl.burden import summarize as action
         return action(args)
@@ -50,7 +49,7 @@ def summarize(args):
         macros = [r for r in read_tsv(frozen / 'fig03a_single_label_macro_summary.tsv') if r['method'] == 'GutMIM-FT']
         per = []
         values = {}
-        split = json.loads((source_root() / 'data/eval_data/split_manifest.json').read_text())
+        split = json.loads(input_path(cfg['single_label_splits']).read_text())
         for row in templates:
             row = dict(row)
             seed = int(row['seed'])
@@ -84,9 +83,9 @@ def summarize(args):
         return
     from tasks.disease_classification._impl.metrics import load_multilabel_context, validate_method_run, write_tsv, MODELS
     from tasks.disease_classification._impl.summary import compute_per_disease_and_summary
-    context = load_multilabel_context()
+    context = load_multilabel_context(config_values=cfg)
     rows = []
-    for seed in config('disease_classification')['seeds']:
+    for seed in cfg['seeds']:
         rows.extend(validate_method_run('GutMIM-FT', seed, context, MODELS / 'GutMIM-FT' / f'seed_{seed}')['rows'])
     frame = pd.DataFrame(rows)
     for column in ('seed', 'fold', 'label_index', 'y_true', 'score', 'threshold', 'prediction'):

@@ -16,30 +16,23 @@ python -m pip install -r requirements.txt
 
 Use the complete `pretrained/gutmim/` directory from GutMIM as the model input. Experiments additionally require the relevant cohort data and, where applicable, prepared inputs and fixed split manifests. These data are provided separately and are not downloaded by the experiment runner.
 
-## Configure your inputs
+## Run an experiment
 
-The configuration files under [`tasks/`](tasks/) define each experiment's required inputs and settings. Set input locations to files on your own machine. Paths may be absolute or relative to the directory passed with `--data-root`.
-
-For example, copy [`tasks/metabolite_prediction/config.json`](tasks/metabolite_prediction/config.json) to `prism.json`. Set its `data_root` to a folder containing `microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and `metabolome_annotation.csv`. Update these entries in the copied configuration, retaining the other task settings:
-
-```json
-{
-  "data_root": "inputs/prism",
-  "device": "cpu",
-  "epochs": 80,
-  "batch_size": 16
-}
-```
-
-Then run from the repository root:
+Pass input locations and training options directly on the command line. Data paths may be absolute
+or relative to `--data-root`, which is the common base directory for your cohort files.
+`--cohort-dir` selects a cohort folder within that base. For PRISM, place
+`microbiome_PRISM.csv`, `metabolome_PRISM.csv`, and `metabolome_annotation.csv` in `inputs/prism/`:
 
 ```bash
 python run.py metabolite_prediction --mode regression \
-  --model ../GutMIM/pretrained/gutmim \
-  --data-root . --config prism.json --output results
+  --model ../GutMIM/pretrained/gutmim --data-root . \
+  --cohort-dir inputs/prism --output results \
+  --epochs 80 --batch-size 16 --learning-rate 0.0001 --device cpu
 ```
 
-The command prepares inputs, runs the experiment, and writes summaries under `results/metabolite_prediction/`. Input locations in a custom configuration are resolved against `--data-root`, rather than the configuration file's parent directory.
+This prepares inputs, fits the model, and writes summaries under `results/metabolite_prediction/`.
+Run `python run.py <task> --help` for that task's input paths and adjustable parameters.
+No run configuration file is required. The defaults retain the manuscript's task settings and label axes.
 
 ## Choose a task
 
@@ -54,15 +47,69 @@ The command prepares inputs, runs the experiment, and writes summaries under `re
 | `representation` | COCOA / SHIME / HMC | Abundances or prepared canonical tokens, selected profiles, ecological/technical cases | `embedding`, `context`, `reconstruction`, `ecology`, `robustness` |
 | `keystoneness` | T2D progression | Abundances, five-class labels, clinical metadata | K/C scores, genus directions and branch contributions; optional `clinical` analysis |
 
-Classification and Keystoneness use task-specific preparation contracts and settings. Other tasks accept `--config` for input locations and settings. Raw cohort downloads alone are insufficient for analyses requiring fixed grouped splits, reference states, canonical tokens, or prepared case sets. Review the selected task's configuration and loader before substituting another cohort. For general pretraining, classification, or regression on new user data, use the GutMIM package APIs.
+Each task exposes its relevant input, training, and analysis parameters. Raw cohort downloads alone are insufficient for analyses requiring fixed grouped splits, reference states, canonical tokens, or prepared case sets. Use the task's `--help` and its loader to check the required input format before substituting another cohort. For general pretraining, classification, or regression on new user data, use the GutMIM package APIs.
 
 The default classification command runs all configured seeds. Selecting `--seed` writes per-seed predictions; aggregate after all required seeds finish using `--stage summarize`.
 
+## More task examples
+
+PRIME classification uses prepared inputs and the fixed grouped splits. For multilabel training:
+
+```bash
+python run.py disease_classification --model ../GutMIM/pretrained/gutmim --data-root . \
+  --prepared-inputs inputs/prime/prepared_inputs.pt \
+  --split-manifest inputs/prime/split_manifest.json --evaluation-dir inputs/prime/evaluation \
+  --epochs 20 --batch-size 8 --learning-rate 0.0001 --output results
+```
+
+Use `--label-mode single` with `--single-label-inputs`, `--single-label-splits`, and
+`--single-label-tasks` for the single-label chain. Classification retains the fixed paper seed axis;
+use `--seed 42` to run one seed, then summarize after the other required seeds finish.
+
+The T2D progression cohort produces a five-class fitted classifier and Keystoneness scores:
+
+```bash
+python run.py keystoneness --model ../GutMIM/pretrained/gutmim --data-root . \
+  --abundance inputs/t2d/asv_table.csv --labels inputs/t2d/label.csv \
+  --clinical inputs/t2d/metadata.csv --biosample inputs/t2d/biosample_metadata.csv \
+  --epochs 40 --batch-size 16 --learning-rate 0.00005 --output results
+```
+
+Other task inputs can be selected in the same way:
+
+```bash
+# ASD transfer: prepared cohort inputs and fixed subject splits in this directory.
+python run.py disease_transfer --mode cohort --model ../GutMIM/pretrained/gutmim \
+  --data-root . --cohort-source inputs/asd_transfer --source-cohort PRJEB27306 \
+  --target-cohort PRJEB42687 --output results
+
+# Gut15 BHI: observed community compositions, strain taxonomy, topology, and assembly splits.
+python run.py community_reconstruction --mode composition --model ../GutMIM/pretrained/gutmim \
+  --data-root . --abundance inputs/bhi/abundance.csv --taxonomy inputs/bhi/taxonomy.csv \
+  --topology inputs/bhi/phylogeny.json --split-table inputs/bhi/assembly_split_seed42.tsv --output results
+
+# COCOA: prepared visit tables, source taxonomy, fixed child split, and GMT reference labels.
+python run.py temporal_dynamics --mode development --model ../GutMIM/pretrained/gutmim \
+  --data-root . --prepared-root inputs/cocoa --state-labels inputs/cocoa/gmt_reference.csv \
+  --split-manifest inputs/cocoa/subject_split_seed42.json --output results
+
+# GutBugs: genus abundances and recipient/donor follow-up metadata.
+python run.py fmt_reassembly --mode prediction --model ../GutMIM/pretrained/gutmim \
+  --data-root . --cohort-dir inputs/gutbugs --output results
+
+# COCOA abundance profiles: sample representations.
+python run.py representation --mode embedding --model ../GutMIM/pretrained/gutmim \
+  --data-root . --abundance inputs/cocoa/abundance.csv --sample-column Sample --output results
+```
+
+To check dependencies and inputs, use `python check_inputs.py --task <task>` with the same
+task parameters, `--data-root`, and `--model-dir`. This checks availability without fitting a model.
+
 ## Run follow-up analyses and plot
 
-Use the same model, inputs, configuration, output directory, and seed for a fitted task and its follow-up analysis. Run `regression` before PRISM `associations`, `composition` before Gut15 `interactions`, `stage` before COCOA `transition`, and FMT `prediction` before `network` or `attention`.
+Use the same model, inputs, parameters, output directory, and seed for a fitted task and its follow-up analysis. Run `regression` before PRISM `associations`, `composition` before Gut15 `interactions`, `stage` before COCOA `transition`, and FMT `prediction` before `network` or `attention`.
 
-Options include `--seed`, `--device`, `--epochs`, `--batch-size`, and `--learning-rate` for the general task scripts. Omitted options use the task defaults. `--stage prepare`, `--stage run`, and `--stage summarize` allow targeted execution; a normal command runs the complete chain.
+Options include `--seed`, `--device`, `--epochs`, `--batch-size`, and `--learning-rate` for tasks that fit models. Omitted options use the task defaults. `--stage prepare`, `--stage run`, and `--stage summarize` allow targeted execution; a normal command runs the complete chain.
 
 R with `ggplot2` and `svglite` is required for the included task plotters:
 
@@ -86,11 +133,11 @@ python run.py disease_classification --stage plot --mode burden --output results
 
 The input table requires `method`, `seed`, `sample_id`, `label`, `y_true`, and `prediction`, with every configured label and seed for each sample in `tasks/disease_classification/inputs/burden_samples.tsv`.
 
-Classification and Keystoneness plotters read the same source-data directory linked above. Other task plotters read new experiment summaries. Schematic panels have no data-table requirement; their image is included in the corresponding PNG.
+Classification and Keystoneness plotters read the included source-data tables. Other task plotters read new experiment summaries. Schematic panels have no data-table requirement; their image is included in the corresponding PNG.
 
 ## Validation and scope
 
-The included synthetic checks validate software execution rather than paper performance. The Gut15 interaction runner still requires a complete rerun after its request-table interface change. Validation records are in [`manifests/remaining_runtime_checks.json`](manifests/remaining_runtime_checks.json).
+The included checks validate interfaces and assets. Synthetic integration scripts are provided separately; these checks do not establish paper performance.
 
 ```bash
 python validation/check_figures.py

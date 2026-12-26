@@ -27,8 +27,7 @@ def digest(path):
 def snapshot(root):
     return {p.relative_to(root).as_posix(): digest(p) for p in root.rglob("*")
             if p.is_file() and "__pycache__" not in p.parts
-            and "outputs" not in p.parts and "logs" not in p.parts and ".git" not in p.parts
-            and p.name != "runtime_checks.json"}
+            and "outputs" not in p.parts and "logs" not in p.parts and ".git" not in p.parts}
 
 
 def validate(paper, research, work, include_plots=False):
@@ -122,11 +121,10 @@ def validate(paper, research, work, include_plots=False):
     from tasks.disease_classification._impl import data as dd, training as dt, single_label as ds
     from tasks.disease_classification._impl import metrics as dm
     dt.load_task_context = ds.load_task_context = lambda *a, **kw: context
-    config_path = dp.TASK / "config.json"
-    config = json.loads(config_path.read_text())
-    config["seeds"] = [42]
-    config["training"].update(epochs=1, batch_size=8, patience=1)
-    dump(config_path, config)
+    from common.options import PROTOCOLS, resolve_options
+    PROTOCOLS['disease_classification']['seeds'] = [42]
+    parameters = dict(epochs=1, batch_size=8, patience=1, device='cpu')
+    config = resolve_options('disease_classification', SimpleNamespace(**parameters))
     labels = config["labels"]
     y = np.asarray([[(i + j) % 3 != 0 for j in range(10)] for i in range(30)], dtype=np.int8)
     blocks = [samples[i * 6:(i + 1) * 6] for i in range(5)]
@@ -167,15 +165,15 @@ def validate(paper, research, work, include_plots=False):
     pd.DataFrame([dict(disease=disease, method="GutMIM-FT", seed=42,
                        task_fingerprint=dd.fingerprint(single_split))]).to_csv(evaldir / "single_label_tasks.tsv", sep="\t", index=False)
     dp.prepare(SimpleNamespace())
-    dp.run(SimpleNamespace(seed=42, label_mode="single"))
-    dp.run(SimpleNamespace(seed=42, label_mode="multilabel"))
+    dp.run(SimpleNamespace(seed=42, label_mode="single", **parameters))
+    dp.run(SimpleNamespace(seed=42, label_mode="multilabel", **parameters))
     # Synthetic fixture replaces only the historical cohort lock and seed axis in memory.
     dm.SEEDS = (42,)
     loader = dm.load_multilabel_context
-    dm.load_multilabel_context = lambda: loader(enforce_lock=False)
+    dm.load_multilabel_context = lambda **kw: loader(enforce_lock=False, **kw)
     from tasks.disease_classification._impl import summary as summary_module
     summary_module.SEEDS = (42,)
-    dp.summarize(SimpleNamespace(label_mode="multilabel"))
+    dp.summarize(SimpleNamespace(label_mode="multilabel", **parameters))
     source_data = clone / "figures/source_data"
     original_single = {name: (source_data / name).read_bytes() for name in (
         "fig03a_single_label_per_disease_metrics.tsv", "fig03a_single_label_macro_summary.tsv")}
@@ -184,7 +182,7 @@ def validate(paper, research, work, include_plots=False):
     pd.DataFrame([dict(method="GutMIM-FT", seed=42,
                        single_label_macro_auroc=0, single_label_macro_average_precision=0)]).to_csv(
                            source_data / "fig03a_single_label_macro_summary.tsv", sep="\t", index=False)
-    dp.summarize(SimpleNamespace(label_mode="single"))
+    dp.summarize(SimpleNamespace(label_mode="single", **parameters))
     for name, value in original_single.items():
         (source_data / name).write_bytes(value)
     single = pd.read_csv(ds.task_dir(disease, "GutMIM-FT", 42) / "predictions.tsv", sep="\t")
@@ -231,7 +229,7 @@ def main():
     research = (args.model_dir or Path(os.environ['GUTMIM_MODEL_DIR'])).resolve(strict=True)
     os.environ['GUTMIM_MODEL_DIR'] = str(research)
     before = snapshot(paper)
-    report_path = paper / "manifests/runtime_checks.json"
+    report_path = paper / "outputs/validation/runtime_checks.json"
     report = dict(status="failed", temporary_copy_removed=False)
     try:
         with tempfile.TemporaryDirectory(prefix="gutmim_paper_smoke_") as tmp:

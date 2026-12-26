@@ -241,9 +241,10 @@ def choose_device(value: str) -> torch.device:
     return torch.device(value)
 
 def fit_full_cohort_classifier(context: Mapping[str, Any], records: Sequence[Mapping[str, Any]], labels: np.ndarray, sample_ids: Sequence[str], *, class_names: Sequence[str], seed: int, config: Mapping[str, Any], output_path: Path, device_name: str='auto') -> dict[str, Any]:
-    expected = {'epochs': 40, 'batch_size': 16, 'learning_rate': 5e-05, 'weight_decay': 0.01, 'max_len': MAX_LEN}
-    if int(seed) != 42 or any((config.get(key) != value for key, value in expected.items())) or config.get('loss') != 'cross_entropy' or (config.get('training_scope') != 'full_cohort'):
-        raise ValueError('full-cohort T2D training must use seed 42 and the fixed nominal-classifier configuration')
+    if config.get('loss') != 'cross_entropy' or config.get('training_scope') != 'full_cohort':
+        raise ValueError('T2D fitting requires nominal cross-entropy on the full cohort')
+    if any(int(config[key]) < 1 for key in ('epochs', 'batch_size', 'max_len')) or float(config['learning_rate']) <= 0 or float(config['weight_decay']) < 0:
+        raise ValueError('invalid training parameters')
     names = tuple((str(value) for value in class_names))
     y = np.asarray(labels, dtype=np.int64)
     if len(y) != len(records) or len(y) != len(sample_ids):
@@ -264,7 +265,7 @@ def fit_full_cohort_classifier(context: Mapping[str, Any], records: Sequence[Map
     rng = np.random.default_rng(int(seed))
     all_indices = np.arange(len(y), dtype=int)
     batch_size = int(config['batch_size'])
-    for _epoch in range(40):
+    for _epoch in range(int(config['epochs'])):
         model.train()
         head.train()
         order = rng.permutation(all_indices)
@@ -289,7 +290,7 @@ def fit_full_cohort_classifier(context: Mapping[str, Any], records: Sequence[Map
         raise RuntimeError('the nominal classifier did not update both Q and K LoRA parameters')
     model.eval()
     head.eval()
-    artifact = {'task': str(config['task']), 'fit_scope': 'full_cohort', 'predictor_kind': 'categorical', 'class_names': list(names), 'class_to_index': {name: index for index, name in enumerate(names)}, 'head_spec': head_spec, 'model_state': {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}, 'head_state': {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}, 'adapter': adapter, 'training_config': dict(config), 'preprocessing': {'max_len': int(config['max_len']), 'top_k': MAX_LEN, 'selection': 'raw abundance descending; canonical key breaks ties', 'abundance': 'one CLR transform on retained microbial view'}, 'model_contract': MODEL_CONTRACT, 'model_asset_source': context['model_asset_source'], 'model_asset_sha256': context['model_asset_sha256'], 'seed': int(seed), 'n_samples': int(len(y)), 'sample_identity_sha256': hashlib.sha256('\n'.join(map(str, sample_ids)).encode()).hexdigest(), 'lora_update_norms': {'q': q_update, 'k': k_update, 'parameters': deltas}, 'epochs_run': 40, 'loss': 'nominal_cross_entropy'}
+    artifact = {'task': str(config['task']), 'fit_scope': 'full_cohort', 'predictor_kind': 'categorical', 'class_names': list(names), 'class_to_index': {name: index for index, name in enumerate(names)}, 'head_spec': head_spec, 'model_state': {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}, 'head_state': {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}, 'adapter': adapter, 'training_config': {key: value for key, value in config.items() if key not in {'abundance', 'labels', 'clinical', 'biosample', 'sample_column', 'patient_column'}}, 'preprocessing': {'max_len': int(config['max_len']), 'top_k': MAX_LEN, 'selection': 'raw abundance descending; canonical key breaks ties', 'abundance': 'one CLR transform on retained microbial view'}, 'model_contract': MODEL_CONTRACT, 'model_asset_source': context['model_asset_source'], 'model_asset_sha256': context['model_asset_sha256'], 'seed': int(seed), 'n_samples': int(len(y)), 'sample_identity_sha256': hashlib.sha256('\n'.join(map(str, sample_ids)).encode()).hexdigest(), 'lora_update_norms': {'q': q_update, 'k': k_update, 'parameters': deltas}, 'epochs_run': int(config['epochs']), 'loss': 'nominal_cross_entropy'}
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = output_path.with_name(output_path.name + '.tmp')
     torch.save(artifact, temporary_path)

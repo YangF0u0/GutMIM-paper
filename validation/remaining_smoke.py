@@ -27,8 +27,11 @@ def run_checks(paper,research,work,tasks=None,modes=None):
         path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value))
     def save(path,frame,**kwargs):
         path.parent.mkdir(parents=True,exist_ok=True);pd.DataFrame(frame).to_csv(path,index=False,**kwargs)
+    from common.options import resolve_options, OPTIONS
+    options={}
     def settings(name):
-        path=clone/'tasks'/name/'config.json';cfg=json.loads(path.read_text());cfg.update(epochs=1,batch_size=6,device='cpu');cfg['analysis_samples']=2;return path,cfg
+        cfg=resolve_options(name,SimpleNamespace(epochs=1,batch_size=6,device='cpu',analysis_samples=2))
+        return name,cfg
 
     # Native ASD and cross-disease prepared contracts, including group-disjoint splits.
     path,cfg=settings('disease_transfer')
@@ -43,7 +46,7 @@ def run_checks(paper,research,work,tasks=None,modes=None):
         else:
             split=dict(source_train_ids=fit[1::2],reference_train_ids=fit[::2],source_validation_ids=val[1::2],reference_validation_ids=val[::2],target_test_ids=test[1::2],reference_test_ids=test[::2])
             dump(base/'runs/split_manifest.json',{'seed_splits':{'42':{cfg['pair_id']:split}}})
-    dump(path,cfg)
+    options[path]=cfg
 
     path,cfg=settings('metabolite_prediction');base=source/cfg['data_root'];base.mkdir(parents=True)
     prism_ids=['prism_'+str(i) for i in range(155)];rng=np.random.default_rng(42)
@@ -51,7 +54,7 @@ def run_checks(paper,research,work,tasks=None,modes=None):
     pd.DataFrame(rng.uniform(1,100,(20,155)),index=taxa,columns=prism_ids).to_csv(base/'microbiome_PRISM.csv')
     peaks=['peak_'+str(i) for i in range(8848)]
     pd.DataFrame(rng.uniform(0,10,(8848,155)),index=peaks,columns=prism_ids).to_csv(base/'metabolome_PRISM.csv')
-    save(base/'metabolome_annotation.csv',{'Metabolomic Feature':peaks[:466]});dump(path,cfg)
+    save(base/'metabolome_annotation.csv',{'Metabolomic Feature':peaks[:466]});options[path]=cfg
 
     path,cfg=settings('temporal_dynamics');base=source/cfg['prepared_root']/'inputs/cocoa'
     cocoa_ids=[f'cocoa_{i}_{visit}' for i in range(36) for visit in range(4)]
@@ -65,7 +68,7 @@ def run_checks(paper,research,work,tasks=None,modes=None):
     save(base/'counts.csv',frame)
     native=pd.DataFrame(values,columns=features);native.insert(0,'sample_id',cocoa_ids);save(base/'source_counts.csv',native)
     save(base/'taxonomy.csv',dict(feature_id=['f'+str(i) for i in range(20)],taxonomy_path=features))
-    save(base/'source_taxonomy.csv',dict(source_feature_id=features,feature_id=['f'+str(i) for i in range(20)]));dump(path,cfg)
+    save(base/'source_taxonomy.csv',dict(source_feature_id=features,feature_id=['f'+str(i) for i in range(20)]));options[path]=cfg
 
     path,cfg=settings('community_reconstruction');cfg['phylogeny_warmup_epochs']=0;codes=cfg['strain_codes'];rng=np.random.default_rng(42)
     memberships={}
@@ -78,7 +81,7 @@ def run_checks(paper,research,work,tasks=None,modes=None):
         abundance=member*rng.uniform(.1,1,15);abundance/=abundance.sum()
         frames.append(dict(sample_id='assembly_'+str(i),assembly_id=assembly,**dict(zip(codes,abundance))))
     save(source/cfg['abundance'],frames)
-    save(source/cfg['taxonomy'],dict(strain_code=codes,paper_species=['Species '+str(i) for i in range(15)],model_taxonomy=features[:15]));dump(path,cfg)
+    save(source/cfg['taxonomy'],dict(strain_code=codes,paper_species=['Species '+str(i) for i in range(15)],model_taxonomy=features[:15]));options[path]=cfg
     save(source/cfg['split_table'].format(seed=42),[dict(assembly_id=assembly,split='train' if i<18 else 'validation' if i<24 else 'test') for i,assembly in enumerate(sorted(memberships))],sep='\t')
 
     topology={'edges':[['root',code] for code in codes]}
@@ -98,9 +101,9 @@ def run_checks(paper,research,work,tasks=None,modes=None):
                 meta.append(dict(Sample_ID=sid,Participant_ID=participant,Timepoint=time,Sex='F',Treatment_batch='batch_'+str(batch),Participant_type='Recipient',Treatment='FMT'))
     save(base/'gutbugs_sampledata.tsv',meta,sep='\t')
     pd.DataFrame({sid+'.relative_abundance':v for sid,v in vectors.items()},index=['|'.join(f.split('; ')) for f in features]).to_csv(base/'gutbugs_metaphlan_table.tsv',sep='\t')
-    cfg['case_participant']='R00';cfg['focal_genera']=[f.split('__')[-1] for f in features[:2]];dump(path,cfg)
+    cfg['case_participant']='R00';cfg['focal_genera']=[f.split('__')[-1] for f in features[:2]];options[path]=cfg
 
-    path,cfg=settings('representation');cfg['abundance']='fixtures/representation.csv';frame=pd.DataFrame(counts,columns=features);frame.insert(0,'Sample',samples);save(source/cfg['abundance'],frame);dump(path,cfg)
+    path,cfg=settings('representation');cfg['abundance']='fixtures/representation.csv';frame=pd.DataFrame(counts,columns=features);frame.insert(0,'Sample',samples);save(source/cfg['abundance'],frame);options[path]=cfg
 
     from common.tokens import encode_sample
     def raw_view(record,view_id):
@@ -135,11 +138,17 @@ def run_checks(paper,research,work,tasks=None,modes=None):
     names=('disease_transfer','metabolite_prediction','temporal_dynamics','community_reconstruction','fmt_reassembly','representation')
     if tasks is not None:names=tuple(name for name in names if name in tasks)
     for name in names:
-        cfg=json.loads((clone/'tasks'/name/'config.json').read_text())
+        cfg=options[name]
         for mode in cfg['modes']:
             if modes is not None and mode not in modes:continue
             for stage in ('prepare','run','summarize'):
-                with arguments([name,'--stage',stage,'--mode',mode,'--seed','42','--device','cpu']): cli.main()
+                flags=[]
+                for flag,keys,default in OPTIONS[name]:
+                    value=cfg
+                    for key in keys:value=value.get(key) if isinstance(value,dict) else None
+                    if value is not None:
+                        flags.extend(['--'+flag,*map(str,value if isinstance(value,list) else [value])])
+                with arguments([name,'--stage',stage,'--mode',mode,'--seed','42',*flags]): cli.main()
             out=clone/'outputs'/name/mode/'seed_42';metrics=pd.read_csv(out/'metrics.tsv',sep='\t')
             assert len(metrics)>0 and np.isfinite(metrics.value.to_numpy()).all()
             assert (out/'model.pt').is_file() if name not in ('representation','fmt_reassembly') or mode=='prediction' else True
@@ -153,7 +162,7 @@ def run_checks(paper,research,work,tasks=None,modes=None):
                 if name=='fmt_reassembly' and mode=='attention': assert np.allclose(frame.K,frame[['C_cooccurrence','C_taxonomy','C_abundance']].sum(axis=1))
             checks.append(dict(task=name,mode=mode,status='passed',native_cohort_adapter=True))
             print('mode_passed '+name+'/'+mode,flush=True)
-    burden=source/'fixtures/burden.tsv';labels=json.loads((clone/'tasks/disease_classification/config.json').read_text())['labels']
+    burden=source/'fixtures/burden.tsv';labels=resolve_options('disease_classification')['labels']
     selection=table=__import__('pandas').read_csv(clone/'tasks/disease_classification/inputs/burden_samples.tsv',sep='\t')
     burden_rows=[dict(method='GutMIM-FT',seed=seed,sample_id=row.sample_id,label=label,y_true=int(j<row.burden),prediction=int(j<row.burden-1)) for row in selection.itertuples() for seed in (42,43,44) for j,label in enumerate(labels)]
     save(burden,burden_rows,sep='\t')
@@ -189,7 +198,9 @@ def main():
     finally:
         report['temporary_copy_removed']=True
         report['pilot_source_unchanged']=old.snapshot(paper)==before
-        (paper/'manifests/remaining_runtime_checks.json').write_text(json.dumps(report,indent=2)+'\n')
+        target=paper/'outputs/validation/remaining_runtime_checks.json'
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(json.dumps(report,indent=2)+'\n')
     assert report['pilot_source_unchanged'];print('remaining_smoke=passed',flush=True)
 
 if __name__=='__main__': main()

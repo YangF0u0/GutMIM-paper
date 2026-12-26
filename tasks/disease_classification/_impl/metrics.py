@@ -62,14 +62,16 @@ def run_dir(method: str, seed: int, root: Path | None=None) -> Path:
     root = Path(root) if root is not None else MODELS
     return root / method.replace(' ', '_') / f'seed_{seed}'
 
-def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
-    cfg = config()
+def load_multilabel_context(enforce_lock: bool=True, config_values=None) -> dict[str, Any]:
+    cfg = config_values if config_values is not None else config()
+    from common.io import input_path
+    evaluation_dir = input_path(cfg['evaluation_dir'])
     if tuple((int(value) for value in cfg.get('seeds', []))) != SEEDS:
         raise ValueError(f'configured seed axis must remain {SEEDS}')
     if len(cfg.get('labels', [])) != 10:
         raise ValueError('the configured multilabel axis must remain ten labels')
-    split_path = PREPARED / 'split_manifest.json'
-    prepared_path = PREPARED / 'prepared_inputs.pt'
+    split_path = input_path(cfg['split_manifest'])
+    prepared_path = input_path(cfg['prepared_inputs'])
     if not split_path.is_file() or not prepared_path.is_file():
         raise FileNotFoundError('locked multilabel inputs are missing')
     split = read_json(split_path)
@@ -86,7 +88,7 @@ def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
     if not sample_axis or len(sample_axis) != len(set(sample_axis)):
         raise ValueError('locked sample axis is empty or contains duplicates')
     if split.get('label_axis') != labels:
-        raise ValueError('locked label axis differs from config.json')
+        raise ValueError('locked label axis differs from task parameters')
     if split.get('sample_axis_sha256') != fingerprint(sample_axis):
         raise ValueError('locked sample-axis hash is inconsistent')
     if split.get('label_axis_sha256') != fingerprint(labels):
@@ -103,7 +105,7 @@ def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
         raise ValueError('prepared independent-unit mapping hash differs from the locked split')
     if y.shape != (len(sample_axis), len(labels)) or not np.isin(y, [0, 1]).all():
         raise ValueError('prepared target matrix does not match the locked ten-label axis')
-    eligibility_path = EVAL_DATA / 'sample_eligibility.tsv'
+    eligibility_path = evaluation_dir / 'sample_eligibility.tsv'
     eligibility = {}
     for row in read_tsv(eligibility_path):
         sample = str(row.get('sample_id', '')).strip()
@@ -150,16 +152,16 @@ def load_multilabel_context(enforce_lock: bool=True) -> dict[str, Any]:
             test_fold[sample] = fold_id
             unit_test_folds[unit_by_sample[sample]].add(fold_id)
     if len(split.get('folds', [])) != int(cfg['split']['folds']):
-        raise ValueError('locked fold count differs from config.json')
+        raise ValueError('locked fold count differs from task parameters')
     if set(test_fold) != set(sample_axis):
         raise ValueError('outer test folds do not cover every sample exactly once')
     if any((len(values) != 1 for values in unit_test_folds.values())):
         raise ValueError('a global_unit_id appears in multiple outer test folds')
-    common_rows = read_tsv(EVAL_DATA / 'common_disease_axis.tsv')
+    common_rows = read_tsv(evaluation_dir / 'common_disease_axis.tsv')
     common = [row['disease'] for row in common_rows if str(row.get('common_disease', '')).strip().lower() in {'true', '1', 'yes'}]
     if not common or any((label not in labels for label in common)):
         raise ValueError('common_disease_axis.tsv does not match the locked ten-label axis')
-    return {'config': cfg, 'split': split, 'split_path': split_path, 'split_sha256': split_sha, 'prepared_path': prepared_path, 'prepared_sha256': prepared_sha, 'payload': payload, 'samples': sample_axis, 'sample_axis': sample_axis, 'sample_index': sample_index, 'labels': labels, 'units': units, 'unit_by_sample': unit_by_sample, 'unit_mapping_sources': {sample: eligibility[sample]['source'] for sample in sample_axis}, 'y': y, 'test_fold': test_fold, 'unit_test_folds': unit_test_folds, 'common_axis': common, 'common_axis_sha256': sha256_file(EVAL_DATA / 'common_disease_axis.tsv'), 'sample_eligibility_sha256': sha256_file(eligibility_path), 'config_sha256': sha256_file(TASK / 'config.json')}
+    return {'config': cfg, 'split': split, 'split_path': split_path, 'split_sha256': split_sha, 'prepared_path': prepared_path, 'prepared_sha256': prepared_sha, 'payload': payload, 'samples': sample_axis, 'sample_axis': sample_axis, 'sample_index': sample_index, 'labels': labels, 'units': units, 'unit_by_sample': unit_by_sample, 'unit_mapping_sources': {sample: eligibility[sample]['source'] for sample in sample_axis}, 'y': y, 'test_fold': test_fold, 'unit_test_folds': unit_test_folds, 'common_axis': common, 'common_axis_sha256': sha256_file(evaluation_dir / 'common_disease_axis.tsv'), 'sample_eligibility_sha256': sha256_file(eligibility_path), 'config_sha256': fingerprint(cfg)}
 
 def validate_method_run(method: str, seed: int, context: dict[str, Any], directory: Path | None=None) -> dict[str, Any]:
     if method not in METHODS or int(seed) not in SEEDS:

@@ -4,19 +4,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
-from common.io import source_root, task_root, output_root
+from common.io import source_root, output_root
 from common.model import load_task_context, new_task_model, collate_task_records, pooled_hidden
 
 def settings(name, args):
-    path = Path(args.config).resolve() if getattr(args, 'config', None) else task_root(name) / 'config.json'
-    cfg = json.loads(path.read_text())
-    cfg['seed'] = int(args.seed if args.seed is not None else cfg.get('seed', 42))
+    from common.io import config
+    cfg = config(name, args)
     cfg['mode'] = getattr(args, 'mode', None) or cfg['default_mode']
     if cfg['mode'] not in cfg['modes']:
         raise ValueError('unsupported mode: ' + cfg['mode'])
-    for key in ('device', 'epochs', 'batch_size', 'learning_rate'):
-        if getattr(args, key, None) is not None:
-            cfg[key] = getattr(args, key)
     return cfg
 
 def location(name, cfg):
