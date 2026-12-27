@@ -142,3 +142,27 @@ The included checks validate interfaces and assets. Synthetic integration script
 ```bash
 python validation/check_figures.py
 ```
+
+
+## Current manuscript figures
+
+The single figure set contains six main figures and nine supplementary figures.
+Figure S2 is model configuration selection; Figure S3 is pretraining corpus sensitivity.
+The former supplementary figures S3–S8 are now S4–S9. The panel-to-image and direct
+numerical-table mapping is in [manifests/figures.tsv](manifests/figures.tsv).
+The PNGs and source tables follow the current manuscript plotting inputs; experiment
+outputs are generated separately by the task commands above.
+
+The current S2 and S3 plotting code can redraw PNGs directly from the included source data:
+
+```bash
+Rscript figures/scripts/model_selection.R outputs
+Rscript figures/scripts/corpus_sensitivity.R outputs
+```
+
+These renderers use base R with a Cairo-enabled PNG device, write to the selected output
+directory, and do not train a model or recompute evaluation metrics. Labels and bubble
+styles match the manuscript panels; there is no rank legend.
+
+- [S2: model configuration selection](figures/figS02_model_selection.png)
+- [S3: corpus sensitivity](figures/figS03_data_ablation.png)

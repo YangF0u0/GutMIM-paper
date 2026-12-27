@@ -44,11 +44,11 @@ compact <- function(p) {
 save_panel <- function(id,p,style=TRUE) {
   s <- slot(id)
   if(style) p <- compact(p)
-  if (id %in% paste0("figS07", letters[1:4])) {
+  if (id %in% paste0("figS08", letters[1:4])) {
     # Set the physical data frame first. Titles, guides and tick labels use the margins.
     panel_width <- 215
-    panel_height <- if (id %in% c("figS07a","figS07b")) 173 else 168
-    if (id == "figS07b") {
+    panel_height <- if (id %in% c("figS08a","figS08b")) 173 else 168
+    if (id == "figS08b") {
       ranges <- ggplot_build(p)$layout$panel_params[[1]]
       unit_span <- max(diff(ranges$x.range)/panel_width, diff(ranges$y.range)/panel_height)
       p <- p + coord_equal(xlim=mean(ranges$x.range) + c(-.5,.5)*unit_span*panel_width,

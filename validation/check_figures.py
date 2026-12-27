@@ -12,7 +12,7 @@ def check():
     assert list(index[0])==['figure_id','panel_id','figure_file','data_file']
     figures={r['figure_file'] for r in index}
     tables={r['data_file'] for r in index if r['data_file']}
-    assert len(figures)==14 and len({r['figure_id'] for r in index})==14
+    assert len(figures)==15 and len({r['figure_id'] for r in index})==15
     assert figures=={str(p.relative_to(ROOT)) for p in (ROOT/'figures').glob('*.png')}
     assert tables=={str(p.relative_to(ROOT)) for p in (ROOT/'figures/source_data').iterdir() if p.is_file()}
     assert not any(p.is_dir() for p in (ROOT/'figures/source_data').iterdir())
@@ -60,6 +60,6 @@ def check():
     sys.path.insert(0,str(ROOT))
     from common.plot_tables import clean_rows
     assert clean_rows('multilabel_radar_metrics.tsv',[dict(method='GutFormer',seed=42,metric='LRAP',value=.5,status='unused')])==[dict(method='GUT-FORMer',seed=42,metric='LRAP',value=.5)]
-    print('figures=14 PNG; unique plotting tables='+str(len(tables))+'; canonical method names and burden summaries passed')
+    print('figures=15 PNG; unique plotting tables='+str(len(tables))+'; canonical method names and burden summaries passed')
 
 if __name__=='__main__':check()

@@ -53,24 +53,24 @@ Waypoint	Profiling	0.08084090035903635
 Waypoint	Combined	0.09333052689577485
 Waypoint	Contamination	0.4157897101345183
 Waypoint	Benign pooled	0.0390893184304928
-DeepMicro	Extraction	0.1235451349790553
-DeepMicro	Library	0.0947349879815408
-DeepMicro	Profiling	0.1010800766665
-DeepMicro	Combined	0.1354232503363284
-DeepMicro	Contamination	0.0900700561865064
-DeepMicro	Benign pooled	0.074443201296632
-DeepBiome	Extraction	0.1398445973332786
-DeepBiome	Library	0.0741359198608252
-DeepBiome	Profiling	0.0884955253119833
-DeepBiome	Combined	0.1731026879557163
-DeepBiome	Contamination	0.3246685482152496
-DeepBiome	Benign pooled	0.0807287342868617
-GUT-FORMer	Extraction	0.2145846861835076
-GUT-FORMer	Library	0.1516450315438823
-GUT-FORMer	Profiling	0.1566503753458584
-GUT-FORMer	Combined	0.2972242057844119
-GUT-FORMer	Contamination	0.3783105142488297
-GUT-FORMer	Benign pooled	0.1615053363007975
+DeepMicro-AE	Extraction	0.1235451349790553
+DeepMicro-AE	Library	0.0947349879815408
+DeepMicro-AE	Profiling	0.1010800766665
+DeepMicro-AE	Combined	0.1354232503363284
+DeepMicro-AE	Contamination	0.0900700561865064
+DeepMicro-AE	Benign pooled	0.074443201296632
+DeepBiome-tree	Extraction	0.1398445973332786
+DeepBiome-tree	Library	0.0741359198608252
+DeepBiome-tree	Profiling	0.0884955253119833
+DeepBiome-tree	Combined	0.1731026879557163
+DeepBiome-tree	Contamination	0.3246685482152496
+DeepBiome-tree	Benign pooled	0.0807287342868617
+Gut-Former-taxonomy-only	Extraction	0.2145846861835076
+Gut-Former-taxonomy-only	Library	0.1516450315438823
+Gut-Former-taxonomy-only	Profiling	0.1566503753458584
+Gut-Former-taxonomy-only	Combined	0.2972242057844119
+Gut-Former-taxonomy-only	Contamination	0.3783105142488297
+Gut-Former-taxonomy-only	Benign pooled	0.1615053363007975
 CLR-PCA	Extraction	0.0824168650761079
 CLR-PCA	Library	0.0246618173858678
 CLR-PCA	Profiling	0.0810098804681062

@@ -107,7 +107,7 @@ metrics <- c("LRAP", "Precision", "Recall", "Jaccard", "Complete detection")
 save_plot <- function(plot, filename, width, height) {
   outputs <- c(multilabel_macro_auroc.png = "fig03b_multilabel_auroc.svg",
                multilabel_metrics_radar.png = "fig03c_multilabel_radar.svg",
-               supplementary_multilabel_per_disease_metrics.png = "figS06_right_multilabel_auroc.svg")
+               supplementary_multilabel_per_disease_metrics.png = "figS07_right_multilabel_auroc.svg")
   if (!filename %in% names(outputs)) stop(paste("Unexpected plot", filename))
   dir.create(file.path(paper_output_dir, "figures"), recursive = TRUE, showWarnings = FALSE)
   if (inherits(plot, "ggplot") && !grepl("radar",filename)) {

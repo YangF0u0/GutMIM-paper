@@ -1,124 +1,124 @@
 method,seed,assembly_id,strain_code,membership,measured_abundance,predicted_abundance,initial_richness,richness_quantile,visualization_order
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.1778537780046463,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.8077030181884766,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.002064197557047,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
-GutMIM-FT,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.012378997169435,4,Q1,2
-GutMIM-FT,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Csc,True,0.067199856,0.013310975395143,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Cha,True,0.9328001,0.986689031124115,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.1108888983726501,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.0128333754837512,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.1176552101969719,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.7324919104576111,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0024319011718034,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0177130308002233,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.0059856753796339,7,Q2,3
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.1002890393137931,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.0256450530141592,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0628396868705749,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0536880418658256,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0151905249804258,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0133434366434812,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.7006251811981201,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0024706039112061,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0170496050268411,10,Q3,5
-GutMIM-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.0088588437065482,10,Q3,5
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.220008373260498,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.11371411383152,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.1523390561342239,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.0297316145151853,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0284251756966114,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0138601334765553,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.3449509143829345,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0114013766869902,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.0362438336014747,10,Q3,6
-GutMIM-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.049325406551361,10,Q3,6
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.0790979340672493,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.4254692196846008,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0580435991287231,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.1530698090791702,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0120038678869605,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0127247767522931,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.007084694225341,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.0099716447293758,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.019948735833168,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.1421229690313339,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0115723581984639,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0249994061887264,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0438909716904163,13,Q4,7
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.0760288536548614,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.3650262951850891,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0633439719676971,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.1640862971544265,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0144689166918396,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.0158472955226898,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0094373980537056,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0215178299695253,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.0129592446610331,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0216593462973833,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0213808063417673,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.1460356712341308,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0159444138407707,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.0522636473178863,14,Q4,8
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.0941903218626976,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.4924143254756927,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0780018493533134,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.2140448838472366,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0198406353592872,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0395781137049198,7,Q2,4
-GutMIM-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0619298368692398,7,Q2,4
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.1778537780046463,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.8077030181884766,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.002064197557047,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
+GutMIM BHI optimized,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.012378997169435,4,Q1,2
+GutMIM BHI optimized,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Csc,True,0.067199856,0.013310975395143,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Cha,True,0.9328001,0.986689031124115,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.1108888983726501,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.0128333754837512,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.1176552101969719,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.7324919104576111,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0024319011718034,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0177130308002233,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.0059856753796339,7,Q2,3
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.1002890393137931,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.0256450530141592,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0628396868705749,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0536880418658256,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0151905249804258,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0133434366434812,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.7006251811981201,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0024706039112061,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0170496050268411,10,Q3,5
+GutMIM BHI optimized,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.0088588437065482,10,Q3,5
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.220008373260498,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.11371411383152,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.1523390561342239,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.0297316145151853,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0284251756966114,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0138601334765553,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.3449509143829345,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0114013766869902,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.0362438336014747,10,Q3,6
+GutMIM BHI optimized,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.049325406551361,10,Q3,6
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.0790979340672493,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.4254692196846008,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0580435991287231,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.1530698090791702,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0120038678869605,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0127247767522931,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.007084694225341,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.0099716447293758,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.019948735833168,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.1421229690313339,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0115723581984639,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0249994061887264,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0438909716904163,13,Q4,7
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.0760288536548614,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.3650262951850891,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0633439719676971,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.1640862971544265,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0144689166918396,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.0158472955226898,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0094373980537056,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0215178299695253,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.0129592446610331,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0216593462973833,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0213808063417673,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.1460356712341308,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0159444138407707,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.0522636473178863,14,Q4,8
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.0941903218626976,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.4924143254756927,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0780018493533134,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.2140448838472366,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0198406353592872,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0395781137049198,7,Q2,4
+GutMIM BHI optimized,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0619298368692398,7,Q2,4
 GutMIM-Rand,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
 GutMIM-Rand,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
 GutMIM-Rand,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
@@ -359,366 +359,366 @@ MGM,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
 MGM,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0063055655126225,7,Q2,4
 MGM,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0584476657313821,7,Q2,4
 MGM,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0188947280355926,7,Q2,4
-MGM2,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.1997894483814612,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.1997894483814612,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.1997894483814612,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
-MGM2,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.4006316548556164,4,Q1,2
-MGM2,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Csc,True,0.067199856,0.5,2,Q1,1
-MGM2,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Cha,True,0.9328001,0.5,2,Q1,1
-MGM2,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
-MGM2,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.0713500468157026,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.196487464888223,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.0713500468157026,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.196487464888223,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0713500468157026,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.196487464888223,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.196487464888223,7,Q2,3
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.0455555270799358,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.1816667093800962,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0455555270799358,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0455555270799358,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0455555270799358,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0455555270799358,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.1816667093800962,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0455555270799358,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.1816667093800962,10,Q3,5
-MGM2,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.1816667093800962,10,Q3,5
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.1286150058898412,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.0400355017087871,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.1678018713915557,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.0400355017087871,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0400355017087871,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0400355017087871,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.1678018713915557,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0400355017087871,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.1678018713915557,10,Q3,6
-MGM2,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.1678018713915557,10,Q3,6
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.0543365929292383,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.4666815778088457,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.0863340392513677,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.0863340392513677,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0190922388937778,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0863340392513677,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0863340392513677,13,Q4,7
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.0516190478905817,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.5223508993404721,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.0649675572976173,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0516190478905817,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0516190478905817,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.0649675572976173,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0182698978707043,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.0649675572976173,14,Q4,8
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.1097992730388432,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.5322793071589188,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0322706078842991,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.0977934013445465,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0322706078842991,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0977934013445465,7,Q2,4
-MGM2,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0977934013445465,7,Q2,4
-Waypoint,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.1441288993169985,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.7784269808902495,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.0152444099047542,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
-Waypoint,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.0621997098879977,4,Q1,2
-Waypoint,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Csc,True,0.067199856,0.01945445547422,2,Q1,1
-Waypoint,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Cha,True,0.9328001,0.98054554452578,2,Q1,1
-Waypoint,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.0758061786797812,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.0214903954681145,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.080393687900609,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.7334202703800896,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0262592294880123,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0498594135363714,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.0127708245470218,7,Q2,3
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.0667599314235871,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.0416501886981606,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0529055688627172,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0813963963585561,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0136698219175014,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0170992935539904,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.6626456018355981,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0235661351080174,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.027398739979744,10,Q3,5
-Waypoint,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.0129083222621271,10,Q3,5
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.3399119646218763,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.0583471404011425,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.0550724646832416,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.0372377998802931,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0556097074661637,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0128527787444053,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.3661991349672214,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0187935210740652,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.0286454208519875,10,Q3,6
-Waypoint,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.0273300673096028,10,Q3,6
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.1400194053962073,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.3931736448010383,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0483657394477944,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.1331032845755227,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0092717728093452,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0107448392430548,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.0031719276074777,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.005927508844585,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.0323470727217236,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.1668935906741801,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0146508509217857,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0160564989126393,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0262738640446456,13,Q4,7
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.1225709184657588,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.3916978584547971,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0687489815769246,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.1670224686428313,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0067296424748403,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.0082905209676401,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0031245451325904,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0169674365002054,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.005215363173276,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0067644208541571,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0167454650751358,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.1206206246632272,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0195914956273432,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.045910258391272,14,Q4,8
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.0691202119731859,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.5733032109097851,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0709376022586345,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.1795092486318168,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0198865454294681,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.029738181592673,7,Q2,4
-Waypoint,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0575049992044363,7,Q2,4
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.3740364210177581,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.5607142144814097,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.0183306792997923,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
-GUT-FORMer,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.0469186852010398,4,Q1,2
-GUT-FORMer,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Csc,True,0.067199856,0.1519330866346793,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Cha,True,0.9328001,0.8480669133653207,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.1553065449873629,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.0510807921908648,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.133838457356422,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.5637712969673556,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0169358473841874,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0439884691687585,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.0350785919450485,7,Q2,3
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.1534305988518632,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.0594224121313991,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0702749429321837,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0590188290741076,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0243205339521269,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0221320059547574,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.5307729343096341,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0151622111939305,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0303038308453528,10,Q3,5
-GUT-FORMer,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.0351617007546443,10,Q3,5
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.3599646824957355,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.1020687261454926,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.0681264128472497,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.027866262143959,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0278060465492754,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0130576244884753,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.3207779053150621,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0135516566742378,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.0267704642355339,10,Q3,6
-GUT-FORMer,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.0400102191049782,10,Q3,6
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.0924148379143871,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.3997425599111212,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0550823639980458,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.1389719498600101,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0065133941939669,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0085948265029944,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.0044019136944135,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.0046267996832,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.0199125569995415,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.1769858985580641,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0163130102721742,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0211461961531674,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0552936922589132,13,Q4,7
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.0998898645424457,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.4395338784459533,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0658275021757662,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.1354929175315775,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0064729837034511,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.00775631777426,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0036620175493476,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0100255531578537,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.0046733239443571,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0066295106190424,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0170570104829866,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.1388977880768558,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0119552832871535,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.0521260487089489,14,Q4,8
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.0790992285529338,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.4697407370309726,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0737157148154372,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.2390332760150868,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0231352573246539,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0431228455890026,7,Q2,4
-GUT-FORMer,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0721529406719129,7,Q2,4
+MGM2-FT,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.1997894483814612,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.1997894483814612,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.1997894483814612,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
+MGM2-FT,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.4006316548556164,4,Q1,2
+MGM2-FT,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Csc,True,0.067199856,0.5,2,Q1,1
+MGM2-FT,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Cha,True,0.9328001,0.5,2,Q1,1
+MGM2-FT,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.0713500468157026,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.196487464888223,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.0713500468157026,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.196487464888223,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0713500468157026,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.196487464888223,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.196487464888223,7,Q2,3
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.0455555270799358,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.1816667093800962,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0455555270799358,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0455555270799358,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0455555270799358,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0455555270799358,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.1816667093800962,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0455555270799358,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.1816667093800962,10,Q3,5
+MGM2-FT,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.1816667093800962,10,Q3,5
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.1286150058898412,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.0400355017087871,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.1678018713915557,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.0400355017087871,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0400355017087871,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0400355017087871,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.1678018713915557,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0400355017087871,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.1678018713915557,10,Q3,6
+MGM2-FT,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.1678018713915557,10,Q3,6
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.0543365929292383,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.4666815778088457,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.0863340392513677,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.0863340392513677,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0190922388937778,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0863340392513677,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0863340392513677,13,Q4,7
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.0516190478905817,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.5223508993404721,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.0649675572976173,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0516190478905817,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0516190478905817,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.0649675572976173,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0182698978707043,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.0649675572976173,14,Q4,8
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.1097992730388432,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.5322793071589188,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0322706078842991,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.0977934013445465,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0322706078842991,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0977934013445465,7,Q2,4
+MGM2-FT,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0977934013445465,7,Q2,4
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.1441288993169985,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.7784269808902495,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.0152444099047542,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
+Waypoint BHI,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.0621997098879977,4,Q1,2
+Waypoint BHI,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Csc,True,0.067199856,0.01945445547422,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Cha,True,0.9328001,0.98054554452578,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.0758061786797812,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.0214903954681145,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.080393687900609,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.7334202703800896,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0262592294880123,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0498594135363714,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.0127708245470218,7,Q2,3
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.0667599314235871,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.0416501886981606,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0529055688627172,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0813963963585561,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0136698219175014,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0170992935539904,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.6626456018355981,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0235661351080174,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.027398739979744,10,Q3,5
+Waypoint BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.0129083222621271,10,Q3,5
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.3399119646218763,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.0583471404011425,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.0550724646832416,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.0372377998802931,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0556097074661637,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0128527787444053,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.3661991349672214,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0187935210740652,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.0286454208519875,10,Q3,6
+Waypoint BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.0273300673096028,10,Q3,6
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.1400194053962073,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.3931736448010383,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0483657394477944,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.1331032845755227,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0092717728093452,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0107448392430548,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.0031719276074777,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.005927508844585,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.0323470727217236,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.1668935906741801,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0146508509217857,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0160564989126393,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0262738640446456,13,Q4,7
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.1225709184657588,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.3916978584547971,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0687489815769246,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.1670224686428313,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0067296424748403,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.0082905209676401,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0031245451325904,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0169674365002054,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.005215363173276,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0067644208541571,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0167454650751358,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.1206206246632272,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0195914956273432,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.045910258391272,14,Q4,8
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.0691202119731859,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.5733032109097851,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0709376022586345,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.1795092486318168,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0198865454294681,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.029738181592673,7,Q2,4
+Waypoint BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0575049992044363,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Bt,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Cc,True,0.14754318,0.3740364210177581,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Bp,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Csc,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Efm,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Chy,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Efs,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Cha,True,0.79662263,0.5607142144814097,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Bf,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Fp,True,0.017483832,0.0183306792997923,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Bu,False,0.0,0.0,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Cc-Cha-Fp-Pd,Pd,True,0.038350374,0.0469186852010398,4,Q1,2
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Eh,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Efe,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Csy,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Bt,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Cc,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Bp,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Csc,True,0.067199856,0.1519330866346793,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Efm,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Chy,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Efs,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Cha,True,0.9328001,0.8480669133653207,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Bf,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Fp,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Bu,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csc-Cha,Pd,False,0.0,0.0,2,Q1,1
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csy,True,0.124124296,0.1553065449873629,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bt,True,0.0018366192,0.0510807921908648,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cc,True,0.15477735,0.133838457356422,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bf,True,0.70403504,0.5637712969673556,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Fp,True,0.014992939,0.0169358473841874,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0439884691687585,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bf-Fp-Bu-Pd,Pd,True,0.00023374741,0.0350785919450485,7,Q2,3
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Eh,False,0.0,0.0,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csy,True,0.052414786,0.1534305988518632,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bt,True,0.0017431668,0.0594224121313991,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cc,True,0.045586012,0.0702749429321837,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bp,True,0.22836833,0.0590188290741076,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Csc,True,0.0047908467,0.0243205339521269,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Chy,True,0.013098844,0.0221320059547574,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bf,True,0.64029944,0.5307729343096341,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Fp,True,0.012895455,0.0151622111939305,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Bu,True,0.0,0.0303038308453528,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Csy-Bt-Cc-Bp-Csc-Chy-Bf-Fp-Bu-Pd,Pd,True,0.000803137,0.0351617007546443,10,Q3,5
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Eh,True,0.2206448,0.3599646824957355,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efe,False,0.0,0.0,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csy,True,0.1647992,0.1020687261454926,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bt,True,0.0025349979,0.0681264128472497,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cc,True,0.021979796,0.027866262143959,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bp,True,0.007837653,0.0278060465492754,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Csc,True,0.0067702755,0.0130576244884753,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Chy,False,0.0,0.0,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Cha,False,0.0,0.0,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bf,True,0.04525926,0.3207779053150621,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Fp,True,0.50759506,0.0135516566742378,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Bu,True,0.013273528,0.0267704642355339,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Csy-Bt-Cc-Bp-Csc-Bf-Fp-Bu-Pd,Pd,True,0.009305407,0.0400102191049782,10,Q3,6
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Eh,True,0.0080806725,0.0924148379143871,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efe,True,0.5190144,0.3997425599111212,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csy,True,0.065134786,0.0550823639980458,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bt,True,0.14873423,0.1389719498600101,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cc,True,0.008117435,0.0065133941939669,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bp,True,0.009020497,0.0085948265029944,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Csc,True,0.0023478,0.0044019136944135,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efm,False,0.0,0.0,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Chy,True,0.0017767639,0.0046267996832,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Efs,False,0.0,0.0,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Cha,True,0.021626085,0.0199125569995415,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bf,True,0.1785015,0.1769858985580641,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Fp,True,0.007910933,0.0163130102721742,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Bu,True,0.009188678,0.0211461961531674,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Chy-Cha-Bf-Fp-Bu-Pd,Pd,True,0.020546189,0.0552936922589132,13,Q4,7
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Eh,True,0.07792338,0.0998898645424457,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efe,True,0.4239272,0.4395338784459533,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csy,True,0.0693208,0.0658275021757662,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bt,True,0.1213364,0.1354929175315775,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cc,True,0.011003301,0.0064729837034511,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bp,True,0.013704111,0.00775631777426,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Csc,True,0.0023006902,0.0036620175493476,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efm,True,0.0,0.0100255531578537,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Chy,True,0.0061018304,0.0046733239443571,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Efs,True,0.0,0.0066295106190424,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Cha,True,0.012403721,0.0170570104829866,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bf,True,0.1726518,0.1388977880768558,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Fp,True,0.018705612,0.0119552832871535,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Bu,False,0.0,0.0,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Cc-Bp-Csc-Efm-Chy-Efs-Cha-Bf-Fp-Pd,Pd,True,0.070621185,0.0521260487089489,14,Q4,8
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Eh,True,0.09617985,0.0790992285529338,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efe,True,0.55036104,0.4697407370309726,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csy,True,0.09080469,0.0737157148154372,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bt,True,0.18352112,0.2390332760150868,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cc,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bp,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Csc,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efm,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Chy,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Efs,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Cha,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bf,False,0.0,0.0,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Fp,True,0.006047215,0.0231352573246539,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Bu,True,0.003392504,0.0431228455890026,7,Q2,4
+GUT-FORMer taxonomy-only BHI,42,Eh-Efe-Csy-Bt-Fp-Bu-Pd,Pd,True,0.06969359,0.0721529406719129,7,Q2,4
 cNODE,42,Cc-Cha-Fp-Pd,Eh,False,0.0,0.0,4,Q1,2
 cNODE,42,Cc-Cha-Fp-Pd,Efe,False,0.0,0.0,4,Q1,2
 cNODE,42,Cc-Cha-Fp-Pd,Csy,False,0.0,0.0,4,Q1,2
